@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OriginKit</title>
+    <link rel="icon" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/home-onlook/style.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <aside class="side">
+      <div class="side-head">
+        <img src="/assets/logo.svg" alt="" /><span class="word">OriginKit</span>
+        <span class="beta">Beta</span>
+      </div>
+
+      <button class="item primary"><i data-lucide="folder-plus"></i>New project</button>
+      <button class="item"><i data-lucide="square-pen"></i>New draft</button>
+
+      <div class="group">
+        <button class="item active"><i data-lucide="clock"></i>Recent projects</button>
+        <button class="item"><i data-lucide="blocks"></i>Components</button>
+        <button class="item"><i data-lucide="settings"></i>Settings</button>
+      </div>
+
+      <div class="group">
+        <div class="group-label">Workspaces</div>
+        <button class="item"><i data-lucide="folder"></i>Single Glass Keyboard</button>
+        <button class="item"><i data-lucide="folder"></i>Crumb &amp; Co</button>
+        <button class="item"><i data-lucide="folder"></i>Glimmer Vale</button>
+        <button class="item"><i data-lucide="folder"></i>Foil Balloons</button>
+        <button class="item"><i data-lucide="folder"></i>Liquid Glass Carousel</button>
+        <button class="item"><i data-lucide="folder"></i>Hero section</button>
+      </div>
+
+      <div class="promo">
+        <b>Help more makers launch</b>
+        <p>Invite a friend and you both get extra credits.</p>
+        <button><i data-lucide="gift"></i>Invite a friend</button>
+      </div>
+      <div class="user"><span class="avatar">A</span>My account</div>
+      <div class="version">Version 0.2.22</div>
+    </aside>
+
+    <main class="main">
+      <canvas class="flames" aria-hidden="true"></canvas>
+
+      <h1>What are you launching today?</h1>
+
+      <div class="prompt">
+        <textarea placeholder="Ask OriginKit to build a landing page for…"></textarea>
+        <div class="bar">
+          <button class="btn icon" aria-label="Attach"><i data-lucide="plus"></i></button>
+          <button class="btn icon" aria-label="Components"><i data-lucide="layout-grid"></i></button>
+          <span class="spacer"></span>
+          <button class="btn">Opus 5.5<i class="sm" data-lucide="chevron-down"></i></button>
+          <button class="btn icon" aria-label="Voice"><i data-lucide="mic"></i></button>
+          <button class="btn icon send" aria-label="Send"><i data-lucide="arrow-up"></i></button>
+        </div>
+      </div>
+
+      <div class="chips">
+        <button class="chip"><i data-lucide="notebook-pen"></i>Note-taker for therapists</button>
+        <button class="chip"><i data-lucide="croissant"></i>Sourdough bakery</button>
+        <button class="chip"><i data-lucide="receipt-text"></i>Invoicing for freelancers</button>
+        <button class="chip"><i data-lucide="plus"></i>Blank project</button>
+      </div>
+    </main>
+    <script src="/main.js"></script>
+    <script src="/home-onlook/flame.js"></script>
+  </body>
+</html>

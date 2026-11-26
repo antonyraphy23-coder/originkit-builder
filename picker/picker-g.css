@@ -1,0 +1,52 @@
+/* G — HeroUI-style selector: grouped list + detail card + per-model effort slider */
+.picker.g { width: 500px; display: grid; grid-template-columns: 280px 1fr; gap: 8px; padding: 8px; overflow: visible; background: var(--bg-1); }
+.picker.g .col { display: flex; flex-direction: column; min-width: 0; }
+.picker.g .title { padding: 6px 8px 8px; color: var(--text-1); font-weight: 500; }
+.picker.g .search { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; margin: 0 0 6px; border-radius: var(--r-md); background: var(--bg-0); border: 1px solid var(--border-1); color: var(--text-3); }
+.picker.g .search input { flex: 1; outline: none; color: var(--text-1); min-width: 0; }
+.picker.g .search input::placeholder { color: var(--text-3); }
+.picker.g .list { max-height: 236px; overflow-y: auto; scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 14px), transparent); }
+.picker.g .gtitle { position: sticky; top: 0; z-index: 1; padding: 8px 8px 4px; background: var(--bg-1); color: var(--text-3); font-size: var(--fs-xs); }
+.picker.g .item { display: flex; align-items: center; gap: 10px; width: 100%; height: 34px; padding: 0 8px; border-radius: 10px; color: var(--text-1); text-align: left; }
+.picker.g .item:hover, .picker.g .item.hover { background: var(--bg-3); }
+.picker.g .item .check { visibility: hidden; margin-left: auto; color: var(--text-1); }
+.picker.g .item.sel .check { visibility: visible; }
+.picker.g .new { padding: 0 7px; height: 18px; display: inline-flex; align-items: center; border-radius: var(--r-pill); font-size: 11px;
+  color: var(--success-fg); background: var(--success-bg); border: 1px solid var(--success-border); }
+.picker.g .empty { padding: 18px 8px; text-align: center; color: var(--text-3); font-size: var(--fs-xs); }
+
+/* Effort slider */
+.picker.g .effort { margin-top: 8px; padding: 10px 8px 4px; border-top: 1px solid var(--border-1); }
+.picker.g .effort[hidden] { display: none; }
+.picker.g .ehead { display: flex; justify-content: space-between; color: var(--text-1); margin-bottom: 8px; }
+.picker.g .ehead span:last-child { color: var(--text-2); }
+.picker.g .track { position: relative; height: 16px; border-radius: 6px; background: var(--bg-3); border: 1px solid var(--border-1); }
+.picker.g .fill { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--action-bg); transition: width .15s, background .2s, box-shadow .2s; }
+.picker.g .ticks { position: absolute; inset: 0 8px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.picker.g .ticks i { width: 2px; height: 6px; border-radius: 2px; background: var(--text-4); }
+.picker.g .ticks i.under { background: rgb(0 0 0 / .25); }
+.picker.g .thumb { position: absolute; top: 50%; width: 6px; height: 22px; border-radius: 3px; background: var(--text-1); box-shadow: 0 0 0 3px var(--bg-1); transform: translate(-50%, -50%); transition: left .15s; pointer-events: none; }
+.picker.g .track input { position: absolute; inset: -6px 0; width: 100%; opacity: 0; cursor: pointer; margin: 0; }
+.picker.g .track input:focus-visible ~ .thumb { box-shadow: 0 0 0 3px var(--bg-1), 0 0 0 5px var(--focus); }
+.picker.g .ends { display: flex; justify-content: space-between; margin-top: 6px; color: var(--text-3); font-size: var(--fs-xs); }
+.picker.g .hint { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--text-3); font-size: var(--fs-xs); min-height: 18px; }
+.picker.g .hint svg.lucide { width: 13px; height: 13px; }
+/* Max: sheen. Ultra: amber glow (heavy use) */
+.picker.g .effort.max .fill { background: linear-gradient(100deg, var(--action-bg) 40%, #fff 50%, var(--action-bg) 60%) 0 0 / 250% 100%; animation: sheen 2.4s linear infinite; }
+.picker.g .effort.ultra .fill { background: linear-gradient(90deg, var(--warning-fg), #FFD98A); box-shadow: 0 0 14px rgb(232 176 74 / .45); }
+.picker.g .effort.ultra .ehead span:last-child, .picker.g .effort.ultra .hint { color: var(--warning-fg); }
+.picker.g .effort.ultra .hint svg.lucide { color: var(--warning-fg); }
+@keyframes sheen { to { background-position: -250% 0; } }
+@media (prefers-reduced-motion: reduce) { .picker.g .effort.max .fill { animation: none; } }
+
+/* Detail card */
+.picker.g .detail { align-self: start; padding: 14px; border-radius: var(--r-xl); background: var(--bg-0); border: 1px solid var(--border-1); display: grid; gap: 10px; }
+.picker.g .detail .dh { display: flex; align-items: center; gap: 8px; color: var(--text-1); font-weight: 500; }
+.picker.g .detail p { color: var(--text-2); font-size: var(--fs-xs); line-height: 1.5; }
+.picker.g .meter { display: flex; align-items: center; justify-content: space-between; color: var(--text-3); font-size: var(--fs-xs); }
+.picker.g .dots { display: flex; gap: 3px; }
+.picker.g .dots i { width: 14px; height: 4px; border-radius: 2px; background: var(--bg-4); }
+.picker.g .dots i.on { background: var(--text-1); }
+.picker.g .ctx { display: inline-flex; align-items: center; gap: 6px; color: var(--text-3); font-size: var(--fs-xs); padding-top: 8px; border-top: 1px solid var(--border-1); }
+.picker.g .ctx svg.lucide { width: 13px; height: 13px; }

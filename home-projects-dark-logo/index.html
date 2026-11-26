@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OriginKit</title>
+    <link rel="icon" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/ds/tokens.css" />
+    <link rel="stylesheet" href="/home-projects-dark-logo/style.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <header class="tabbar">
+      <button class="tb-btn" aria-label="Back"><i data-lucide="chevron-left"></i></button>
+      <button class="tb-btn" aria-label="Forward"><i data-lucide="chevron-right"></i></button>
+      <button class="tab active"><span class="dot"></span>Local</button>
+      <button class="tb-btn" aria-label="New tab"><i data-lucide="plus"></i></button>
+    </header>
+    <aside class="side">
+      <div class="top-row">
+        <img src="/assets/logo.svg" alt="" />
+        <span class="word">OriginKit</span>
+        <span class="beta">Beta</span>
+      </div>
+
+      <div class="split">
+        <button class="main-act" id="new-project" aria-keyshortcuts="Meta+K Control+K" title="New project (⌘K)"><i data-lucide="circle-plus"></i>New project</button>
+        <button class="more" aria-label="More ways to start"><i data-lucide="chevron-down"></i></button>
+      </div>
+      <a class="nav" id="new-draft" href="/draft/"><i data-lucide="square-pen"></i>New draft</a>
+
+      <div class="group">
+        <a class="nav active" id="recent-projects" href="#projects"><i data-lucide="clock"></i>Recent projects</a>
+        <a class="nav"><i data-lucide="book-open"></i>Components</a>
+      </div>
+
+      <div class="group">
+        <div class="label">Projects</div>
+        <a class="nav"><span class="tile">S</span>Single Glass Keyboard</a>
+        <a class="nav"><span class="tile">C</span>Crumb &amp; Co</a>
+        <a class="nav"><span class="tile">G</span>Glimmer Vale</a>
+        <a class="nav"><span class="tile">F</span>Foil Balloons</a>
+        <a class="nav"><span class="tile">L</span>Liquid Glass Carousel</a>
+        <a class="nav"><span class="tile">H</span>Hero section</a>
+      </div>
+
+      <div class="card">
+        <b>Help more makers launch</b>
+        <p>Invite a friend and you both get extra credits.</p>
+        <button><i data-lucide="gift"></i>Invite a friend</button>
+      </div>
+      <div class="me-row"><img class="av" src="/assets/avatar.png" alt="" />My account
+        <button class="icon-btn" aria-label="Settings"><i data-lucide="settings"></i></button>
+      </div>
+      <div class="version">Version 0.2.22</div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <canvas class="flames" aria-hidden="true"></canvas>
+
+      <h1>What are you launching today?</h1>
+
+      <div class="prompt" id="prompt">
+        <textarea id="prompt-input" aria-label="Describe what to build" placeholder="Ask OriginKit to build a landing page for…"></textarea>
+        <div class="bar">
+          <button class="btn icon" aria-label="Attach"><i data-lucide="plus"></i></button>
+          <button class="btn icon" aria-label="Components"><i data-lucide="layout-grid"></i></button>
+          <span class="spacer"></span>
+          <button class="btn">Opus 5.5<i class="sm" data-lucide="chevron-down"></i></button>
+          <button class="btn icon" aria-label="Voice"><i data-lucide="mic"></i></button>
+          <button class="btn icon send" aria-label="Send"><i data-lucide="arrow-up"></i></button>
+        </div>
+      </div>
+      </section>
+      <section class="projects" id="projects" aria-label="Your projects">
+        <div class="proj-bar">
+          <label class="proj-search"><i data-lucide="search"></i><input placeholder="Search projects" /></label>
+          <div class="proj-tabs" role="tablist">
+            <button class="on" role="tab" aria-selected="true">My projects <span>14</span></button>
+            <button role="tab" aria-selected="false">Shared with me <span>0</span></button>
+          </div>
+          <span class="spacer"></span>
+          <button class="ghost"><i data-lucide="key-round"></i>Join with a code</button>
+          <button class="ghost"><i data-lucide="plug"></i>Plugins</button>
+          <button class="ghost"><i data-lucide="sparkles"></i>Skills</button>
+        </div>
+        <div class="proj-grid">
+          <article class="card-p" tabindex="0">
+            <div class="thumb" style="background-image:url(https://cdn.originkit.dev/components/vector-wordmark-poster.jpg)"></div>
+            <div class="card-foot">
+              <div class="card-title">This footer section</div>
+              <div class="card-meta"><span>20h ago</span><span class="status status-published">Published</span></div>
+            </div>
+          </article>
+          <article class="card-p" tabindex="0">
+            <div class="thumb" style="background-image:url(https://cdn.originkit.dev/components/single-glass-keyboard-gallery-poster.jpg)"></div>
+            <div class="card-foot">
+              <div class="card-title">Single Glass Keyboard</div>
+              <div class="card-meta"><span>20h ago</span><span class="status status-published">Published</span></div>
+            </div>
+          </article>
+          <article class="card-p" tabindex="0">
+            <div class="thumb empty">M</div>
+            <div class="card-foot">
+              <div class="card-title">mm</div>
+              <div class="card-meta"><span>20h ago</span><span class="status status-draft">Draft</span></div>
+            </div>
+          </article>
+          <article class="card-p" tabindex="0">
+            <div class="thumb" style="background-image:url(https://cdn.originkit.dev/components/glimmer-vale-poster.jpg)"></div>
+            <div class="card-foot">
+              <div class="card-title">Glimmer Vale</div>
+              <div class="card-meta"><span>20h ago</span><span class="status status-draft">Draft</span></div>
+            </div>
+          </article>
+          <article class="card-p" tabindex="0">
+            <div class="thumb" style="background-image:url(https://cdn.originkit.dev/components/plush-tile-poster.jpg)"></div>
+            <div class="card-foot">
+              <div class="card-title">Crumb &amp; Co</div>
+              <div class="card-meta"><span>21h ago</span><span class="status status-published">Published</span></div>
+            </div>
+          </article>
+          <article class="card-p" tabindex="0">
+            <div class="thumb" style="background-image:url(https://cdn.originkit.dev/components/corolla-gleam-poster.jpg)"></div>
+            <div class="card-foot">
+              <div class="card-title">Analyse this website</div>
+              <div class="card-meta"><span>2d ago</span><span class="status status-draft">Draft</span></div>
+            </div>
+          </article>
+          <article class="card-p" tabindex="0">
+            <div class="thumb" style="background-image:url(https://cdn.originkit.dev/components/cloud-sky-poster.jpg)"></div>
+            <div class="card-foot">
+              <div class="card-title">Foil Balloons</div>
+              <div class="card-meta"><span>2d ago</span><span class="status status-draft">Draft</span></div>
+            </div>
+          </article>
+          <article class="card-p" tabindex="0">
+            <div class="thumb" style="background-image:url(https://cdn.originkit.dev/components/velour-bolster-poster.jpg)"></div>
+            <div class="card-foot">
+              <div class="card-title">Liquid Glass Carousel</div>
+              <div class="card-meta"><span>3d ago</span><span class="status status-published">Published</span></div>
+            </div>
+          </article>
+          <article class="card-p" tabindex="0">
+            <div class="thumb" style="background-image:url(https://cdn.originkit.dev/components/tornado-gallery-poster.jpg)"></div>
+            <div class="card-foot">
+              <div class="card-title">Hero section</div>
+              <div class="card-meta"><span>4d ago</span><span class="status status-draft">Draft</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script src="/main.js"></script>
+    <script src="/home-projects-dark-logo/flame.js"></script>
+    <script src="/home-projects-dark-logo/app.js"></script>
+  </body>
+</html>

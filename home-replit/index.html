@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OriginKit</title>
+    <link rel="icon" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/home-replit/style.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <aside class="side">
+      <div class="top-row">
+        <img src="/assets/logo.svg" alt="OriginKit" />
+        <button class="ws"><img class="av" src="/assets/avatar.png" alt="" />Personal<i class="chev" data-lucide="chevrons-up-down"></i></button>
+        <button class="icon-btn" aria-label="Search"><i data-lucide="search"></i></button>
+      </div>
+
+      <div class="split">
+        <button class="main-act"><i data-lucide="circle-plus"></i>New</button>
+        <button class="more" aria-label="More create options"><i data-lucide="chevron-down"></i></button>
+      </div>
+
+      <a class="nav active"><i data-lucide="list-todo"></i>Overview</a>
+      <a class="nav"><i data-lucide="download"></i>Import</a>
+      <a class="nav"><i data-lucide="book-open"></i>Components</a>
+      <a class="nav"><i data-lucide="clock"></i>Recent</a>
+      <a class="nav"><i data-lucide="layers"></i>Integrations</a>
+      <a class="nav"><i data-lucide="palette"></i>Brand kit</a>
+      <a class="nav"><i data-lucide="ellipsis"></i>More</a>
+
+      <div class="card">
+        <b>Set up your brand kit</b>
+        <p>Add your logo, colors and fonts</p>
+        <button>Finish setup</button>
+      </div>
+      <div class="me-row"><img class="av" src="/assets/avatar.png" alt="" />My account
+        <button class="icon-btn" aria-label="Settings"><i data-lucide="settings"></i></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <canvas class="flames" aria-hidden="true"></canvas>
+
+      <h1>What are you launching today?</h1>
+
+      <div class="prompt">
+        <textarea placeholder="Ask OriginKit to build a landing page for…"></textarea>
+        <div class="bar">
+          <button class="btn icon" aria-label="Attach"><i data-lucide="plus"></i></button>
+          <button class="btn icon" aria-label="Components"><i data-lucide="layout-grid"></i></button>
+          <span class="spacer"></span>
+          <button class="btn">Opus 5.5<i class="sm" data-lucide="chevron-down"></i></button>
+          <button class="btn icon" aria-label="Voice"><i data-lucide="mic"></i></button>
+          <button class="btn icon send" aria-label="Send"><i data-lucide="arrow-up"></i></button>
+        </div>
+      </div>
+
+      <div class="chips">
+        <button class="chip"><i data-lucide="notebook-pen"></i>Note-taker for therapists</button>
+        <button class="chip"><i data-lucide="croissant"></i>Sourdough bakery</button>
+        <button class="chip"><i data-lucide="receipt-text"></i>Invoicing for freelancers</button>
+        <button class="chip"><i data-lucide="plus"></i>Blank project</button>
+      </div>
+    </main>
+    <script src="/main.js"></script>
+    <script src="/home-replit/flame.js"></script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OriginKit</title>
+    <link rel="icon" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/arc/style.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <aside class="side">
+      <button class="brand">
+        <span class="logo"><img src="/assets/logo.svg" alt="" /></span>
+        OriginKit
+        <i class="chev" data-lucide="chevrons-up-down"></i>
+      </button>
+
+      <label class="field">
+        <i data-lucide="search"></i>
+        <input placeholder="Search" />
+        <kbd>⌘K</kbd>
+      </label>
+      <div style="height:8px"></div>
+      <a class="nav active"><i data-lucide="house"></i>Home</a>
+      <a class="nav"><i data-lucide="folder-open"></i>Projects<span class="count">14</span></a>
+      <a class="nav"><i data-lucide="blocks"></i>Plugins</a>
+      <a class="nav"><i data-lucide="sparkles"></i>Skills</a>
+
+      <div class="label">Recent</div>
+      <a class="nav"><span class="ava">C</span>Crumb &amp; Co</a>
+      <a class="nav"><span class="ava">O</span>Only</a>
+      <a class="nav"><span class="ava">T</span>This footer section</a>
+      <a class="nav"><span class="ava">I</span>Implement this design</a>
+      <a class="nav"><span class="ava">U</span>Using this component</a>
+      <a class="nav"><span class="ava">S</span>Single Glass Keyboard</a>
+      <a class="nav"><span class="ava">A</span>Analyse this website</a>
+      <a class="nav"><span class="ava">F</span>Foil Balloons</a>
+      <a class="nav"><span class="ava">H</span>Hero section</a>
+      <a class="nav"><span class="ava">D</span>Demo01</a>
+      <a class="nav"><span class="ava">L</span>Liquid Glass Carousel</a>
+
+      <div class="side-foot">
+        <span class="dot"></span>What’s new
+        <span class="ver">v0.2.22</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="top">
+        <button class="btn ghost sm"><i data-lucide="key-round"></i>Join with a code</button>
+        <button class="btn secondary icon sm" aria-label="Theme"><i data-lucide="moon"></i></button>
+        <button class="btn primary sm">Upgrade</button>
+      </div>
+
+      <section class="hero">
+        <span class="eyebrow"><i class="flame" data-lucide="sparkle"></i>Now with Opus 5.5</span>
+        <h1>What are you <span>launching?</span></h1>
+        <p class="sub">Describe it in a sentence. We’ll draft the site, you shape it on the canvas.</p>
+
+        <div class="prompt">
+          <textarea placeholder="What it makes, who it’s for, the tone, and what visitors should do next"></textarea>
+          <div class="prompt-bar">
+            <button class="btn ghost icon" aria-label="Attach"><i data-lucide="paperclip"></i></button>
+            <button class="btn ghost icon" aria-label="Components"><i data-lucide="layout-grid"></i></button>
+            <span class="spacer"></span>
+            <button class="btn ghost sm"><i class="flame" data-lucide="asterisk"></i>Opus 5.5<i data-lucide="chevron-down"></i></button>
+            <button class="btn ghost icon round" aria-label="Voice"><i data-lucide="mic"></i></button>
+            <button class="btn primary icon round" aria-label="Send"><i data-lucide="arrow-up"></i></button>
+          </div>
+        </div>
+
+        <div class="chips">
+          <button class="btn secondary sm round"><i data-lucide="notebook-pen"></i>Note-taker for therapists</button>
+          <button class="btn secondary sm round"><i data-lucide="croissant"></i>Sourdough bakery</button>
+          <button class="btn secondary sm round"><i data-lucide="receipt-text"></i>Invoicing for freelancers</button>
+          <span class="sep"></span>
+          <button class="btn primary sm round"><i data-lucide="plus"></i>Blank project</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-bar">
+          <label class="field">
+            <i data-lucide="search"></i>
+            <input placeholder="Search projects" />
+          </label>
+          <div class="seg">
+            <button class="on">My projects<span class="n">14</span></button>
+            <button>Shared with me<span class="n">0</span></button>
+          </div>
+          <span class="spacer"></span>
+          <button class="btn ghost sm"><i data-lucide="arrow-down-up"></i>Last edited</button>
+          <button class="btn secondary icon sm" aria-label="Grid view"><i data-lucide="layout-grid"></i></button>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="thumb" style="background-image:url(https://cdn.originkit.dev/components/single-glass-keyboard-gallery-poster.jpg)"></div>
+            <div class="card-meta"><span class="ava">S</span>Single Glass Keyboard<span class="t">2h ago</span></div>
+          </div>
+          <div class="card">
+            <div class="thumb" style="background-image:url(https://cdn.originkit.dev/components/glimmer-vale-poster.jpg)"></div>
+            <div class="card-meta"><span class="ava">G</span>Glimmer Vale<span class="t">Yesterday</span></div>
+          </div>
+          <div class="card">
+            <div class="thumb" style="background-image:url(https://cdn.originkit.dev/components/corolla-gleam-poster.jpg)"></div>
+            <div class="card-meta"><span class="ava">C</span>Corolla Gleam<span class="t">3d ago</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="/main.js"></script>
+  </body>
+</html>

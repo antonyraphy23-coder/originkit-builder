@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OriginKit</title>
+    <link rel="icon" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/ds/tokens.css" />
+    <link rel="stylesheet" href="/home-hybrid/style.css" />
+    <link rel="stylesheet" href="/components/new-menu.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <header class="tabbar">
+      <button class="tb-btn" aria-label="Back"><i data-lucide="chevron-left"></i></button>
+      <button class="tb-btn" aria-label="Forward"><i data-lucide="chevron-right"></i></button>
+      <button class="tab active"><span class="dot"></span>Local</button>
+      <button class="tb-btn" aria-label="New tab"><i data-lucide="plus"></i></button>
+    </header>
+    <aside class="side">
+      <div class="top-row">
+        <img src="/assets/logo.svg" alt="" />
+        <span class="word">OriginKit</span>
+        <span class="beta">Beta</span>
+      </div>
+
+      <div class="split">
+        <button class="main-act" id="new-project" aria-keyshortcuts="Meta+K Control+K" title="New project (⌘K)"><i data-lucide="circle-plus"></i>New project</button>
+        <button class="more" aria-label="More ways to start"><i data-lucide="chevron-down"></i></button>
+      </div>
+      <a class="nav" id="new-draft" href="/draft/"><i data-lucide="square-pen"></i>New draft</a>
+
+      <div class="group">
+        <a class="nav active"><i data-lucide="clock"></i>Recent projects</a>
+        <a class="nav"><i data-lucide="book-open"></i>Components</a>
+      </div>
+
+      <div class="card">
+        <b>Help more makers launch</b>
+        <p>Invite a friend and you both get extra credits.</p>
+        <button><i data-lucide="gift"></i>Invite a friend</button>
+      </div>
+      <div class="me-row"><img class="av" src="/assets/avatar.png" alt="" />My account
+        <button class="icon-btn" aria-label="Settings"><i data-lucide="settings"></i></button>
+      </div>
+      <div class="version">Version 0.2.22</div>
+    </aside>
+
+    <main class="main">
+      <canvas class="flames" aria-hidden="true"></canvas>
+
+      <h1>What are you launching today?</h1>
+
+      <div class="prompt" id="prompt">
+        <textarea id="prompt-input" aria-label="Describe what to build" placeholder="Ask OriginKit to build a landing page for…"></textarea>
+        <div class="bar">
+          <button class="btn icon" aria-label="Attach"><i data-lucide="plus"></i></button>
+          <button class="btn icon" aria-label="Components"><i data-lucide="layout-grid"></i></button>
+          <span class="spacer"></span>
+          <button class="btn">Opus 5.5<i class="sm" data-lucide="chevron-down"></i></button>
+          <button class="btn icon" aria-label="Voice"><i data-lucide="mic"></i></button>
+          <button class="btn icon send" aria-label="Send"><i data-lucide="arrow-up"></i></button>
+        </div>
+      </div>
+    </main>
+    <script src="/main.js"></script>
+    <script src="/ds/flame.js"></script>
+    <script src="/home-hybrid/app.js"></script>
+    <script src="/components/new-menu.js"></script>
+  </body>
+</html>

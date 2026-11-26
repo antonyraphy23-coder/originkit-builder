@@ -1,0 +1,52 @@
+/* OriginKit design tokens — the single source of truth.
+   Change a value here and every page that links this file (and the /design-system/ page) updates.
+   Rule of thumb (from Replit): each layer sits exactly one step above what it's on;
+   borders separate, text tiers carry hierarchy, color only means something. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Inter+Tight:wght@500;600&display=swap');
+
+:root {
+  /* Surfaces — back to front */
+  --bg-0: #191919;      /* shell: sidebar, tab bar */
+  --bg-1: #1F1F1F;      /* main panels: projects sheet, cards in sidebar */
+  --bg-2: #252525;      /* raised: project cards, hover on panels */
+  --bg-3: #2C2C2C;      /* interactive: selected nav, active tab, inputs on hover */
+  --bg-4: #343434;      /* hover on raised items */
+  --bg-inset: #141414;  /* recessed wells: previews, empty states */
+
+  /* Borders — do most of the separating */
+  --border-1: #2A2A2A;  /* subtle dividers */
+  --border-2: #333333;  /* default outline */
+  --border-3: #474747;  /* hover / emphasis */
+
+  /* Text tiers — hierarchy lives here */
+  --text-1: #EDEDED;    /* titles, primary labels */
+  --text-2: #BDBDBD;    /* body, nav items */
+  --text-3: #8F8F8F;    /* meta, placeholders, section labels */
+  --text-4: #5C5C5C;    /* disabled, version */
+
+  /* Action — the one "do this" color (neutral for now) */
+  --action-bg: #F2F2F2;
+  --action-bg-hover: #FFFFFF;
+  --action-fg: #141414;
+  --action-on-light-bg: #141414;   /* primary action sitting on a light surface (hero) */
+  --action-on-light-fg: #FFFFFF;
+  --focus: #F2F2F2;
+  --focus-on-light: #141414;
+
+  /* Status — dark tint + colored text, never a bright fill */
+  --success-fg: #5CC98A;  --success-bg: rgb(60 180 110 / .14);  --success-border: rgb(60 180 110 / .28);
+  --warning-fg: #E8B04A;  --warning-bg: rgb(232 176 74 / .14);  --warning-border: rgb(232 176 74 / .28);
+  --danger-fg:  #F0716B;  --danger-bg:  rgb(240 113 107 / .14); --danger-border:  rgb(240 113 107 / .28);
+  --neutral-fg: var(--text-2); --neutral-bg: var(--bg-3); --neutral-border: var(--border-2);
+
+  /* Shape */
+  --r-sm: 4px;  --r-md: 6px;  --r-lg: 8px;  --r-xl: 12px;  --r-2xl: 14px;  --r-pill: 999px;
+
+  /* Type */
+  --font-ui: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --fs-xs: 12px;  --fs-sm: 13.5px;  --fs-md: 15px;  --fs-lg: 16px;  --fs-xl: 22px;  --fs-2xl: 34px;
+}
+
+/* Brand marks (provider logos) — not UI colors */
+:root { --brand-claude: #D97757; --brand-openai: var(--text-1); }

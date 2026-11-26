@@ -1,0 +1,398 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap');
+
+:root {
+  --side: #1A1A1A;
+  --row: #262626;
+  --line: #2C2C2C;
+  --fg: #F4F4F4;
+  --fg-2: #BDBDBD;
+  --fg-3: #8A8A8A;
+  --ink: #1D1D1D;
+  --blue: #4F7CF0;
+  --pink: #EE7BE0;
+  --red: #E8336B;
+  --orange: #F2702A;
+  --flame-1: #FD3801;
+  --flame-2: #FFAD2F;
+  --cream: #F7F0E6;
+  --ember: #6A0A02;
+  --amber: #FFB52E;
+  --red: #E8330A;
+  --orange: #FF7A0A;
+  --font: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--side); color: var(--fg); font: 14px/1.4 var(--font);
+  -webkit-font-smoothing: antialiased; display: grid; grid-template-columns: 240px 1fr; overflow: hidden;
+}
+button, input, textarea { font: inherit; color: inherit; background: none; border: 0; }
+button, a { cursor: pointer; }
+svg.lucide { width: 16px; height: 16px; stroke-width: 1.75; flex: none; }
+
+/* Sidebar — Replit-style: near-black shell, IBM Plex Sans, pill controls, inset main panel */
+.side {
+  display: flex; flex-direction: column; gap: 2px; padding: 12px 6px 8px; overflow-y: auto;
+  font: 15px/1.3 'IBM Plex Sans', var(--font); color: #E4E4E4;
+}
+.side svg.lucide { width: 17px; height: 17px; stroke-width: 1.6; color: #CFCFCF; }
+.top-row { display: flex; align-items: center; gap: 8px; padding: 0 4px 0 8px; margin-bottom: 10px; }
+.top-row > img { width: 18px; height: 18px; }
+.ws { flex: 1; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 4px; border-radius: 999px;
+  border: 1px solid #2E2E2E; background: #1F1F1F; color: #EDEDED; }
+.ws:hover { background: #262626; }
+.ws .chev { margin-left: auto; width: 15px !important; height: 15px !important; color: #9A9A9A !important; }
+.av { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  font: 600 11px var(--font); color: #fff; background: linear-gradient(135deg, var(--flame-1), var(--flame-2)); }
+.icon-btn { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; }
+.icon-btn:hover { background: #262626; }
+.split { display: flex; height: 34px; border-radius: 6px; background: #2A2A2A; border: 1px solid #333; margin-bottom: 10px; overflow: hidden; }
+.split button { display: flex; align-items: center; gap: 8px; color: #F2F2F2; font-size: 15px; }
+.split button:hover { background: #323232; }
+.split .main-act { flex: 1; padding: 0 10px; }
+.split .main-act svg.lucide { fill: #F2F2F2; color: #2A2A2A; stroke-width: 2; }
+.split .more { width: 40px; justify-content: center; border-left: 1px solid #383838; }
+.nav { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 12px; border-radius: 6px; color: #E4E4E4; }
+.nav:hover { background: #242424; }
+.nav.active { background: #262626; color: #fff; }
+.card { margin-top: auto; padding: 12px 14px 14px; border-radius: 8px; background: #232323; border: 1px solid #2F2F2F; }
+.card b { display: block; font-weight: 500; font-size: 15px; color: #F2F2F2; }
+.card p { font-size: 13px; color: #BDBDBD; margin: 4px 0 10px; }
+.card button { height: 26px; padding: 0 10px; border-radius: 4px; font: 500 13px 'IBM Plex Sans', var(--font);
+  color: #fff; background: linear-gradient(135deg, var(--flame-1), #FF8A1F); }
+.card button:hover { filter: brightness(1.08); }
+.me-row { display: flex; align-items: center; gap: 8px; height: 38px; margin-top: 8px; padding: 0 4px 0 6px; border-radius: 999px; background: #1F1F1F; border: 1px solid #2A2A2A; }
+.me-row .icon-btn { margin-left: auto; width: 28px; height: 28px; border-radius: 999px; }
+
+/* Main gradient canvas */
+.main {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center;
+  border-left: 1px solid var(--line); background: var(--ink);
+}
+.main { background: var(--cream); color: var(--ink); }
+.main > * { position: relative; }
+.main > canvas.flames { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.pill {
+  margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px 0 4px;
+  border-radius: 999px; background: #262626; border: 1px solid #383838; font-weight: 500; font-size: 13.5px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / .3);
+}
+.pill:hover { background: #2E2E2E; }
+.stack { display: flex; }
+.stack span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; color: #222; margin-left: -6px; border: 2px solid #262626; }
+.stack span:first-child { margin-left: 0; }
+.stack svg.lucide { width: 14px; height: 14px; }
+.stack .f { background: linear-gradient(135deg, var(--flame-1), var(--flame-2)); color: #fff; }
+
+h1 { margin-top: 220px; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; }
+
+.prompt {
+  width: min(660px, calc(100% - 48px)); margin-top: 28px; padding: 18px 16px 12px 20px;
+  background: #222; border: 1px solid #3A3A3A; border-radius: 22px;
+  box-shadow: 0 20px 50px rgb(0 0 0 / .35);
+}
+.prompt textarea { width: 100%; height: 32px; resize: none; outline: none; font-size: 15px; }
+.prompt textarea::placeholder { color: var(--fg-3); }
+.bar { display: flex; align-items: center; gap: 6px; }
+.bar .spacer { flex: 1; }
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 999px; color: var(--fg); }
+.btn:hover { background: #2E2E2E; }
+.btn.icon { width: 32px; padding: 0; justify-content: center; }
+.btn.send { background: var(--fg); color: var(--ink); }
+.btn.send:hover { background: #fff; }
+.btn svg.lucide.sm { width: 14px; height: 14px; }
+
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.chip { height: 32px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+  background: rgb(20 20 20 / .35); border: 1px solid rgb(255 255 255 / .14); backdrop-filter: blur(10px); font-size: 13px; }
+.chip:hover { background: rgb(20 20 20 / .55); }
+
+/* Light-surface controls on the cream canvas */
+.pill { background: #fff; border-color: #EADFD0; color: var(--ink); box-shadow: 0 4px 14px rgb(120 60 10 / .08); }
+.pill:hover { background: #FFFBF5; }
+.stack span { border-color: #fff; background: #F3ECE2; }
+h1 { color: #141414; font-size: 34px; }
+.prompt { background: #fff; border-color: #EADFD0; color: var(--ink); box-shadow: 0 20px 50px rgb(120 50 10 / .12); }
+.prompt .btn { color: #3A3A3A; }
+.prompt .btn:hover { background: #F4EEE6; }
+.prompt .btn.send { background: #141414; color: #fff; }
+.chip { background: rgb(255 255 255 / .6); border-color: rgb(120 60 10 / .14); color: #2A2A2A; }
+.chip:hover { background: rgb(255 255 255 / .85); }
+
+/* pin layout so elements injected by browser extensions cannot shift the grid */
+body { grid-template-rows: 100%; }
+body > .side { grid-area: 1 / 1; }
+body > .main { grid-area: 1 / 2; }
+
+/* Replit-style shell: main sits as a rounded panel inset from the sidebar */
+body > .main { margin: 8px 8px 8px 0; border-radius: 12px; border: 1px solid #2C2C2C; }
+
+img.av { object-fit: cover; object-position: 62% 38%; background: #333; }
+
+/* Onlook structure in Replit styling */
+.top-row { padding: 2px 8px; margin-bottom: 14px; }
+.top-row .word { font: 500 16px 'IBM Plex Sans', var(--font); color: #F2F2F2; letter-spacing: -0.01em; }
+.beta { margin-left: auto; height: 22px; padding: 0 9px; border-radius: 999px; display: grid; place-items: center;
+  font-size: 12px; color: #CFCFCF; background: #1F1F1F; border: 1px solid #2E2E2E; }
+.act { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: 6px;
+  font: 15px 'IBM Plex Sans', var(--font); color: #F2F2F2; background: #2A2A2A; border: 1px solid #333; margin-bottom: 2px; }
+.act:hover { background: #323232; }
+.act svg.lucide { fill: #F2F2F2; color: #2A2A2A !important; stroke-width: 2; }
+button.nav { font: inherit; width: 100%; text-align: left; background: none; }
+.group { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; }
+.label { font-size: 13px; color: #8F8F8F; padding: 4px 12px 6px; }
+.card button { display: inline-flex; align-items: center; gap: 6px; }
+.card button svg.lucide { width: 14px; height: 14px; color: #fff; }
+.version { padding: 8px 12px 2px; font-size: 12px; color: #6E6E6E; }
+
+/* Onlook sidebar spacing (margins + padding), Replit look kept */
+body { grid-template-columns: 284px 1fr; }
+.side { padding: 22px 24px 20px; gap: 0; }
+.top-row { padding: 0 6px; margin-bottom: 30px; gap: 8px; }
+.act { height: 28px; padding: 0 8px; margin-bottom: 0; }
+.nav { height: 28px; padding: 0 8px; gap: 10px; }
+.act + .nav { margin-top: 4px; }
+.group { margin-top: 24px; gap: 4px; }
+.group .nav + .nav { margin-top: 0; }
+.label { padding: 0 2px 10px; }
+.card { padding: 12px; }
+.card p { margin: 4px 0 12px; }
+.me-row { margin-top: 18px; padding: 0 8px; }
+.version { padding: 6px 8px 0; }
+
+/* Invite button: neutral, no brand fill */
+.card button { background: #F2F2F2; color: #141414; }
+.card button:hover { background: #DADADA; filter: none; }
+.card button svg.lucide { color: #141414; }
+
+/* Replit-style top tab bar */
+body { grid-template-rows: 40px minmax(0, 1fr); }
+body > .tabbar { grid-area: 1 / 1 / 2 / 3; }
+body > .side { grid-area: 2 / 1; }
+body > .main { grid-area: 2 / 2; margin-top: 0; }
+.tabbar { display: flex; align-items: center; gap: 6px; padding: 0 12px 0 92px; background: var(--side);
+  font: 15px 'IBM Plex Sans', var(--font); color: #8A8A8A; }
+.tb-btn { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; color: #6B6B6B; }
+.tb-btn:hover { background: #262626; color: #CFCFCF; }
+.tb-btn svg.lucide { width: 15px; height: 15px; stroke-width: 1.6; }
+.tb-btn:last-child svg.lucide { width: 17px; height: 17px; }
+.tab { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 6px; color: #9A9A9A; }
+.tab.active { background: #262626; }
+.tab:hover { color: #E4E4E4; }
+.tab .dot { width: 6px; height: 6px; border-radius: 50%; background: #3F7D4A; }
+
+/* Letter tiles for projects */
+.tile { width: 18px; height: 18px; flex: none; display: grid; place-items: center; border-radius: 4px;
+  font: 500 10.5px 'IBM Plex Sans', var(--font); color: #BDBDBD; background: #262626; border: 1px solid #333; }
+.nav:hover .tile { color: #F2F2F2; border-color: #3C3C3C; }
+
+/* "New project" hands focus to the prompt with a short glow */
+.prompt.called { animation: prompt-call .9s ease-out; }
+@keyframes prompt-call {
+  0%   { box-shadow: 0 0 0 0 rgb(253 56 1 / .45), 0 20px 50px rgb(120 50 10 / .12); }
+  100% { box-shadow: 0 0 0 14px rgb(253 56 1 / 0), 0 20px 50px rgb(120 50 10 / .12); }
+}
+@media (prefers-reduced-motion: reduce) { .prompt.called { animation: none; } }
+
+.act .kbd { margin-left: auto; font: 11.5px 'IBM Plex Sans', var(--font); color: #8F8F8F;
+  padding: 1px 6px; border-radius: 4px; border: 1px solid #3A3A3A; background: #232323; }
+
+a.nav { text-decoration: none; color: inherit; }
+
+/* Replit split New button, on the Onlook spacing rhythm */
+.split { height: 34px; margin-bottom: 4px; }
+.split .main-act svg.lucide { color: #2A2A2A !important; }
+.split .more svg.lucide { width: 16px; height: 16px; }
+
+/* Row spacing + padding from Replit (36px rows, flush stack); everything else unchanged */
+.nav { height: 36px; padding: 0 10px; gap: 10px; }
+.group { gap: 0; }
+.act + .nav, .split + .nav { margin-top: 0; }
+
+/* Scrollable main: hero fills most of the first view, projects panel peeks up below */
+body > .main { display: block; overflow-y: auto; overscroll-behavior: contain; }
+.hero { min-height: 82%; display: flex; flex-direction: column; align-items: center; padding-bottom: 40px; }
+.hero h1 { margin-top: 170px; }
+
+.projects { position: relative; margin: 0 16px; padding: 18px 20px 32px; min-height: 100%;
+  background: #1C1C1C; border: 1px solid #2C2C2C; border-bottom: 0; border-radius: 14px 14px 0 0;
+  font: 15px/1.4 'IBM Plex Sans', var(--font); color: #E4E4E4; box-shadow: 0 -20px 60px rgb(60 20 0 / .18); }
+.projects svg.lucide { width: 16px; height: 16px; stroke-width: 1.6; }
+.proj-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.proj-search { display: flex; align-items: center; gap: 8px; width: 260px; height: 36px; padding: 0 12px;
+  border-radius: 6px; background: #232323; border: 1px solid #333; color: #8F8F8F; }
+.proj-search input { flex: 1; min-width: 0; outline: none; color: #F2F2F2; }
+.proj-search input::placeholder { color: #8F8F8F; }
+.proj-tabs { display: flex; gap: 4px; }
+.proj-tabs button { height: 36px; padding: 0 12px; border-radius: 6px; color: #BDBDBD; }
+.proj-tabs button span { color: #8F8F8F; margin-left: 4px; }
+.proj-tabs button.on { background: #2A2A2A; color: #F2F2F2; border: 1px solid #333; }
+.proj-tabs button:not(.on):hover { background: #242424; }
+.proj-bar .spacer { flex: 1; }
+.proj-bar .ghost { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 6px; color: #E4E4E4; }
+.proj-bar .ghost:hover { background: #262626; }
+
+.proj-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
+.card-p { display: block; color: inherit; cursor: pointer; }
+.card-p .thumb { aspect-ratio: 16 / 10; border-radius: 8px; border: 1px solid #2C2C2C;
+  background: #000 center / cover no-repeat; transition: border-color .15s, transform .2s; }
+.card-p:hover .thumb { border-color: #444; transform: translateY(-2px); }
+.card-p .thumb.empty { display: grid; place-items: center; background: #232323; color: #6E6E6E;
+  font: 400 44px 'IBM Plex Sans', var(--font); }
+.card-title { margin-top: 12px; font-weight: 500; color: #F2F2F2; }
+.card-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 13.5px; color: #8F8F8F; }
+.card-meta .when { margin-left: auto; }
+.card-meta .domain { display: inline-flex; align-items: center; gap: 4px; color: #BDBDBD; text-decoration: underline;
+  text-underline-offset: 3px; text-decoration-color: #555; }
+.card-meta .domain svg.lucide { width: 13px; height: 13px; }
+.card-meta .domain:hover { color: #F2F2F2; }
+.badge { padding: 1px 8px; border-radius: 4px; background: #2A2A2A; border: 1px solid #333; color: #BDBDBD; font-size: 12.5px; }
+
+@media (max-width: 1100px) { .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Cards: one rounded tile, dark preview well on top, lighter footer */
+.proj-grid { gap: 24px; }
+.card-p { border-radius: 12px; overflow: hidden; background: #2E2E2E; outline: none; transition: background .15s; }
+.card-p:hover, .card-p:focus-visible { background: #363636; }
+.card-p:focus-visible { box-shadow: 0 0 0 2px #F2F2F2; }
+.card-p .thumb, .card-p:hover .thumb { aspect-ratio: 1.95 / 1; border: 0; border-radius: 0; transform: none;
+  background: #1B1B1B center / contain no-repeat; }
+.card-p .thumb.empty { background: #1B1B1B; color: #3A3A3A; }
+.card-foot { padding: 14px 16px 16px; }
+.card-foot .card-title { margin: 0; font-size: 16px; font-weight: 400; color: #F2F2F2; }
+.card-foot .card-meta { margin-top: 4px; font-size: 14px; color: #9A9A9A; gap: 0; }
+.card-foot .sep { margin: 0 7px; color: #6E6E6E; }
+
+/* Contrast + hierarchy: panel (darkest) < preview well < card surface < hover */
+.projects { background: #141414; border-color: #262626; }
+.proj-search { background: #1C1C1C; }
+.card-p { background: #242424; border: 1px solid #333;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .05), 0 1px 2px rgb(0 0 0 / .4);
+  transition: background .15s, border-color .15s, transform .2s, box-shadow .2s; }
+.card-p:hover, .card-p:focus-visible { background: #2B2B2B; border-color: #474747; transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 10px 24px rgb(0 0 0 / .45); }
+.card-p .thumb, .card-p:hover .thumb { background-color: #0C0C0C; padding: 12px;
+  background-origin: content-box; background-clip: content-box; border-bottom: 1px solid #2E2E2E; }
+.card-p .thumb { box-shadow: inset 0 0 0 12px #0C0C0C; }
+.card-p .thumb.empty { background: #0C0C0C; color: #333; }
+.card-foot .card-title { font-weight: 500; color: #F7F7F7; }
+.card-foot .card-meta { color: #8A8A8A; }
+.card-p { background: #292929; border-color: #3B3B3B; }
+.card-p:hover, .card-p:focus-visible { background: #303030; border-color: #525252; }
+.card-foot .card-meta { color: #969696; }
+
+/* Fixed hero: fire + prompt stay pinned; the projects sheet scrolls up over them */
+.hero { position: sticky; top: 0; z-index: 0; height: 100%; min-height: 0; overflow: hidden; }
+.hero > canvas.flames { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero > :not(canvas) { position: relative; }
+.projects { z-index: 1; margin-top: -170px; }
+
+/* Hero recedes as the projects sheet rises (--p: 0 → 1, set from scroll) */
+.hero::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: #0E0E0E; opacity: calc(var(--p, 0) * .55); }
+
+/* what shows behind the receding hero: dark, so its edges blend into the dim */
+body > .main { background: #0E0E0E; }
+
+/* Toolbar sticks to the top of the scroll area; cards slide under it */
+.proj-bar { position: sticky; top: 0; z-index: 3; margin: -18px -20px 20px; padding: 18px 20px 14px;
+  background: #141414; border-radius: 14px 14px 0 0; border-bottom: 1px solid transparent;
+  transition: border-color .2s, box-shadow .2s; }
+.proj-bar.stuck { border-bottom-color: #2A2A2A; box-shadow: 0 8px 20px rgb(0 0 0 / .45); }
+
+/* Toolbar parks 16px below the top, matching the sheet's resting gap */
+.proj-bar { top: 16px; }
+
+/* Glitch-free parking: the sheet is exactly (viewport − 16px) tall, so the page simply
+   stops scrolling with the sheet 16px from the top. Cards scroll inside the sheet,
+   and only once it has parked (.parked), so the first scroll always raises the sheet. */
+.projects { height: calc(100% - 16px); min-height: 0; display: flex; flex-direction: column;
+  overflow: hidden; clip-path: none; padding-bottom: 0; }
+.proj-bar { position: static; margin: -18px -20px 0; padding: 18px 20px 14px; flex: none; }
+.proj-grid { flex: 1; min-height: 0; overflow-y: hidden; overscroll-behavior: auto;
+  align-content: start; margin: 0 -20px; padding: 6px 20px 28px; scrollbar-width: thin; scrollbar-color: #3A3A3A transparent; }
+.projects.parked .proj-grid { overflow-y: auto; }
+
+
+/* ===== Design tokens applied (see /ds/tokens.css) — no orange in the UI ===== */
+body, .tabbar { background: var(--bg-0); }
+.tabbar { color: var(--text-3); }
+.tab.active { background: var(--bg-3); }
+
+/* Sidebar */
+.side { color: var(--text-2); }
+.side svg.lucide { color: var(--text-3); }
+.top-row .word { color: var(--text-1); }
+.beta { background: var(--bg-2); border-color: var(--border-2); color: var(--text-2); }
+.split { background: var(--action-bg); border-color: var(--action-bg); }
+.split button { color: var(--action-fg); }
+.split button:hover { background: var(--action-bg-hover); }
+.split .more { border-left-color: rgb(0 0 0 / .12); }
+.split .main-act svg.lucide { fill: var(--action-fg); color: var(--action-bg) !important; }
+.split .more svg.lucide { color: var(--action-fg); }
+.nav { color: var(--text-2); }
+.nav:hover { background: var(--bg-2); }
+.nav.active { background: var(--bg-3); color: var(--text-1); }
+.nav.active svg.lucide { color: var(--text-1); }
+.label { color: var(--text-3); }
+.tile { background: var(--bg-2); border-color: var(--border-2); color: var(--text-3); }
+.nav:hover .tile { color: var(--text-1); border-color: var(--border-3); }
+.card { background: var(--bg-1); border-color: var(--border-2); }
+.card b { color: var(--text-1); }
+.card p { color: var(--text-3); }
+.card button { background: transparent; color: var(--text-1); border: 1px solid var(--border-3); }
+.card button:hover { background: var(--bg-3); }
+.card button svg.lucide { color: var(--text-1); }
+.me-row { background: var(--bg-1); border-color: var(--border-1); color: var(--text-1); }
+.me-row .icon-btn:hover { background: var(--bg-3); }
+.version { color: var(--text-4); }
+
+/* Prompt: focus pulse in ink, not orange */
+@keyframes prompt-call {
+  0%   { box-shadow: 0 0 0 0 rgb(20 20 20 / .35), 0 20px 50px rgb(120 50 10 / .12); }
+  100% { box-shadow: 0 0 0 14px rgb(20 20 20 / 0), 0 20px 50px rgb(120 50 10 / .12); }
+}
+
+/* Projects sheet: one step above the sidebar */
+.projects { background: var(--bg-1); border-color: var(--border-2); color: var(--text-2); }
+.proj-bar { background: var(--bg-1); }
+.proj-bar.stuck { border-bottom-color: var(--border-1); }
+.proj-search { background: transparent; border-color: var(--border-2); color: var(--text-3); }
+.proj-search:focus-within { border-color: var(--border-3); }
+.proj-search input { color: var(--text-1); }
+.proj-search input::placeholder { color: var(--text-3); }
+.proj-tabs button { color: var(--text-3); border: 1px solid transparent; }
+.proj-tabs button span { color: var(--text-4); }
+.proj-tabs button.on { background: var(--bg-3); border-color: var(--border-2); color: var(--text-1); }
+.proj-tabs button.on span { color: var(--text-3); }
+.proj-tabs button:not(.on):hover { background: var(--bg-2); color: var(--text-2); }
+.proj-bar .ghost { color: var(--text-2); }
+.proj-bar .ghost:hover { background: var(--bg-2); color: var(--text-1); }
+.proj-bar .ghost svg.lucide { color: var(--text-3); }
+
+/* Cards: raised one step, border separates, preview recessed */
+.card-p { background: var(--bg-2); border-color: var(--border-2); box-shadow: none; }
+.card-p:hover, .card-p:focus-visible { background: var(--bg-3); border-color: var(--border-3); box-shadow: none; }
+.card-p:focus-visible { box-shadow: 0 0 0 2px var(--focus); }
+.card-p .thumb, .card-p:hover .thumb { background-color: var(--bg-inset); box-shadow: inset 0 0 0 12px var(--bg-inset);
+  border-bottom-color: var(--border-1); }
+.card-p .thumb.empty { background: var(--bg-inset); color: var(--text-4); }
+.card-foot .card-title { color: var(--text-1); }
+.card-foot .card-meta { display: flex; align-items: center; color: var(--text-3); }
+
+/* Status chips: dark tint + colored text */
+.status { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px;
+  border-radius: var(--r-pill); font-size: var(--fs-xs); border: 1px solid transparent; }
+.status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.status-published { color: var(--success-fg); background: var(--success-bg); border-color: var(--success-border); }
+.status-draft { color: var(--neutral-fg); background: var(--neutral-bg); border-color: var(--neutral-border); }
+
+/* Rows keep their natural height (cards clip overflow, so auto rows would shrink them to fit) */
+.proj-grid { grid-auto-rows: max-content; }
+
+/* model picker opens over the projects sheet */
+.hero:has(.picker:not([hidden])) { z-index: 2; }
