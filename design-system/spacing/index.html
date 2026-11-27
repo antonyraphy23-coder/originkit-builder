@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="/ds/theme.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spacing — OriginKit design system</title>
+    <link rel="icon" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/ds/tokens.css" />
+    <link rel="stylesheet" href="/design-system/style.css" />
+    <link rel="stylesheet" href="/design-system/docs.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <main class="page">
+      <h1>Spacing</h1>
+      <p class="lede">A 4px scale. Every gap and padding should land on one of these steps.</p>
+      <div data-files="/ds/tokens.css"></div>
+      <section>
+        <h2>Scale</h2>
+        <p class="sub">Click a step to copy it.</p>
+        <div class="scale"><button data-copy="var(--space-1)"><code>--space-1</code><span class="v" data-val="space-1"></span><span style="display:flex;align-items:center;gap:var(--space-3)"><span class="bar" style="width:var(--space-1)"></span><span class="v">Icon to text inside small chips</span></span></button><button data-copy="var(--space-2)"><code>--space-2</code><span class="v" data-val="space-2"></span><span style="display:flex;align-items:center;gap:var(--space-3)"><span class="bar" style="width:var(--space-2)"></span><span class="v">Icon to label, items in a row</span></span></button><button data-copy="var(--space-3)"><code>--space-3</code><span class="v" data-val="space-3"></span><span style="display:flex;align-items:center;gap:var(--space-3)"><span class="bar" style="width:var(--space-3)"></span><span class="v">Inside controls, between list rows</span></span></button><button data-copy="var(--space-4)"><code>--space-4</code><span class="v" data-val="space-4"></span><span style="display:flex;align-items:center;gap:var(--space-3)"><span class="bar" style="width:var(--space-4)"></span><span class="v">Card padding, between fields</span></span></button><button data-copy="var(--space-5)"><code>--space-5</code><span class="v" data-val="space-5"></span><span style="display:flex;align-items:center;gap:var(--space-3)"><span class="bar" style="width:var(--space-5)"></span><span class="v">Panel padding</span></span></button><button data-copy="var(--space-6)"><code>--space-6</code><span class="v" data-val="space-6"></span><span style="display:flex;align-items:center;gap:var(--space-3)"><span class="bar" style="width:var(--space-6)"></span><span class="v">Between groups</span></span></button><button data-copy="var(--space-8)"><code>--space-8</code><span class="v" data-val="space-8"></span><span style="display:flex;align-items:center;gap:var(--space-3)"><span class="bar" style="width:var(--space-8)"></span><span class="v">Section padding</span></span></button><button data-copy="var(--space-10)"><code>--space-10</code><span class="v" data-val="space-10"></span><span style="display:flex;align-items:center;gap:var(--space-3)"><span class="bar" style="width:var(--space-10)"></span><span class="v">Large gaps</span></span></button><button data-copy="var(--space-12)"><code>--space-12</code><span class="v" data-val="space-12"></span><span style="display:flex;align-items:center;gap:var(--space-3)"><span class="bar" style="width:var(--space-12)"></span><span class="v">Between page sections</span></span></button><button data-copy="var(--space-16)"><code>--space-16</code><span class="v" data-val="space-16"></span><span style="display:flex;align-items:center;gap:var(--space-3)"><span class="bar" style="width:var(--space-16)"></span><span class="v">Page top padding</span></span></button></div>
+      </section>
+      <section>
+        <h2>In use</h2>
+        <p class="sub">Small steps inside a component, bigger steps between components.</p>
+        <div class="ds-block"><div class="ds-blockhead">Usage</div><pre class="ds-code">.card   { padding: var(--space-4); }
+.row    { display: flex; gap: var(--space-2); }
+.list   { display: grid; gap: var(--space-3); }
+section + section { margin-top: var(--space-12); }</pre></div>
+      </section>
+      <p class="ds-cap">New in this version. The screens still use their own pixel values and will move onto the scale.</p>
+
+    </main>
+    <script src="/design-system/docs.js"></script>
+  </body>
+</html>

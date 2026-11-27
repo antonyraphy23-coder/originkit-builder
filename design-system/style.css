@@ -46,10 +46,11 @@ h2 { font-size: var(--fs-lg); font-weight: 500; color: var(--text-1); }
 .panel.light small { color: #6B6B6B; }
 
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: var(--r-md); font-weight: 500; cursor: pointer; }
-.btn-primary { background: var(--action-bg); color: var(--action-fg); }
-.btn-primary:hover { background: var(--action-bg-hover); }
-.btn-secondary { border: 1px solid var(--border-3); color: var(--text-1); }
-.btn-secondary:hover { background: var(--bg-3); }
+.btn-primary { background: var(--btn-primary-bg); color: var(--btn-primary-fg); border: 1px solid var(--btn-primary-border); }
+.btn-primary:hover { background: var(--btn-primary-bg-hover); }
+.btn-primary svg.lucide { fill: var(--btn-primary-fg); color: var(--btn-primary-bg); stroke-width: 2; }
+.btn-secondary { border: 1px solid var(--btn-secondary-border); color: var(--btn-secondary-fg); }
+.btn-secondary:hover { background: var(--btn-secondary-bg-hover); }
 .btn-ghost { color: var(--text-2); }
 .btn-ghost:hover { background: var(--bg-2); color: var(--text-1); }
 .btn-disabled { color: var(--text-4); border: 1px solid var(--border-1); cursor: not-allowed; }
@@ -156,3 +157,10 @@ h2 { font-size: var(--fs-lg); font-weight: 500; color: var(--text-1); }
 @media (prefers-reduced-motion: reduce) { .pk-bar.max .pk-fill { animation: none; } }
 .pk-empty { padding: 18px; border-radius: var(--r-lg); background: var(--bg-0); text-align: center; color: var(--text-3); font-size: var(--fs-xs); }
 .pk-note { font-size: var(--fs-xs); color: var(--text-2); }
+/* Split button (New project) — same look as the sidebar */
+.split-demo { display: flex; width: 252px; height: 34px; border-radius: var(--r-md); background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-border); overflow: hidden; }
+.split-demo button { display: flex; align-items: center; gap: 8px; color: var(--btn-primary-fg); font-size: 15px; cursor: pointer; }
+.split-demo button:hover { background: var(--btn-primary-bg-hover); }
+.split-demo .main-act { flex: 1; padding: 0 10px; }
+.split-demo .main-act svg.lucide { fill: var(--btn-primary-fg); color: var(--btn-primary-bg); stroke-width: 2; }
+.split-demo .more { width: 40px; justify-content: center; border-left: 1px solid var(--btn-primary-divider); }

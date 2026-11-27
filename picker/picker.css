@@ -3,7 +3,7 @@
 #model-btn { gap: 6px; }
 #model-btn .claude { width: 14px; height: 14px; color: #D97757; }
 .picker { position: absolute; top: calc(100% + 8px); right: 56px; z-index: 20; color: var(--text-2);
-  background: var(--bg-1); border: 1px solid var(--border-2); border-radius: var(--r-xl);
+  background: var(--surface-overlay); border: 1px solid var(--border-3); border-radius: var(--r-xl);
   box-shadow: 0 24px 60px rgb(0 0 0 / .35), 0 2px 8px rgb(0 0 0 / .2); font: var(--fs-sm)/1.4 var(--font-ui); text-align: left;
   animation: pick-in .14s ease-out; }
 .picker[hidden] { display: none; }

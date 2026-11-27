@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="/ds/theme.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Badges & banners — OriginKit design system</title>
+    <link rel="icon" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/ds/tokens.css" />
+    <link rel="stylesheet" href="/design-system/style.css" />
+    <link rel="stylesheet" href="/design-system/docs.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <main class="page">
+      <h1>Badges & banners</h1>
+      <p class="lede">Status pills and notices. Color always means a state.</p>
+      <section>
+        <h2>Status badges</h2>
+        <p class="sub">Dark tint with colored text, never a bright fill.</p>
+        <div class="row" >
+            <span class="status s-success">Published</span>
+            <span class="status s-neutral">Draft</span>
+            <span class="status s-warning">Needs review</span>
+            <span class="status s-danger">Failed</span>
+          </div>
+      </section>
+      <section>
+        <h2>Banner</h2>
+        <p class="sub">For a result or a warning above content.</p>
+        <div class="banner ok"><i data-lucide="shield-check"></i><div>No issues found<p>Your workspace is clean.</p></div></div>
+      </section>
+      <section>
+        <h2>Usage</h2>
+        <p class="sub"></p>
+        <div class="ds-block"><div class="ds-blockhead">Usage</div><pre class="ds-code">&lt;span class="status s-success">Published&lt;/span>
+&lt;span class="status s-neutral">Draft&lt;/span>
+&lt;span class="status s-warning">Needs review&lt;/span>
+&lt;span class="status s-danger">Failed&lt;/span></pre></div><p class="ds-cap">Demo classes live in <code>/design-system/style.css</code>. The screens still style these with their own CSS. Moving them onto shared classes is the next clean-up.</p>
+      </section>
+
+    </main>
+    <script src="/design-system/docs.js"></script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="/ds/theme.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tabs & toggles — OriginKit design system</title>
+    <link rel="icon" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/ds/tokens.css" />
+    <link rel="stylesheet" href="/components/extensions.css" />
+    <link rel="stylesheet" href="/design-system/style.css" />
+    <link rel="stylesheet" href="/design-system/docs.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <main class="page">
+      <h1>Tabs & toggles</h1>
+      <p class="lede">Switch between views, turn things on and off.</p>
+      <section>
+        <h2>Tabs</h2>
+        <p class="sub">Selected tab is raised one step with a border. Counts sit in the label.</p>
+        <div class="panel"><div class="tabs"><button class="on">My projects 14</button><button>Shared with me 0</button></div></div>
+      </section>
+      <section>
+        <h2>Compact tabs</h2>
+        <p class="sub">Inside popovers.</p>
+        <div class="panel ext" style="position:static;box-shadow:none;width:max-content"><div class="ext-tabs" role="tablist"><button class="on">Plugins<span>9</span></button><button>Skills<span>7</span></button></div></div>
+      </section>
+      <section>
+        <h2>Toggle</h2>
+        <p class="sub">On is white, like the primary action.</p>
+        <div class="panel"><div class="row"><button class="ext-tog" role="switch" aria-checked="true" aria-label="On"></button><span>On</span><button class="ext-tog" role="switch" aria-checked="false" aria-label="Off" style="margin-left:24px"></button><span>Off</span></div></div><script>document.addEventListener("click",e=>{const t=e.target.closest(".ext-tog");if(t)t.setAttribute("aria-checked",t.getAttribute("aria-checked")!=="true")});</script>
+      </section>
+      <div data-files="/components/extensions.css"></div>
+
+    </main>
+    <script src="/design-system/docs.js"></script>
+  </body>
+</html>

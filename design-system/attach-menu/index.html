@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="/ds/theme.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>+ menu — OriginKit design system</title>
+    <link rel="icon" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/ds/tokens.css" />
+    <link rel="stylesheet" href="/components/attach-menu.css" />
+    <link rel="stylesheet" href="/design-system/style.css" />
+    <link rel="stylesheet" href="/design-system/docs.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <main class="page">
+      <h1>+ menu</h1>
+      <p class="lede">The + in the prompt. Add files, a GitHub repo, a Figma design, or a skill or plugin to this message.</p>
+      <div data-files="/components/extensions.css,/components/attach-menu.css,/components/brand-icons.js,/components/extensions.js,/components/attach-menu.js"></div>
+      <section>
+        <h2>Menu</h2>
+        <p class="sub">Five items. Uploads and imports first, then Skills › and Plugins ›.</p>
+        <div><div class="ds-frame" data-src="/" data-open=".prompt .bar [aria-label=&quot;Attach&quot;]" data-title="+ menu, opened"></div><p class="ds-cap">+ menu, opened on the new-user home</p></div>
+      </section>
+      <section>
+        <h2>Skills › and Plugins ›</h2>
+        <p class="sub">A searchable panel beside the menu, grouped Active / Off or Connected / Not connected, with Manage ↗ at the bottom.</p>
+        <div><div class="ds-frame" data-src="/" data-open=".prompt .bar [aria-label=&quot;Attach&quot;] >> .am [data-sub=&quot;skills&quot;]" data-title="Skills submenu"></div><p class="ds-cap">Skills submenu</p></div>
+      </section>
+      <section>
+        <h2>Chips</h2>
+        <p class="sub">Everything picked becomes a chip above the prompt buttons. × removes it.</p>
+        <div class="stage"><div class="am-chips" style="margin:0">
+          <span class="am-chip"><i data-lucide="shapes"></i>brand-voice<button aria-label="Remove"><i data-lucide="x"></i></button></span>
+          <span class="am-chip"><i data-lucide="plug"></i>Refero<button aria-label="Remove"><i data-lucide="x"></i></button></span>
+          <span class="am-chip"><i data-lucide="file"></i>hero-reference.png<button aria-label="Remove"><i data-lucide="x"></i></button></span>
+          <span class="am-chip"><i data-lucide="figma"></i>Figma design<button aria-label="Remove"><i data-lucide="x"></i></button></span>
+        </div></div>
+        <p class="ds-cap">Cream on the light hero, raised dark in dark mode. Switch the theme in the sidebar to compare.</p>
+      </section>
+      <section>
+        <h2>Rules</h2>
+        <p class="sub"></p>
+        <ul class="rules" style="margin-top:0">
+          <li><b>This message only.</b> Picking a skill or plugin attaches it to the request. It never switches anything on globally.</li>
+          <li><b>Toggles live elsewhere.</b> Turning skills on or off, connecting plugins, writing or installing skills happen on the Plugins &amp; skills page (sidebar link, or Manage ↗).</li>
+          <li><b>Not connected?</b> A plugin that isn't connected shows Connect and opens the Plugins &amp; skills page on its category.</li>
+          <li><b>Imports check the link.</b> Attach stays disabled until the URL is a GitHub repo or a Figma file.</li>
+          <li><b>Needs</b> <code>extensions.js</code> loaded first. It shares the lists and logos through <code>window.Extensions</code>.</li>
+        </ul>
+      </section>
+    </main>
+    <script src="/design-system/docs.js"></script>
+  </body>
+</html>

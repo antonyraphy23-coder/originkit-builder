@@ -1,10 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
 :root {
   --cream: #F7F0E6;
   --ink: #141414;
   --ink-2: #3A3A3A;
-  --font: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font: var(--font-ui);
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -24,7 +24,7 @@ button { font: inherit; cursor: pointer; border: 0; }
 .brand img { width: 44px; height: 44px; }
 
 .intro { align-self: center; text-align: center; margin-top: -40px; }
-.intro h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.intro h1 { font-size: 28px; font-weight: 600; letter-spacing: -1.5px; }
 .intro p { margin-top: 10px; font-size: 17px; color: var(--ink-2); }
 
 .actions { width: min(320px, 100%); display: grid; gap: 14px; text-align: center; }

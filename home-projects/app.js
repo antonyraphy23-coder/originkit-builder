@@ -41,6 +41,7 @@ const sheet = document.getElementById('projects');
 const recentLink = document.getElementById('recent-projects');
 const bar = sheet.querySelector('.proj-bar');
 let ticking = false;
+const flow = document.body.dataset.scroll === 'flow';
 const grid = sheet.querySelector('.proj-grid');
 // The sheet's height (viewport − 16px, in CSS) makes the page's own max scroll the parking spot.
 const parkAt = () => Math.max(1, main.scrollHeight - main.clientHeight);
@@ -49,6 +50,7 @@ function updateDim() {
   const range = parkAt();
   const p = Math.min(1, Math.max(0, main.scrollTop / range));
   hero.style.setProperty('--p', p.toFixed(3));
+  if (flow) hero.style.setProperty('--y', main.scrollTop);   // flow option: heading + prompt scroll with the page, fire stays put
   const parked = main.scrollTop >= range - 1;
   recentLink.classList.toggle('active', parked);   // highlighted only while the projects panel is in view
   if (!parked && grid.scrollTop) grid.scrollTop = 0; // sheet left its spot: show cards from the top
@@ -63,3 +65,22 @@ document.getElementById('recent-projects').addEventListener('click', e => {
   e.preventDefault();
   main.scrollTo({ top: parkAt(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
 });
+
+// Projects toolbar: sort + grid/list view
+(() => {
+  const grid = document.querySelector('.proj-grid'); if (!grid) return;
+  const cards = [...grid.querySelectorAll('.card-p')];   // original order = last edited
+  const title = c => c.querySelector('.card-title').textContent.trim().toLowerCase();
+  const status = c => c.querySelector('.status')?.textContent.trim() || '';
+  document.querySelector('.proj-sort select')?.addEventListener('change', e => {
+    const by = e.target.value, list = [...cards];
+    if (by === 'name') list.sort((a, b) => title(a).localeCompare(title(b)));
+    if (by === 'status') list.sort((a, b) => status(b).localeCompare(status(a)) || title(a).localeCompare(title(b)));   // Published first
+    grid.append(...list);
+  });
+  document.querySelector('.proj-view')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-view]'); if (!b) return;
+    b.parentElement.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    grid.classList.toggle('list', b.dataset.view === 'list');
+  });
+})();

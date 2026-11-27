@@ -1,4 +1,4 @@
-// "New" dropdown on the split button: Chat · From a folder · From a GitHub repository
+// "New" dropdown on the split button: Chat · From a folder · From a GitHub repository · Join with a code
 (() => {
   const split = document.querySelector('.split'); if (!split) return;
   const more = split.querySelector('.more');
@@ -15,6 +15,12 @@
       <input type="url" placeholder="https://github.com/owner/repo" aria-label="GitHub repository URL" required />
       <div class="nm-row"><button type="button" class="nm-btn ghost">Cancel</button><button type="submit" class="nm-btn primary" disabled>Import</button></div>
     </form>
+    <div class="nm-sep" role="separator"></div>
+    <button class="nm-item" role="menuitem" data-act="code"><i data-lucide="key-round"></i>Join with a code</button>
+    <form class="nm-repo nm-code" hidden>
+      <input placeholder="Invite code" aria-label="Invite code" autocomplete="off" spellcheck="false" required />
+      <div class="nm-row"><button type="button" class="nm-btn ghost">Cancel</button><button type="submit" class="nm-btn primary" disabled>Join</button></div>
+    </form>
     <div class="nm-status" role="status" hidden></div>
     <input type="file" webkitdirectory hidden aria-hidden="true" tabindex="-1" />`;
   split.appendChild(menu);
@@ -22,12 +28,12 @@
   if (window.lucide) lucide.createIcons();
 
   const items = () => [...menu.querySelectorAll('.nm-item')];
-  const repo = menu.querySelector('.nm-repo'), url = repo.querySelector('input'), go = repo.querySelector('[type=submit]');
+  const repo = menu.querySelector('.nm-repo:not(.nm-code)'), code = menu.querySelector('.nm-code'), codeIn = code.querySelector('input'), join = code.querySelector('[type=submit]'), url = repo.querySelector('input'), go = repo.querySelector('[type=submit]');
   const status = menu.querySelector('.nm-status'), picker = menu.querySelector('input[type=file]');
   const say = t => { status.textContent = t; status.hidden = false; };
   function open(v) {
     menu.hidden = !v; more.setAttribute('aria-expanded', v);
-    if (v) { repo.hidden = true; status.hidden = true; items()[0].focus(); } else more.focus({ preventScroll: true });
+    if (v) { repo.hidden = code.hidden = true; status.hidden = true; items()[0].focus(); } else more.focus({ preventScroll: true });
   }
   more.addEventListener('click', e => { e.stopPropagation(); open(menu.hidden); });
   document.addEventListener('click', e => { if (!menu.hidden && !split.contains(e.target)) open(false); });
@@ -40,7 +46,8 @@
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (act === 'chat') { open(false); document.getElementById('new-project')?.click(); }
     if (act === 'folder') picker.click();
-    if (act === 'github') { repo.hidden = false; status.hidden = true; url.focus(); }
+    if (act === 'github') { repo.hidden = false; code.hidden = true; status.hidden = true; url.focus(); }
+    if (act === 'code') { code.hidden = false; repo.hidden = true; status.hidden = true; codeIn.focus(); }
   });
   picker.addEventListener('change', () => {
     const f = picker.files[0]; if (!f) return;
@@ -51,4 +58,9 @@
   repo.querySelector('.ghost').addEventListener('click', () => { repo.hidden = true; items()[2].focus(); });
   repo.addEventListener('submit', e => { e.preventDefault(); if (!valid(url.value)) return;
     say(`Importing ${url.value.trim().replace('https://github.com/', '')}…`); repo.hidden = true; });   // ponytail: placeholder until import exists
+  // Join with a code — ponytail: format check only, no join API yet
+  const okCode = v => /^[A-Za-z0-9-]{6,}$/.test(v.trim());
+  codeIn.addEventListener('input', () => { join.disabled = !okCode(codeIn.value); });
+  code.querySelector('.ghost').addEventListener('click', () => { code.hidden = true; menu.querySelector('[data-act="code"]').focus(); });
+  code.addEventListener('submit', e => { e.preventDefault(); if (!okCode(codeIn.value)) return; say(`Joining ${codeIn.value.trim().toUpperCase()}…`); code.hidden = true; });
 })();

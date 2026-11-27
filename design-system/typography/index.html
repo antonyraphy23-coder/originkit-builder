@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="/ds/theme.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Typography — OriginKit design system</title>
+    <link rel="icon" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/ds/tokens.css" />
+    <link rel="stylesheet" href="/design-system/style.css" />
+    <link rel="stylesheet" href="/design-system/docs.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <main class="page">
+      <h1>Typography</h1>
+      <p class="lede">One family everywhere: IBM Plex Sans for the interface, headings, the prompt and log-in.</p>
+      <div data-files="/ds/tokens.css"></div>
+      <section>
+        <h2>Families</h2>
+        <p class="sub">One family. The display token points at it so headings stay in step.</p>
+        <div class="ds-grid2">
+          <button class="ds-card" data-copy="var(--font-ui)" style="text-align:left"><span>--font-ui · 400, 500, 600</span><b style="font:500 28px/1.2 var(--font-ui)">IBM Plex Sans</b><span>Everything in the interface: nav, buttons, body, labels.</span></button>
+          <button class="ds-card" data-copy="var(--font-display)" style="text-align:left"><span>--font-display · 600</span><b style="font:600 28px/1.2 var(--font-display);letter-spacing:-1.5px">IBM Plex Sans</b><span>Same family as the UI, at 600 with -1.5px spacing for the hero heading.</span></button></div>
+      </section>
+      <section>
+        <h2>Scale</h2>
+        <p class="sub">Click a size to copy it.</p>
+        <div class="scale"><button data-copy="var(--fs-2xl)"><code>--fs-2xl</code><span class="v" data-val="fs-2xl"></span><span style="font:600 var(--fs-2xl)/1.2 var(--font-display);letter-spacing:-1.5px;color:var(--text-1)">What are you launching today?</span></button><button data-copy="var(--fs-xl)"><code>--fs-xl</code><span class="v" data-val="fs-xl"></span><span style="font-size:var(--fs-xl);color:var(--text-1)">Projects</span></button><button data-copy="var(--fs-lg)"><code>--fs-lg</code><span class="v" data-val="fs-lg"></span><span style="font-size:var(--fs-lg);font-weight:500;color:var(--text-1)">Single Glass Keyboard</span></button><button data-copy="var(--fs-md)"><code>--fs-md</code><span class="v" data-val="fs-md"></span><span style="font-size:var(--fs-md)">Recent projects</span></button><button data-copy="var(--fs-sm)"><code>--fs-sm</code><span class="v" data-val="fs-sm"></span><span style="font-size:var(--fs-sm);color:var(--text-3)">20h ago</span></button><button data-copy="var(--fs-xs)"><code>--fs-xs</code><span class="v" data-val="fs-xs"></span><span style="font-size:var(--fs-xs);color:var(--text-3)">Version 0.2.22</span></button></div>
+      </section>
+      <section>
+        <h2>Weights</h2>
+        <p class="sub">Two weights do the work: 400 for text, 500 for titles and selected states, 600 with -1.5px letter spacing for the hero heading.</p>
+        <div class="ds-block"><div class="ds-blockhead">Usage</div><pre class="ds-code">font: 500 var(--fs-lg)/1.3 var(--font-ui);   /* title */
+font: var(--fs-sm)/1.5 var(--font-ui);       /* body */
+font: 600 34px/1.2 var(--font-display); letter-spacing: -1.5px;   /* hero heading */</pre></div>
+      </section>
+
+    </main>
+    <script src="/design-system/docs.js"></script>
+  </body>
+</html>

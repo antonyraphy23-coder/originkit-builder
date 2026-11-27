@@ -1,28 +1,42 @@
 /* OriginKit design tokens — the single source of truth.
    Change a value here and every page that links this file (and the /design-system/ page) updates.
+   Surface values sampled from Replit's dark UI (cool, slightly blue-grey).
    Rule of thumb (from Replit): each layer sits exactly one step above what it's on;
    borders separate, text tiers carry hierarchy, color only means something. */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Inter+Tight:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
 :root {
   /* Surfaces — back to front */
-  --bg-0: #191919;      /* shell: sidebar, tab bar */
-  --bg-1: #1F1F1F;      /* main panels: projects sheet, cards in sidebar */
-  --bg-2: #252525;      /* raised: project cards, hover on panels */
-  --bg-3: #2C2C2C;      /* interactive: selected nav, active tab, inputs on hover */
-  --bg-4: #343434;      /* hover on raised items */
-  --bg-inset: #141414;  /* recessed wells: previews, empty states */
+  --bg-0: #131314;      /* shell: sidebar, tab bar */
+  --bg-1: #1E1E1F;      /* main panels: projects sheet */
+  --bg-2: #242525;      /* raised: project cards, prompt, banners */
+  --bg-3: #29292B;      /* interactive: buttons, sidebar cards, selected nav, active tab */
+  --bg-4: #2F2F31;      /* hover on interactive items; controls on overlays */
+  --bg-5: #363638;      /* controls sitting on an overlay (buttons, tiles in menus) */
+  --bg-6: #3D3D40;      /* hover on overlay controls */
+  --bg-inset: #0F0F10;  /* recessed wells: previews, empty states, inputs */
+
+  /* Elevation — which surface each layer uses. RULE: anything placed on a surface
+     must sit at least TWO steps above it (or one step + a border), never on the same step.
+       shell   bg-0 → controls bg-3
+       panel   bg-1 → controls bg-3
+       overlay bg-2 (menus, popovers, dialogs, pickers) → controls bg-5, borders border-4
+     Disabled = same fill, text-4. Never fade with opacity (it vanishes on dark). */
+  --surface-shell: var(--bg-0);
+  --surface-panel: var(--bg-1);
+  --surface-overlay: var(--bg-2);
 
   /* Borders — do most of the separating */
-  --border-1: #2A2A2A;  /* subtle dividers */
-  --border-2: #333333;  /* default outline */
-  --border-3: #474747;  /* hover / emphasis */
+  --border-1: #2A2A2C;  /* subtle dividers */
+  --border-2: #303032;  /* default outline, panel edge */
+  --border-3: #404041;  /* emphasis: buttons, prompt, hover */
+  --border-4: #4E4E51;  /* control edges on overlays */
 
-  /* Text tiers — hierarchy lives here */
-  --text-1: #EDEDED;    /* titles, primary labels */
-  --text-2: #BDBDBD;    /* body, nav items */
-  --text-3: #8F8F8F;    /* meta, placeholders, section labels */
-  --text-4: #5C5C5C;    /* disabled, version */
+  /* Text tiers — hierarchy lives here (sampled from Replit) */
+  --text-1: #EBEBEB;    /* titles, primary labels */
+  --text-2: #D3D3D5;    /* body, nav items */
+  --text-3: #8A8C90;    /* meta, placeholders, section labels */
+  --text-4: #77777A;    /* disabled, version */
 
   /* Action — the one "do this" color (neutral for now) */
   --action-bg: #F2F2F2;
@@ -30,6 +44,18 @@
   --action-fg: #141414;
   --action-on-light-bg: #141414;   /* primary action sitting on a light surface (hero) */
   --action-on-light-fg: #FFFFFF;
+  /* Primary button on dark UI — raised dark fill, subtle border, white text */
+  --btn-primary-bg: var(--bg-3);
+  --btn-primary-bg-hover: #303032;
+  --btn-primary-border: var(--border-3);
+  --btn-primary-divider: var(--border-3);   /* split button seam */
+  --btn-primary-fg: #F2F2F2;
+  /* Secondary — one step below: same border, no fill */
+  --btn-secondary-border: var(--btn-primary-border);
+  --btn-secondary-fg: var(--btn-primary-fg);
+  --btn-secondary-bg-hover: var(--bg-4);
+  --btn-disabled-fg: var(--text-4);
+  --row-hover: var(--bg-3);   /* highlight for rows, menu items, ghost buttons */
   --focus: #F2F2F2;
   --focus-on-light: #141414;
 
@@ -39,14 +65,30 @@
   --danger-fg:  #F0716B;  --danger-bg:  rgb(240 113 107 / .14); --danger-border:  rgb(240 113 107 / .28);
   --neutral-fg: var(--text-2); --neutral-bg: var(--bg-3); --neutral-border: var(--border-2);
 
+  /* Spacing — 4px scale. Gaps and padding use these steps */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;  --space-4: 16px;  --space-5: 20px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
+
   /* Shape */
   --r-sm: 4px;  --r-md: 6px;  --r-lg: 8px;  --r-xl: 12px;  --r-2xl: 14px;  --r-pill: 999px;
 
   /* Type */
   --font-ui: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-ui);   /* one family everywhere: headings use Plex at 600 */
   --fs-xs: 12px;  --fs-sm: 13.5px;  --fs-md: 15px;  --fs-lg: 16px;  --fs-xl: 22px;  --fs-2xl: 34px;
 }
 
 /* Brand marks (provider logos) — not UI colors */
 :root { --brand-claude: #D97757; --brand-openai: var(--text-1); }
+
+/* Overlays (menus, popovers, dialogs, the model picker): controls step up so they
+   never match the surface they sit on. Add a new overlay's class here. */
+.am, .am-sub, .new-menu, .ext:not(.page), .sf-dialog, .picker, .theme-menu, [data-surface="overlay"] {
+  --btn-primary-bg: var(--bg-5);
+  --btn-primary-bg-hover: var(--bg-6);
+  --btn-primary-border: var(--border-4);
+  --btn-primary-divider: var(--border-4);
+  --btn-secondary-border: var(--border-4);
+  --btn-secondary-bg-hover: var(--bg-4);
+  --row-hover: var(--bg-4);   /* two steps above the overlay, never one */
+}

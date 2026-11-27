@@ -9,13 +9,16 @@
     <link rel="stylesheet" href="/ds/tokens.css" />
     <link rel="stylesheet" href="/home-hybrid/style.css" />
     <link rel="stylesheet" href="/components/new-menu.css" />
+    <link rel="stylesheet" href="/components/extensions.css" />
+    <link rel="stylesheet" href="/components/attach-menu.css" />
+    <link rel="stylesheet" href="/components/getting-started.css" />
     <link rel="stylesheet" href="/components/theme-toggle.css" />
     <link rel="stylesheet" href="/picker/picker.css" />
     <link rel="stylesheet" href="/picker/picker-h.css" />
     <link rel="stylesheet" href="/ds/theme-dark.css" />
     <script src="https://unpkg.com/lucide@latest"></script>
   </head>
-  <body>
+  <body data-ext-variant="page">
     <header class="tabbar">
       <button class="tb-btn" aria-label="Back"><i data-lucide="chevron-left"></i></button>
       <button class="tb-btn" aria-label="Forward"><i data-lucide="chevron-right"></i></button>
@@ -33,14 +36,14 @@
         <button class="main-act" id="new-project" aria-keyshortcuts="Meta+K Control+K" title="New project (⌘K)"><i data-lucide="circle-plus"></i>New project</button>
         <button class="more" aria-label="More ways to start"><i data-lucide="chevron-down"></i></button>
       </div>
-      <a class="nav" id="new-draft" href="/draft/"><i data-lucide="square-pen"></i>New draft</a>
-      <a class="nav"><i data-lucide="book-open"></i>Components</a>
+      <a class="nav" id="new-draft" href="/draft/new/"><i data-lucide="square-pen"></i>New draft</a>
 
-      <div class="card">
-        <b>Help more makers launch</b>
-        <p>Invite a friend and you both get extra credits.</p>
-        <button><i data-lucide="gift"></i>Invite a friend</button>
+      <div class="group">
+        <a class="nav"><i data-lucide="book-open"></i>Components</a>
+        <a class="nav ext-trigger" role="button" tabindex="0" data-ext-open><i data-lucide="blocks"></i>Plugins &amp; skills<span class="ext-count">1</span></a>
       </div>
+
+      <div class="gs" data-gs-done="0" role="region"></div>
       <div class="me-row"><img class="av" src="/assets/avatar.png" alt="" />My account
         <button class="icon-btn" aria-label="Settings"><i data-lucide="settings"></i></button>
       </div>
@@ -81,5 +84,10 @@
     <script src="/components/theme-toggle.js"></script>
     <script src="/picker/logos.js"></script>
     <script src="/picker/picker-h.js"></script>
+    <script src="/components/brand-icons.js"></script>
+    <script src="/components/skill-forms.js"></script>
+    <script src="/components/extensions.js"></script>
+    <script src="/components/attach-menu.js"></script>
+    <script src="/components/getting-started.js"></script>
   </body>
 </html>

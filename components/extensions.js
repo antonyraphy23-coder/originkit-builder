@@ -8,6 +8,7 @@
   const cls = v => 'ext ' + v + (page ? ' page' : '');
   let variant = BASE;
   const QUICK = 4;   // available items shown in the quick popover
+  const FOOT = document.body.hasAttribute('data-ext-foot');   // C2: Manage all + "N more" share one footer bar
   const GH = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.52c.48.09.65-.2.65-.46v-1.6c-2.64.57-3.2-1.27-3.2-1.27-.43-1.1-1.06-1.39-1.06-1.39-.86-.59.07-.58.07-.58.95.07 1.45.98 1.45.98.85 1.45 2.22 1.03 2.76.79.09-.61.33-1.03.6-1.27-2.11-.24-4.33-1.05-4.33-4.69 0-1.04.37-1.89.98-2.55-.1-.24-.42-1.21.09-2.52 0 0 .8-.26 2.61.97a9.1 9.1 0 0 1 4.76 0c1.81-1.23 2.61-.97 2.61-.97.51 1.31.19 2.28.09 2.52.61.66.98 1.51.98 2.55 0 3.65-2.23 4.45-4.35 4.68.34.3.65.88.65 1.78v2.64c0 .26.17.56.66.46A9.5 9.5 0 0 0 12 2.5z"/></svg>';
   const PLUGINS = [
     { name: 'Refero', cat: 'Design', desc: 'Design references and UI patterns', on: true, meta: '10 tools · remote' },
@@ -50,7 +51,7 @@
     if (img) return `<img src="${img}" alt="${it.name}" />`;
     return it.icon || it.name[0];
   };
-  const tile = it => `<span class="ext-tile">${tab === 'skills' ? '<i data-lucide="sparkle"></i>' : mark(it)}</span>`;
+  const tile = it => `<span class="ext-tile">${tab === 'skills' ? '<i data-lucide="shapes"></i>' : mark(it)}</span>`;
   const row = (it, i) => {
     const quick = variant === 'popover';
     const status = tab === 'plugins' && it.on && !quick ? '<span class="ext-status">Connected</span>' : '';
@@ -71,7 +72,7 @@
     const L = tab === 'plugins' ? ['Connected', 'Available'] : ['Active', 'Inactive'];
     return (on.length ? `<div class="ext-sec"><span>${L[0]}</span><span>${on.length}</span></div>${on.map(([it, i]) => row(it, i)).join('')}` : '')
          + (off.length ? `<div class="ext-sec"><span>${L[1]}</span><span>${off.length}</span></div>${(variant === 'popover' && !q ? off.slice(0, QUICK) : off).map(([it, i]) => row(it, i)).join('')}` : '')
-         + (variant === 'popover' && !q && off.length > QUICK ? `<button class="ext-seeall" data-manage="${tab === 'plugins' ? 'all' : 'off'}">See all ${off.length} ${L[1].toLowerCase()}<i data-lucide="arrow-right"></i></button>` : '');
+         + (variant === 'popover' && !FOOT && !q && off.length > QUICK ? `<button class="ext-seeall" data-manage="${tab === 'plugins' ? 'all' : 'off'}">See all ${off.length} ${L[1].toLowerCase()}<i data-lucide="arrow-right"></i></button>` : '');
   }
   const INTRO = { plugins: ['Plugins', 'Give the AI access to your tools and content.'], skills: ['Skills', 'Teach the AI your way of doing things. Skills run when a request calls for them.'] };
   const intro = (withTitle) => `<div class="ext-intro">${withTitle ? `<h3>${INTRO[tab][0]}</h3>` : ''}<p>${INTRO[tab][1]}</p></div>`;
@@ -97,6 +98,10 @@
     done: name => { justAdded = name || ''; tab = 'skills'; filter = 'all'; render(); },
     rerender: () => render(),
   });
+  // Toolbar badge = connected plugins; hidden at 0
+  const badge = () => { const el = trigger.querySelector('.ext-count'); if (!el) return;
+    const n = PLUGINS.filter(p => p.on).length; el.textContent = n; el.hidden = !n;
+    trigger.setAttribute('aria-label', `Plugins & skills, ${n} plugin${n === 1 ? '' : 's'} connected`); };
   function render() {
     if (variant === 'window-tabs') {
       box.innerHTML = `<div class="ext-head"><div class="ext-title">Plugins & skills</div>${tabs()}${X}</div>
@@ -105,7 +110,7 @@
     } else if (variant === 'window-filter') {
       box.innerHTML = `<nav class="ext-nav">${page ? '<button class="ext-back" data-close><i data-lucide="arrow-left"></i>Back to app</button><div class="ext-navlabel">Plugins & skills</div>' : '<div class="ext-title">Plugins & skills</div>'}
           <button data-tab="plugins" class="${tab === 'plugins' ? 'on' : ''}"><i data-lucide="plug"></i>Plugins<span class="n">${count().plugins}</span></button>
-          <button data-tab="skills" class="${tab === 'skills' ? 'on' : ''}"><i data-lucide="sparkles"></i>Skills<span class="n">${count().skills}</span></button>
+          <button data-tab="skills" class="${tab === 'skills' ? 'on' : ''}"><i data-lucide="shapes"></i>Skills<span class="n">${count().skills}</span></button>
           <div class="ext-navlabel">Filter</div>
           ${FILTERS().map(([k, l, c]) => `<button class="ext-filter${filter === k ? ' on' : ''}" data-filter="${k}">${l}<span class="n">${c}</span></button>`).join('')}
           <div class="ext-navgrow"></div><div class="ext-navactions">${actions()}</div></nav>
@@ -118,11 +123,16 @@
     } else if (variant === 'window') {
       box.innerHTML = `<nav class="ext-nav"><div class="ext-title">Plugins & skills</div>
           <button data-tab="plugins" class="${tab === 'plugins' ? 'on' : ''}"><i data-lucide="plug"></i>Plugins<span class="n">${count().plugins}</span></button>
-          <button data-tab="skills" class="${tab === 'skills' ? 'on' : ''}"><i data-lucide="sparkles"></i>Skills<span class="n">${count().skills}</span></button></nav>
+          <button data-tab="skills" class="${tab === 'skills' ? 'on' : ''}"><i data-lucide="shapes"></i>Skills<span class="n">${count().skills}</span></button></nav>
         <div class="ext-main"><div class="ext-head ext-head-main">${intro(true)}${X}</div>
           <div class="ext-tools">${search()}</div><div class="ext-body">${list()}</div>${foot()}</div>`;
     } else if (variant === 'popover') {
-      box.innerHTML = `<div class="ext-summary"><span class="ext-title">Plugins & skills</span><button class="ext-manage" data-manage="all">Manage all<i data-lucide="arrow-up-right"></i></button></div>
+      const more = (tab === 'plugins' ? PLUGINS : SKILLS).filter(x => !x.on).length - QUICK;
+      box.innerHTML = FOOT
+        ? `<div class="ext-head">${tabs()}${search()}</div>
+        <div class="ext-body">${list()}</div>
+        <div class="ext-pfoot">${more > 0 && !q ? `<button class="ext-more" data-manage="${tab === 'plugins' ? 'all' : 'off'}">${more} more ${tab === 'plugins' ? 'available' : 'inactive'}</button>` : '<span></span>'}<button class="ext-manage" data-manage="all">Manage all<i data-lucide="arrow-up-right"></i></button></div>`
+        : `<div class="ext-summary"><span class="ext-title">Plugins & skills</span><button class="ext-manage" data-manage="all">Manage all<i data-lucide="arrow-up-right"></i></button></div>
         <div class="ext-head">${tabs()}${search()}</div>
         <div class="ext-body">${list()}</div>`;
     } else {
@@ -131,6 +141,7 @@
         <div class="ext-body">${list()}</div>${foot()}`;
     }
     if (window.lucide) lucide.createIcons();
+    badge();
     if (variant === 'popover') place();
   }
   function place() {
@@ -150,8 +161,9 @@
     box.hidden = !v; scrim.hidden = !v || page || variant === 'popover'; trigger.setAttribute('aria-expanded', v);
     if (v) { render(); box.querySelector('input')?.focus({ preventScroll: true }); } else trigger.focus({ preventScroll: true });
   }
-  trigger.setAttribute('aria-haspopup', 'dialog'); trigger.setAttribute('aria-expanded', 'false');
+  badge(); trigger.setAttribute('aria-haspopup', 'dialog'); trigger.setAttribute('aria-expanded', 'false');
   trigger.addEventListener('click', e => { e.stopPropagation(); open(box.hidden); });
+  trigger.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && trigger.tagName !== 'BUTTON') { e.preventDefault(); trigger.click(); } });
   scrim.addEventListener('click', () => open(false));
   document.addEventListener('click', e => { if (variant === 'popover' && !box.hidden && !box.contains(e.target)) open(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) open(false); });
@@ -174,8 +186,13 @@
     if (t.classList.contains('ext-connect')) { it.on = true; it.meta = 'connected just now'; }   // ponytail: fake connect, no OAuth yet
     else it.on = t.getAttribute('aria-checked') !== 'true';
     if (tab === 'plugins' && t.classList.contains('ext-tog') && !it.on) it.meta = undefined;
-    if (variant === 'window-filter' || variant === 'popover') render(); else { box.querySelector('.ext-body').innerHTML = list(); if (window.lucide) lucide.createIcons(); }
+    if (variant === 'window-filter' || variant === 'popover') render(); else { box.querySelector('.ext-body').innerHTML = list(); if (window.lucide) lucide.createIcons(); badge(); }
   });
+  // Shared with the prompt's + menu (/components/attach-menu.js): same lists, logos, and a way into the full page
+  window.Extensions = {
+    plugins: PLUGINS, skills: SKILLS, mark,
+    manage(t = 'plugins', f = 'all') { tab = t; q = ''; if (box.hidden) open(true); if (variant !== 'window-filter' && variant !== 'page') manage(f); filter = f; render(); },
+  };
   if (document.body.hasAttribute('data-ext-demo')) setTimeout(() => {
     open(true);
     const h = location.hash.slice(1);

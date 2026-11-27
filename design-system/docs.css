@@ -1,0 +1,79 @@
+/* Design system docs shell. Demo styles live in style.css; values come from /ds/tokens.css */
+body { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+.ds-nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 1px;
+  padding: var(--space-4) var(--space-3); border-right: 1px solid var(--border-1); scrollbar-width: thin; }
+.ds-brand { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2) var(--space-4); color: var(--text-1); font-weight: 500; text-decoration: none; }
+.ds-brand img { width: 20px; height: 20px; }
+.ds-brand span { color: var(--text-3); font-weight: 400; }
+.ds-navlabel { padding: var(--space-4) var(--space-2) var(--space-2); font-size: var(--fs-xs); color: var(--text-3); }
+.ds-nav a:not(.ds-brand) { display: flex; align-items: center; gap: var(--space-2); height: 32px; padding: 0 var(--space-2); border-radius: var(--r-md);
+  color: var(--text-2); font-size: var(--fs-sm); text-decoration: none; }
+.ds-nav a:not(.ds-brand):hover { background: var(--bg-2); color: var(--text-1); }
+.ds-nav a.on { background: var(--bg-3); color: var(--text-1); }
+.ds-nav a svg.lucide { width: 13px; height: 13px; margin-left: auto; color: var(--text-4); }
+.ds-navgrow { flex: 1; min-height: var(--space-4); }
+.ds-theme { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; border-radius: var(--r-md); background: var(--bg-inset); border: 1px solid var(--border-1); }
+.ds-theme button { display: flex; align-items: center; justify-content: center; gap: 6px; height: 28px; border-radius: var(--r-sm); color: var(--text-3); font-size: var(--fs-xs); cursor: pointer; }
+.ds-theme button[aria-checked="true"] { background: var(--bg-3); color: var(--text-1); }
+.ds-theme svg.lucide { width: 13px; height: 13px; }
+
+.page { width: 100%; max-width: 1000px; margin: 0; padding: var(--space-16) var(--space-12) 96px; }
+.page > h1 { margin-bottom: var(--space-2); }
+.page section { margin-top: var(--space-12); }
+
+/* Click to copy */
+[data-copy] { cursor: copy; }
+button.sw { display: block; width: 100%; padding: 0; text-align: left; font: inherit; color: inherit; }
+button.sw:hover { border-color: var(--border-3); }
+.sw .meta > span { display: block; }
+.ds-toast { position: fixed; left: 50%; bottom: var(--space-6); transform: translate(-50%, 8px); padding: var(--space-2) var(--space-3); border-radius: var(--r-md);
+  background: var(--action-bg); color: var(--action-fg); font-size: var(--fs-sm); opacity: 0; pointer-events: none; transition: .15s; z-index: 100; }
+.ds-toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* Code + files */
+.ds-block { margin-top: var(--space-4); border-radius: var(--r-lg); border: 1px solid var(--border-1); background: var(--bg-inset); overflow: hidden; position: relative; }
+.ds-blockhead { padding: var(--space-2) var(--space-3); font-size: var(--fs-xs); color: var(--text-3); border-bottom: 1px solid var(--border-1); }
+pre.ds-code { margin: 0; padding: var(--space-3); overflow-x: auto; font: 12.5px/1.6 ui-monospace, 'SF Mono', Menlo, monospace; color: var(--text-2); }
+.ds-has-copy { position: relative; }
+.ds-copy { position: absolute; top: 5px; right: 6px; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: var(--r-sm);
+  font-size: var(--fs-xs); color: var(--text-3); cursor: pointer; z-index: 1; }
+.ds-copy:hover { background: var(--bg-3); color: var(--text-1); }
+.ds-copy svg.lucide { width: 12px; height: 12px; }
+.page > .ds-block:first-of-type, .lede + .ds-block { margin-top: var(--space-6); }
+
+/* Hero surface: changes with the theme, like the app's hero */
+.stage { padding: var(--space-6); border-radius: var(--r-xl); background: #F7F0E6; border: 1px solid #EADFD0; }
+[data-theme="dark"] .stage { background: #0A0A0A; border-color: var(--border-1); }
+
+/* Live preview of a real screen, scaled to fit */
+.ds-frame { position: relative; aspect-ratio: 1512 / 982; border-radius: var(--r-xl); overflow: hidden; border: 1px solid var(--border-2); background: var(--bg-inset); }
+.ds-frame iframe { position: absolute; top: 0; left: 0; width: 1512px; height: 982px; border: 0; transform: scale(var(--s, .6)); transform-origin: 0 0; pointer-events: auto; }
+.ds-frame + .ds-cap, .ds-cap { margin-top: var(--space-2); font-size: var(--fs-xs); color: var(--text-3); }
+.ds-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.ds-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+
+/* Overview cards */
+.ds-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+.ds-card { display: grid; gap: var(--space-1); padding: var(--space-4); border-radius: var(--r-lg); background: var(--bg-1); border: 1px solid var(--border-1); text-decoration: none; }
+.ds-card:hover { border-color: var(--border-3); }
+.ds-card b { color: var(--text-1); font-weight: 500; font-size: var(--fs-md); }
+.ds-card span { color: var(--text-3); font-size: var(--fs-sm); }
+
+/* Scales */
+.scale { display: grid; gap: 2px; }
+.scale > [data-copy] { display: grid; grid-template-columns: 140px 64px 1fr; align-items: center; gap: var(--space-4); padding: var(--space-2) var(--space-3);
+  border-radius: var(--r-md); text-align: left; font: inherit; color: var(--text-2); }
+.scale > [data-copy]:hover { background: var(--bg-1); }
+.scale code { color: var(--text-1); font-size: var(--fs-xs); }
+.scale .v { color: var(--text-3); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.scale .bar { height: 12px; border-radius: 2px; background: var(--text-3); }
+.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--space-2); }
+.icons > [data-copy] { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-4) var(--space-2); border-radius: var(--r-lg); background: var(--bg-1);
+  border: 1px solid var(--border-1); color: var(--text-2); font: inherit; font-size: var(--fs-xs); }
+.icons > [data-copy]:hover { border-color: var(--border-3); }
+.icons svg.lucide { width: 18px; height: 18px; color: var(--text-1); }
+button.tier { width: 100%; text-align: left; font: inherit; color: inherit; }
+button.tier:hover { border-color: var(--border-3); }
+.page a { color: var(--text-1); }
+button.sw .chip, button.sw .meta { display: block; }
+.sw .use { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

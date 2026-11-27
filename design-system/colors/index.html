@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="/ds/theme.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Colors — OriginKit design system</title>
+    <link rel="icon" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/ds/tokens.css" />
+    <link rel="stylesheet" href="/design-system/style.css" />
+    <link rel="stylesheet" href="/design-system/docs.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <main class="page">
+      <h1>Colors</h1>
+      <p class="lede">Every value is read live from the tokens. Click a swatch to copy it.</p>
+      <div data-files="/ds/tokens.css"></div>
+      <section>
+        <h2>Surfaces</h2>
+        <p class="sub">Back to front. Each layer sits exactly one step above what it's on.</p>
+        <div class="swatches" data-tokens="bg-0:Shell — sidebar, tab bar|bg-1:Main panels|bg-2:Raised — cards|bg-3:Interactive — selected, active|bg-4:Hover on raised|bg-inset:Recessed — previews"></div>
+      </section>
+      <section>
+        <h2>Elevation rule</h2>
+        <p class="sub">Every surface has a level. Anything placed on a surface sits at least two steps above it, or one step plus a border. Never the same step.</p>
+        <div class="swatches" data-tokens="surface-shell:Shell — sidebar, tab bar|surface-panel:Panel — main area, sheets|surface-overlay:Overlay — menus, popovers, dialogs, picker|bg-5:Controls on an overlay|bg-6:Hover on overlay controls|border-4:Control edges on an overlay"></div>
+        <div class="ds-block" style="margin-top:12px"><div class="ds-blockhead">Which fill goes where</div><pre class="ds-code">Surface            Controls (buttons, tiles)     Hover          Inputs
+shell    bg-0      bg-3 + border-3               bg-4           bg-inset
+panel    bg-1      bg-3 + border-3               bg-4           bg-inset
+overlay  bg-2      bg-5 + border-4               bg-6           bg-inset
+Row highlight: --row-hover (bg-3 on shell/panel, bg-4 on overlays)
+Disabled: keep the fill, text-4. Never fade with opacity.</pre></div>
+        <ul class="rules"><li><b>New overlay?</b> Add its class to the overlay rule at the end of <code>/ds/tokens.css</code>, or put <code>data-surface="overlay"</code> on it. Its buttons switch to the overlay fills automatically.</li><li><b>Why:</b> a button on the same grey as its menu disappears. The step makes it read as a control.</li></ul>
+      </section>
+      <section>
+        <h2>Layering in use</h2>
+        <p class="sub">How the steps stack. Borders do the separating.</p>
+        <div class="stack"><small>bg-0 · shell</small>
+          <div class="l1"><small>bg-1 · panel</small>
+            <div class="l2"><span class="inset"></span><div><small style="margin:0 0 6px">bg-2 · card, with bg-inset well</small><span class="l3">bg-3 · selected</span></div></div>
+          </div>
+      </section>
+      <section>
+        <h2>Borders</h2>
+        <p class="sub">Subtle dividers, default outlines, hover emphasis.</p>
+        <div class="swatches" data-tokens="border-1:Subtle dividers|border-2:Default outline|border-3:Hover / emphasis"></div>
+      </section>
+      <section>
+        <h2>Text tiers</h2>
+        <p class="sub">Hierarchy lives in text brightness, not background color.</p>
+        <div class="tiers"><button class="tier" data-copy="var(--text-1)"><code>--text-1</code><span style="color:var(--text-1)">Titles and primary labels</span></button><button class="tier" data-copy="var(--text-2)"><code>--text-2</code><span style="color:var(--text-2)">Body copy and nav items</span></button><button class="tier" data-copy="var(--text-3)"><code>--text-3</code><span style="color:var(--text-3)">Meta, placeholders, section labels</span></button><button class="tier" data-copy="var(--text-4)"><code>--text-4</code><span style="color:var(--text-4)">Disabled items and version numbers</span></button></div>
+      </section>
+      <section>
+        <h2>Primary button</h2>
+        <p class="sub">Raised dark fill with a subtle border and white text. See <a href="/design-system/buttons/">Buttons</a>.</p>
+        <div class="swatches" data-tokens="btn-primary-bg:Fill|btn-primary-bg-hover:Hover|btn-primary-border:Border|btn-primary-divider:Split button seam|btn-primary-fg:Text and icon|btn-secondary-border:Secondary border|btn-secondary-bg-hover:Secondary hover"></div>
+      </section>
+      <section>
+        <h2>On-state and light surfaces</h2>
+        <p class="sub">White marks something as on or selected: toggles, radios, sliders, the send button. Black is the primary on the light hero.</p>
+        <div class="swatches" data-tokens="action-bg:On-state fill|action-bg-hover:On-state hover|action-fg:Text on white|action-on-light-bg:Primary on light surfaces|action-on-light-fg:Text on that|focus:Focus ring"></div>
+      </section>
+      <section>
+        <h2>Status</h2>
+        <p class="sub">A dark tint with colored text, never a bright fill. Color always means a state. See <a href="/design-system/badges/">Badges & banners</a>.</p>
+        <div class="swatches" data-tokens="success-fg:Success / Published|warning-fg:Warning|danger-fg:Danger / Delete|neutral-fg:Neutral / Draft"></div>
+      </section>
+      <section>
+        <h2>Brand marks</h2>
+        <p class="sub">Provider logo colors. Not for UI.</p>
+        <div class="swatches" data-tokens="brand-claude:Claude mark|brand-openai:OpenAI mark"></div>
+      </section>
+      <section>
+        <h2>Hero surface</h2>
+        <p class="sub">The area behind the prompt. Cream in light, near-black in dark — this is what the theme switch changes.</p>
+        <div class="ds-grid2"><div class="stage" style="background:#F7F0E6;border-color:#EADFD0;height:96px"></div><div class="stage" style="background:#0A0A0A;height:96px"></div></div><p class="ds-cap">Light #F7F0E6 · Dark #0A0A0A. Not tokens yet.</p>
+      </section>
+
+    </main>
+    <script src="/design-system/docs.js"></script>
+  </body>
+</html>

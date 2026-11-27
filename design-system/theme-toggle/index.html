@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="/ds/theme.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Theme toggle — OriginKit design system</title>
+    <link rel="icon" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/ds/tokens.css" />
+    <link rel="stylesheet" href="/design-system/style.css" />
+    <link rel="stylesheet" href="/design-system/docs.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <main class="page">
+      <h1>Theme toggle</h1>
+      <p class="lede">Light or dark, from the account gear in the sidebar.</p>
+      <div data-files="/ds/theme.js,/ds/theme-dark.css,/components/theme-toggle.css,/components/theme-toggle.js"></div>
+      <section>
+        <h2>Live</h2>
+        <p class="sub">Opened on the home screen.</p>
+        <div><div class="ds-frame" data-src="/home-projects/" data-open='.me-row .icon-btn[aria-label="Settings"]' data-title="Appearance menu, opened"></div><p class="ds-cap">Appearance menu, opened</p></div>
+      </section>
+      <section>
+        <h2>How it works</h2>
+        <p class="sub"></p>
+        <ul class="rules" style="margin-top:0"><li><b>Dark</b> is <code>?theme=dark</code> on any page. <code>theme.js</code> sets <code>&lt;html data-theme="dark"&gt;</code> and keeps the param on links.</li><li><b>Overrides</b> live in <code>/ds/theme-dark.css</code>, scoped per page. Never copy a page to make a dark version.</li><li><b>Nothing is stored</b>: the choice is in the URL.</li></ul>
+      </section>
+
+    </main>
+    <script src="/design-system/docs.js"></script>
+  </body>
+</html>

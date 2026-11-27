@@ -70,7 +70,7 @@ window.SkillForms = ctx => {
     const p = parse(f.src || '');
     if (!f.src) return '';
     if (!p) return `<div class="sf-detect bad"><i data-lucide="circle-alert"></i>Paste a GitHub link, owner/repo, an npx command or a site link.</div>`;
-    return `<div class="sf-detect"><span class="ext-tile"><i data-lucide="sparkle"></i></span><div class="ext-txt"><div class="ext-name">${esc(p.name)}</div><div class="ext-desc">From ${p.kind} · ${esc(p.src)}</div></div><span class="sf-found"><i data-lucide="check"></i>Found</span></div>`;
+    return `<div class="sf-detect"><span class="ext-tile"><i data-lucide="shapes"></i></span><div class="ext-txt"><div class="ext-name">${esc(p.name)}</div><div class="ext-desc">From ${p.kind} · ${esc(p.src)}</div></div><span class="sf-found"><i data-lucide="check"></i>Found</span></div>`;
   }
   const srcInput = () => `<input class="sf-input mono" data-field="src" value="${esc(f.src || '')}" placeholder="owner/repo, a GitHub link, npx skills add … or a site link" spellcheck="false" />`;
   const formats = () => `<div class="sf-formats"><span class="sf-label">Works with</span>${['benjitaylor/skills', 'https://github.com/anthropics/skills', 'npx skills add iart-ai/webgl-animation-skills'].map(x => `<button class="sf-chip mono" data-example="${x}">${x}</button>`).join('')}</div>`;
@@ -82,7 +82,7 @@ window.SkillForms = ctx => {
   }
   const sheet = () => `<div class="sf-sheet"><div class="sf-sheet-row">${srcInput()}<button class="ext-btn primary" data-form-install ${canDo() ? '' : 'disabled'}>Install</button><button class="ext-x" data-form-cancel aria-label="Close"><i data-lucide="x"></i></button></div>
       <div class="sf-detect-slot">${detected()}</div>
-      <div class="sf-popular"><span class="sf-label">Popular skills</span>${POPULAR.map(([repo, n, d]) => `<div class="ext-row"><span class="ext-tile"><i data-lucide="sparkle"></i></span><div class="ext-txt"><div class="ext-name">${n}</div><div class="ext-desc">${d} · ${repo}</div></div><button class="ext-connect" data-quick="${repo}" data-qname="${n}" data-qdesc="${d}">Install</button></div>`).join('')}</div></div>`;
+      <div class="sf-popular"><span class="sf-label">Popular skills</span>${POPULAR.map(([repo, n, d]) => `<div class="ext-row"><span class="ext-tile"><i data-lucide="shapes"></i></span><div class="ext-txt"><div class="ext-name">${n}</div><div class="ext-desc">${d} · ${repo}</div></div><button class="ext-connect" data-quick="${repo}" data-qname="${n}" data-qdesc="${d}">Install</button></div>`).join('')}</div></div>`;
   const dialog = () => `<div class="sf-dialog-scrim" data-form-cancel></div><div class="sf-dialog" role="dialog" aria-label="Install a skill">
       <h3>Install a skill</h3><p>Paste where the skill lives. You’ll see what we found before installing.</p>
       ${srcInput()}<div class="sf-detect-slot">${detected()}</div>

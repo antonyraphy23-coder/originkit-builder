@@ -9,13 +9,16 @@
     <link rel="stylesheet" href="/ds/tokens.css" />
     <link rel="stylesheet" href="/home-projects/style.css" />
     <link rel="stylesheet" href="/components/new-menu.css" />
+    <link rel="stylesheet" href="/components/extensions.css" />
+    <link rel="stylesheet" href="/components/attach-menu.css" />
+    <link rel="stylesheet" href="/components/getting-started.css" />
     <link rel="stylesheet" href="/components/theme-toggle.css" />
     <link rel="stylesheet" href="/picker/picker.css" />
     <link rel="stylesheet" href="/picker/picker-h.css" />
     <link rel="stylesheet" href="/ds/theme-dark.css" />
     <script src="https://unpkg.com/lucide@latest"></script>
   </head>
-  <body>
+  <body data-ext-variant="page">
     <header class="tabbar">
       <button class="tb-btn" aria-label="Back"><i data-lucide="chevron-left"></i></button>
       <button class="tb-btn" aria-label="Forward"><i data-lucide="chevron-right"></i></button>
@@ -33,11 +36,12 @@
         <button class="main-act" id="new-project" aria-keyshortcuts="Meta+K Control+K" title="New project (⌘K)"><i data-lucide="circle-plus"></i>New project</button>
         <button class="more" aria-label="More ways to start"><i data-lucide="chevron-down"></i></button>
       </div>
-      <a class="nav" id="new-draft" href="/draft/"><i data-lucide="square-pen"></i>New draft</a>
+      <a class="nav" id="new-draft" href="/draft/new/"><i data-lucide="square-pen"></i>New draft</a>
 
       <div class="group">
         <a class="nav" id="recent-projects" href="#projects"><i data-lucide="clock"></i>Recent projects</a>
         <a class="nav"><i data-lucide="book-open"></i>Components</a>
+        <a class="nav ext-trigger" role="button" tabindex="0" data-ext-open><i data-lucide="blocks"></i>Plugins &amp; skills<span class="ext-count">1</span></a>
       </div>
 
       <div class="group">
@@ -50,11 +54,7 @@
         <a class="nav"><span class="tile">H</span>Hero section</a>
       </div>
 
-      <div class="card">
-        <b>Help more makers launch</b>
-        <p>Invite a friend and you both get extra credits.</p>
-        <button><i data-lucide="gift"></i>Invite a friend</button>
-      </div>
+      <div class="gs" data-gs-done="2" role="region"></div>
       <div class="me-row"><img class="av" src="/assets/avatar.png" alt="" />My account
         <button class="icon-btn" aria-label="Settings"><i data-lucide="settings"></i></button>
       </div>
@@ -97,9 +97,16 @@
             <button role="tab" aria-selected="false">Shared with me <span>0</span></button>
           </div>
           <span class="spacer"></span>
-          <button class="ghost"><i data-lucide="key-round"></i>Join with a code</button>
-          <button class="ghost"><i data-lucide="plug"></i>Plugins</button>
-          <button class="ghost"><i data-lucide="sparkles"></i>Skills</button>
+          <label class="proj-sort"><i data-lucide="arrow-down-up"></i>
+            <select aria-label="Sort projects">
+              <option value="edited">Last edited</option>
+              <option value="name">Name</option>
+              <option value="status">Status</option>
+            </select><i data-lucide="chevron-down"></i></label>
+          <div class="proj-view" role="group" aria-label="View">
+            <button aria-pressed="true" data-view="grid" aria-label="Grid view" title="Grid"><i data-lucide="layout-grid"></i></button>
+            <button aria-pressed="false" data-view="list" aria-label="List view" title="List"><i data-lucide="list"></i></button>
+          </div>
         </div>
         <div class="proj-grid">
           <article class="card-p" tabindex="0">
@@ -175,5 +182,10 @@
     <script src="/components/theme-toggle.js"></script>
     <script src="/picker/logos.js"></script>
     <script src="/picker/picker-h.js"></script>
+    <script src="/components/brand-icons.js"></script>
+    <script src="/components/skill-forms.js"></script>
+    <script src="/components/extensions.js"></script>
+    <script src="/components/attach-menu.js"></script>
+    <script src="/components/getting-started.js"></script>
   </body>
 </html>
