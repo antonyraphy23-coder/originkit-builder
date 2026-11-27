@@ -1,3 +1,4 @@
+@import url('/components/project-card.css');
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
 :root {
@@ -47,7 +48,7 @@ svg.lucide { width: 16px; height: 16px; stroke-width: 1.75; flex: none; }
 .av { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none;
   font: 600 11px var(--font); color: #fff; background: linear-gradient(135deg, var(--flame-1), var(--flame-2)); }
 .icon-btn { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; }
-.icon-btn:hover { background: #262626; }
+.icon-btn:hover { background: var(--bg-4); }
 .split { display: flex; height: 34px; border-radius: 6px; background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-border); margin-bottom: 10px; overflow: hidden; }
 .split button { display: flex; align-items: center; gap: 8px; color: var(--btn-primary-fg); font-size: 15px; }
 .split button:hover { background: var(--btn-primary-bg-hover); }
@@ -174,7 +175,7 @@ body { grid-template-rows: 40px minmax(0, 1fr); }
 body > .tabbar { grid-area: 1 / 1 / 2 / 3; }
 body > .side { grid-area: 2 / 1; }
 body > .main { grid-area: 2 / 2; margin-top: 0; }
-.tabbar { display: flex; align-items: center; gap: 6px; padding: 0 12px 0 92px; background: var(--side);
+.tabbar { display: flex; align-items: center; gap: 6px; padding: 0 12px 0 17px; background: var(--side);
   font: 15px 'IBM Plex Sans', var(--font); color: #8A8A8A; }
 .tb-btn { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; color: var(--text-4); }
 .tb-btn:hover { background: var(--bg-2); color: var(--text-2); }
@@ -237,53 +238,15 @@ body > .main { display: block; overflow-y: auto; overscroll-behavior: contain; }
 .proj-bar .ghost:hover { background: #262626; }
 
 .proj-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
-.card-p { display: block; color: inherit; cursor: pointer; }
-.card-p .thumb { aspect-ratio: 16 / 10; border-radius: 8px; border: 1px solid #2C2C2C;
-  background: #000 center / cover no-repeat; transition: border-color .15s, transform .2s; }
-.card-p:hover .thumb { border-color: #444; transform: translateY(-2px); }
-.card-p .thumb.empty { display: grid; place-items: center; background: #232323; color: #6E6E6E;
-  font: 400 44px 'IBM Plex Sans', var(--font); }
-.card-title { margin-top: 12px; font-weight: 500; color: #F2F2F2; }
-.card-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 13.5px; color: #8F8F8F; }
-.card-meta .when { margin-left: auto; }
-.card-meta .domain { display: inline-flex; align-items: center; gap: 4px; color: #BDBDBD; text-decoration: underline;
-  text-underline-offset: 3px; text-decoration-color: #555; }
-.card-meta .domain svg.lucide { width: 13px; height: 13px; }
-.card-meta .domain:hover { color: #F2F2F2; }
 .badge { padding: 1px 8px; border-radius: 4px; background: #2A2A2A; border: 1px solid #333; color: #BDBDBD; font-size: 12.5px; }
 
 @media (max-width: 1100px) { .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* Cards: one rounded tile, dark preview well on top, lighter footer */
-.proj-grid { gap: 24px; }
-.card-p { border-radius: 12px; overflow: hidden; background: #2E2E2E; outline: none; transition: background .15s; }
-.card-p:hover, .card-p:focus-visible { background: #363636; }
-.card-p:focus-visible { box-shadow: 0 0 0 2px #F2F2F2; }
-.card-p .thumb, .card-p:hover .thumb { aspect-ratio: 1.95 / 1; border: 0; border-radius: 0; transform: none;
-  background: #1B1B1B center / contain no-repeat; }
-.card-p .thumb.empty { background: #1B1B1B; color: #3A3A3A; }
-.card-foot { padding: 14px 16px 16px; }
-.card-foot .card-title { margin: 0; font-size: 16px; font-weight: 400; color: #F2F2F2; }
-.card-foot .card-meta { margin-top: 4px; font-size: 14px; color: var(--text-3); gap: 0; }
-.card-foot .sep { margin: 0 7px; color: #6E6E6E; }
 
+.proj-grid { gap: 24px; }
 /* Contrast + hierarchy: panel (darkest) < preview well < card surface < hover */
 .projects { background: #141414; border-color: #262626; }
 .proj-search { background: #1C1C1C; }
-.card-p { background: #242424; border: 1px solid #333;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .05), 0 1px 2px rgb(0 0 0 / .4);
-  transition: background .15s, border-color .15s, transform .2s, box-shadow .2s; }
-.card-p:hover, .card-p:focus-visible { background: #2B2B2B; border-color: #474747; transform: translateY(-2px);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 10px 24px rgb(0 0 0 / .45); }
-.card-p .thumb, .card-p:hover .thumb { background-color: #0C0C0C; padding: 12px;
-  background-origin: content-box; background-clip: content-box; border-bottom: 1px solid #2E2E2E; }
-.card-p .thumb { box-shadow: inset 0 0 0 12px #0C0C0C; }
-.card-p .thumb.empty { background: #0C0C0C; color: #333; }
-.card-foot .card-title { font-weight: 500; color: #F7F7F7; }
-.card-foot .card-meta { color: #8A8A8A; }
-.card-p { background: #292929; border-color: #3B3B3B; }
-.card-p:hover, .card-p:focus-visible { background: #303030; border-color: #525252; }
-.card-foot .card-meta { color: #969696; }
 
 /* Fixed hero: fire + prompt stay pinned; the projects sheet scrolls up over them */
 .hero { position: sticky; top: 0; z-index: 0; height: 100%; min-height: 0; overflow: hidden; }
@@ -339,7 +302,6 @@ body, .tabbar { background: var(--bg-0); }
 .card b { color: var(--text-1); }
 .card p { color: var(--text-3); }
 .me-row { color: var(--text-1); }
-.me-row .icon-btn:hover { background: var(--bg-3); }
 .version { color: var(--text-4); }
 
 /* Prompt: focus pulse in ink, not orange */
@@ -365,22 +327,6 @@ body, .tabbar { background: var(--bg-0); }
 .proj-bar .ghost:hover { background: var(--bg-2); color: var(--text-1); }
 .proj-bar .ghost svg.lucide { color: var(--text-3); }
 
-/* Cards: raised one step, border separates, preview recessed */
-.card-p { background: var(--bg-2); border-color: var(--border-2); box-shadow: none; }
-.card-p:hover, .card-p:focus-visible { background: var(--bg-3); border-color: var(--border-3); box-shadow: none; }
-.card-p:focus-visible { box-shadow: 0 0 0 2px var(--focus); }
-.card-p .thumb, .card-p:hover .thumb { background-color: var(--bg-inset); box-shadow: inset 0 0 0 12px var(--bg-inset);
-  border-bottom-color: var(--border-1); }
-.card-p .thumb.empty { background: var(--bg-inset); color: var(--text-4); }
-.card-foot .card-title { color: var(--text-1); }
-.card-foot .card-meta { display: flex; align-items: center; color: var(--text-3); }
-
-/* Status chips: dark tint + colored text */
-.status { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px;
-  border-radius: var(--r-pill); font-size: var(--fs-xs); border: 1px solid transparent; }
-.status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.status-published { color: var(--success-fg); background: var(--success-bg); border-color: var(--success-border); }
-.status-draft { color: var(--neutral-fg); background: var(--neutral-bg); border-color: var(--neutral-border); }
 
 /* Rows keep their natural height (cards clip overflow, so auto rows would shrink them to fit) */
 .proj-grid { grid-auto-rows: max-content; }
@@ -416,3 +362,28 @@ body, .tabbar { background: var(--bg-0); }
    heading + prompt move up with the projects sheet, no dimming or depth */
 [data-scroll="flow"] .hero::after { display: none; }
 [data-scroll="flow"] .hero > :not(canvas) { transform: translateY(calc(var(--y, 0) * -1px)); }
+
+/* Audit fixes (elevation rule): every hover steps clearly above what it sits on */
+.me-row .icon-btn:hover { background: var(--bg-5); }       /* gear on the bg-3 account row */
+.prompt .btn.send:hover { background: #2A2A2A; }           /* light hero: stay dark so the white arrow stays visible */
+[data-theme="dark"] .main .prompt .btn.send:hover { background: var(--action-bg-hover); }
+
+/* Keep the layout safe from elements a browser or extension injects into <body>:
+   pin our own regions and take anything else out of the flow. */
+body > :not(.tabbar):not(.side):not(.main):not(script):not(style) { position: fixed; }
+
+/* Projects sheet: darkest surface so the previews carry the colour (same as the project switcher) */
+.projects { background: var(--bg-0); }
+.proj-grid.cards-open:not(.list) { gap: 32px 24px; padding-top: 20px; }
+
+/* Sidebar project markers — options (?pi=a|b|c) */
+.tile.pi-a { width: 18px; background: none; border: 0; }
+.tile.pi-a::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot) 18%, transparent); }
+.tile.pi-b { width: 24px; height: 18px; border-radius: 4px; border: 1px solid var(--border-3); background: var(--bg-inset) center / cover no-repeat; }
+.tile.pi-b.none { background: var(--bg-2); }
+.nav:hover .tile.pi-b { border-color: var(--border-4); }
+.tile.pi-c { background: none; border: 0; color: var(--text-4); }
+.tile.pi-c svg.lucide { width: 15px; height: 15px; }
+.tile.pi-c.live { color: var(--success-fg); }
+.nav:hover .tile.pi-c { color: var(--text-2); }
+.nav:hover .tile.pi-c.live { color: var(--success-fg); }

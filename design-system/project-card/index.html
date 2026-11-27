@@ -7,6 +7,7 @@
     <title>Project card — OriginKit design system</title>
     <link rel="icon" href="/assets/logo.svg" />
     <link rel="stylesheet" href="/ds/tokens.css" />
+    <link rel="stylesheet" href="/components/project-card.css" />
     <link rel="stylesheet" href="/design-system/style.css" />
     <link rel="stylesheet" href="/design-system/docs.css" />
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -14,21 +15,24 @@
   <body>
     <main class="page">
       <h1>Project card</h1>
-      <p class="lede">Preview well, title, time and status.</p>
+      <p class="lede">Preview well, title, time and status. One shared component for the projects home and the project switcher.</p>
+      <div data-files="/components/project-card.css"></div>
       <section>
         <h2>Card</h2>
         <p class="sub"></p>
-        <div class="card-demo">
-              <div class="well">M</div>
-              <div class="foot"><div class="t">Project card</div><div class="m"><span>20h ago</span><span class="status s-success">Published</span></div></div>
-            </div>
+        <div style="width:300px"><article class="card-p" tabindex="0"><div class="thumb empty">M</div>
+          <div class="card-foot"><div class="card-title">Project card</div><div class="card-meta"><span>20h ago</span><span class="status status-published">Published</span></div></div></article></div>
+        <ul class="rules"><li><b>Surface</b>: <code>--bg-2</code> card with a <code>--border-2</code> edge on a panel. Hover lifts it 2px to <code>--bg-3</code> / <code>--border-3</code>.</li>
+          <li><b>Open cards</b> (add <code>.cards-open</code> to the grid): the look used on the projects home and in the project switcher. No box; a 4:3 preview with 14px corners, the name with “Edited …” under it, and a quiet status chip. Sits on the darkest surface, <code>--bg-0</code>. List view (<code>.list</code>) keeps the boxed row.</li>
+          <li><b>Status</b>: <code>.status-published</code> (green) or <code>.status-draft</code> (neutral), right-aligned.</li></ul>
       </section>
       <section>
         <h2>In the app</h2>
-        <p class="sub">Cards in the projects sheet.</p>
-        <div><div class="ds-frame" data-src="/home-projects/" data-title="Home — with projects"></div><p class="ds-cap">Home — with projects</p></div>
+        <p class="sub">Cards in the projects sheet and the project switcher.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)"><div><div class="ds-frame" data-src="/home-projects/" data-title="Home — with projects"></div><p class="ds-cap">Home — with projects</p></div>
+        <div><div class="ds-frame" data-src="/draft/new/#projects" data-title="Project switcher"></div><p class="ds-cap">Project switcher</p></div></div>
       </section>
-      <p class="ds-cap">Demo classes live in <code>/design-system/style.css</code>. The screens still style these with their own CSS. Moving them onto shared classes is the next clean-up.</p>
+      
 
     </main>
     <script src="/design-system/docs.js"></script>

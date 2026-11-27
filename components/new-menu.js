@@ -1,4 +1,4 @@
-// "New" dropdown on the split button: Chat · From a folder · From a GitHub repository · Join with a code
+// "New" dropdown on the split button: Start with a prompt · Upload a folder · Import from GitHub · Join with an invite code
 (() => {
   const split = document.querySelector('.split'); if (!split) return;
   const more = split.querySelector('.more');
@@ -6,17 +6,17 @@
   const menu = document.createElement('div');
   menu.className = 'new-menu'; menu.hidden = true; menu.id = 'new-menu'; menu.setAttribute('role', 'menu');
   menu.innerHTML = `
-    <button class="nm-item" role="menuitem" data-act="chat"><i data-lucide="message-circle"></i>Chat</button>
+    <button class="nm-item" role="menuitem" data-act="chat"><i data-lucide="message-circle"></i>Start with a prompt</button>
     <div class="nm-sep" role="separator"></div>
-    <div class="nm-label">Add codebase</div>
-    <button class="nm-item" role="menuitem" data-act="folder"><i data-lucide="folder"></i>From a folder</button>
-    <button class="nm-item" role="menuitem" data-act="github">${GH}From a GitHub repository</button>
+    <div class="nm-label">Bring your existing code</div>
+    <button class="nm-item" role="menuitem" data-act="folder"><i data-lucide="folder-up"></i>Upload a folder</button>
+    <button class="nm-item" role="menuitem" data-act="github">${GH}Import from GitHub</button>
     <form class="nm-repo" hidden>
       <input type="url" placeholder="https://github.com/owner/repo" aria-label="GitHub repository URL" required />
       <div class="nm-row"><button type="button" class="nm-btn ghost">Cancel</button><button type="submit" class="nm-btn primary" disabled>Import</button></div>
     </form>
     <div class="nm-sep" role="separator"></div>
-    <button class="nm-item" role="menuitem" data-act="code"><i data-lucide="key-round"></i>Join with a code</button>
+    <button class="nm-item" role="menuitem" data-act="code"><i data-lucide="key-round"></i>Join with an invite code</button>
     <form class="nm-repo nm-code" hidden>
       <input placeholder="Invite code" aria-label="Invite code" autocomplete="off" spellcheck="false" required />
       <div class="nm-row"><button type="button" class="nm-btn ghost">Cancel</button><button type="submit" class="nm-btn primary" disabled>Join</button></div>
@@ -51,7 +51,7 @@
   });
   picker.addEventListener('change', () => {
     const f = picker.files[0]; if (!f) return;
-    say(`Selected “${f.webkitRelativePath.split('/')[0]}” · ${picker.files.length} files`);   // ponytail: no upload yet, wire to import API later
+    say(`Uploading “${f.webkitRelativePath.split('/')[0]}” · ${picker.files.length} files`);   // ponytail: no upload yet, wire to import API later
   });
   const valid = v => /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(v.trim());
   url.addEventListener('input', () => { go.disabled = !valid(url.value); url.setAttribute('aria-invalid', url.value && !valid(url.value)); });
@@ -63,4 +63,9 @@
   codeIn.addEventListener('input', () => { join.disabled = !okCode(codeIn.value); });
   code.querySelector('.ghost').addEventListener('click', () => { code.hidden = true; menu.querySelector('[data-act="code"]').focus(); });
   code.addEventListener('submit', e => { e.preventDefault(); if (!okCode(codeIn.value)) return; say(`Joining ${codeIn.value.trim().toUpperCase()}…`); code.hidden = true; });
+  // Quick-start buttons (e.g. under the home prompt): <button data-start="github|folder|code">
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-start]'); if (!b) return;
+    e.stopPropagation(); open(true); menu.querySelector(`[data-act="${b.dataset.start}"]`)?.click();
+  });
 })();

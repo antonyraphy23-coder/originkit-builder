@@ -30,6 +30,8 @@
     { name: 'svg-animations', desc: 'Animated icons and small animated illustrations', on: false, meta: 'supermemoryai/skills' },
     { name: 'premium-ui-pass', desc: 'Finishing layer while you write, always', on: true, meta: '@originkit/skillrouter' },
   ];
+  // A new user hasn't connected or installed anything yet (new-user home, or ?new)
+  if (document.body.hasAttribute('data-new-user') || new URLSearchParams(location.search).has('new')) [...PLUGINS, ...SKILLS].forEach(x => { x.on = false; });
   let tab = 'plugins', q = '', filter = 'all', justAdded = '';
 
   const scrim = Object.assign(document.createElement('div'), { className: 'ext-scrim', hidden: true });

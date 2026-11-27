@@ -80,3 +80,13 @@ label { display: block; font-weight: 500; margin-bottom: 8px; }
   body { grid-template-columns: 1fr; }
   .fire { display: none; }
 }
+
+/* Keep the layout safe from elements a browser or extension injects into <body>:
+   pin our own regions and take anything else out of the flow. */
+body > .form-side { grid-row: 1; grid-column: 1; }
+body > .fire { grid-row: 1; grid-column: 2; }
+body > :not(.form-side):not(.fire):not(script):not(style) { position: fixed; }
+
+/* Cross-fade between the two log-in screens (both pages opt in; browsers without support just navigate) */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="/ds/theme.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tab bar — OriginKit design system</title>
+    <link rel="icon" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/ds/tokens.css" />
+    <link rel="stylesheet" href="/design-system/style.css" />
+    <link rel="stylesheet" href="/design-system/docs.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <main class="page">
+      <h1>Tab bar</h1>
+      <p class="lede">The 40px bar across the top of every screen: Back / Forward, Home, open projects as tabs, and the + menu. Projects save to the cloud, so there is no “Local” tab.</p>
+      <div data-files="/components/projects.js,/components/tab-menu.css,/components/tab-menu.js"></div>
+      <section>
+        <h2>Live</h2>
+        <p class="sub">Hover a tab for its preview and ×, double-click to rename. The + menu is open on the right.</p>
+        <div class="ds-grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)">
+          <div><div class="ds-frame" data-src="/draft/" data-title="Tab bar — editor"></div><p class="ds-cap">Editor: home button, project tab, actions on the right</p></div>
+          <div><div class="ds-frame" data-src="/draft/new/" data-open='.tabbar [aria-label="New tab"]' data-title="Tab bar — + menu"></div><p class="ds-cap">+ menu open</p></div>
+        </div>
+      </section>
+      <section>
+        <h2>Parts</h2>
+        <ul class="rules" style="margin-top:0">
+          <li><b>Back / Forward</b> move through history. With nowhere to go they’re <b>disabled</b>: icon drops to <code>--border-4</code>, no hover. Never opacity.</li>
+          <li><b>Home</b> is a house icon (<code>.tb-btn.tb-home</code>). It goes to the projects home if you have projects, otherwise the new-user home. On a home it shows as current (<code>--text-1</code>).</li>
+          <li><b>Tabs</b> are 220px, full height, divided by a left border. The active tab merges into the panel below: same fill (<code>--surface-panel</code>) and edge (<code>--border-2</code>), rounded top, no bottom edge, and 10px curved feet where it meets the panel. Hovering an inactive tab shows a rounded <code>--bg-2</code> chip inside it, and the dividers beside it hide. The × appears only on hover.</li>
+          <li><b>Busy tab</b> (<code>.is-busy</code>) shows a spinner where the × goes, like Onlook. Hovering brings the × back. <code>TabBar.busy(tab, ms)</code> sets it.</li>
+          <li><b>Rename</b>: double-click or F2. Enter or click away saves, Esc cancels. <b>Close</b>: × or Delete. Closing the current tab goes home.</li>
+          <li><b>Hover card</b>: thumbnail, name and “Edited …” under the tab.</li>
+          <li><b>+ menu</b>: Reopen last project ⇧⌘T · New blank draft ⌘T · Open a project… ⌘O (opens the <a href="/design-system/project-switcher/">project switcher</a>).</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Setup</h2>
+        <div class="ds-block"><div class="ds-blockhead">Usage</div><pre class="ds-code">&lt;header class="tabbar"&gt;
+  &lt;button class="tb-btn" aria-label="Back"&gt;&lt;i data-lucide="chevron-left"&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button class="tb-btn" aria-label="Forward"&gt;&lt;i data-lucide="chevron-right"&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;a class="tb-btn tb-home" href="/" data-home aria-label="Home"&gt;&lt;i data-lucide="house"&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;div class="tab active" role="tab" tabindex="0" data-current data-edited="Edited just now"&gt;Untitled draft&lt;/div&gt;
+  &lt;button class="tb-btn" aria-label="New tab"&gt;&lt;i data-lucide="plus"&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/header&gt;</pre></div>
+        <ul class="rules"><li><b>Back, Forward and + </b> are found by their <code>aria-label</code>; keep those exact.</li><li><b>Pages with tabs</b> add <code>body.has-tabs</code> for the 40px row.</li></ul>
+      </section>
+    </main>
+    <script src="/design-system/docs.js"></script>
+  </body>
+</html>

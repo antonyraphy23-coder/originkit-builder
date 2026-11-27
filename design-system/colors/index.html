@@ -29,6 +29,7 @@
 shell    bg-0      bg-3 + border-3               bg-4           bg-inset
 panel    bg-1      bg-3 + border-3               bg-4           bg-inset
 overlay  bg-2      bg-5 + border-4               bg-6           bg-inset
+pop-up   bg-3      (a pop-up opened from an overlay, e.g. Effort) border-4 + deeper shadow; tracks/fields inside go down to bg-1
 Row highlight: --row-hover (bg-3 on shell/panel, bg-4 on overlays)
 Disabled: keep the fill, text-4. Never fade with opacity.</pre></div>
         <ul class="rules"><li><b>New overlay?</b> Add its class to the overlay rule at the end of <code>/ds/tokens.css</code>, or put <code>data-surface="overlay"</code> on it. Its buttons switch to the overlay fills automatically.</li><li><b>Why:</b> a button on the same grey as its menu disappears. The step makes it read as a control.</li></ul>

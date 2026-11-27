@@ -8,7 +8,7 @@
 [data-theme="dark"] .main .pill:hover { background: rgb(44 44 44 / .8); }
 [data-theme="dark"] .main .pill svg.lucide { color: var(--text-2); }
 [data-theme="dark"] .main .stack span { background: var(--bg-3); border-color: var(--bg-1); color: var(--text-2); }
-[data-theme="dark"] .main .prompt { background: rgb(31 31 31 / .82); border-color: var(--border-2); color: var(--text-1); backdrop-filter: blur(14px); box-shadow: 0 20px 50px rgb(0 0 0 / .45); }
+[data-theme="dark"] .main .prompt { background: var(--bg-1); border-color: var(--border-2); color: var(--text-1); backdrop-filter: none; box-shadow: 0 20px 50px rgb(0 0 0 / .45); }
 [data-theme="dark"] .main .prompt textarea { color: var(--text-1); }
 [data-theme="dark"] .main .prompt textarea::placeholder { color: var(--text-3); }
 [data-theme="dark"] .main .prompt .btn { color: var(--text-2); }
@@ -39,3 +39,16 @@
 [data-theme="dark"] .fire .typed { color: var(--text-1); }
 [data-theme="dark"] .fire .caret { background: var(--text-1); }
 [data-theme="dark"] .fire .btn.send { background: var(--action-bg); color: var(--action-fg); }
+/* Prompt tray */
+[data-theme="dark"] .prompt-tray { background: rgb(255 255 255 / .05); border-color: rgb(255 255 255 / .1); box-shadow: 0 18px 50px rgb(0 0 0 / .45); }
+[data-theme="dark"] .prompt-tray .prompt { box-shadow: 0 2px 10px rgb(0 0 0 / .35); }
+[data-theme="dark"] .quick-btn { color: var(--text-2); }
+[data-theme="dark"] .quick-btn svg { color: var(--text-3); }
+[data-theme="dark"] .quick-btn:hover { background: rgb(255 255 255 / .07); color: var(--text-1); }
+[data-theme="dark"] .quick-btn:hover svg { color: var(--text-1); }
+/* Near-limit usage chip */
+[data-theme="dark"] .su-chip { background: var(--warning-bg); border-color: var(--warning-border); color: var(--text-1); box-shadow: none; }
+[data-theme="dark"] .su-chip svg.lucide { color: var(--warning-fg); }
+[data-theme="dark"] .su-chip button { background: rgb(255 255 255 / .1); color: var(--text-1); }
+[data-theme="dark"] .su-chip button:hover { background: rgb(255 255 255 / .18); }
+[data-theme="dark"] .su-chip .su-chipx { background: none; color: var(--text-3); }

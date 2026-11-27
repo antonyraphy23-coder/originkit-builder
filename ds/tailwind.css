@@ -1,0 +1,84 @@
+/* OriginKit tokens → Tailwind v4 theme.
+   In the app's main CSS:
+     @import "tailwindcss";
+     @import "./tokens.css";      (copy of /ds/tokens.css — the values)
+     @import "./tailwind.css";    (this file — the class names)
+   `inline` keeps every class pointing at the CSS variable, so ?theme=dark / theme-dark.css overrides still apply.
+   Spacing needs no mapping: our scale is 4px steps, same as Tailwind (p-4 = 16px = --space-4). */
+@theme inline {
+  /* surfaces: bg-surface-0 … bg-surface-6, bg-inset */
+  --color-surface-0: var(--bg-0);
+  --color-surface-1: var(--bg-1);
+  --color-surface-2: var(--bg-2);
+  --color-surface-3: var(--bg-3);
+  --color-surface-4: var(--bg-4);
+  --color-surface-5: var(--bg-5);
+  --color-surface-6: var(--bg-6);
+  --color-inset: var(--bg-inset);
+  --color-shell: var(--surface-shell);
+  --color-panel: var(--surface-panel);
+  --color-overlay: var(--surface-overlay);
+  --color-row-hover: var(--row-hover);
+
+  /* text: text-fg-1 (brightest) … text-fg-4 */
+  --color-fg-1: var(--text-1);
+  --color-fg-2: var(--text-2);
+  --color-fg-3: var(--text-3);
+  --color-fg-4: var(--text-4);
+
+  /* borders: border-line-1 … border-line-4 */
+  --color-line-1: var(--border-1);
+  --color-line-2: var(--border-2);
+  --color-line-3: var(--border-3);
+  --color-line-4: var(--border-4);
+
+  /* buttons */
+  --color-btn-primary: var(--btn-primary-bg);
+  --color-btn-primary-hover: var(--btn-primary-bg-hover);
+  --color-btn-primary-border: var(--btn-primary-border);
+  --color-btn-primary-fg: var(--btn-primary-fg);
+  --color-btn-secondary-border: var(--btn-secondary-border);
+  --color-btn-secondary-hover: var(--btn-secondary-bg-hover);
+  --color-btn-secondary-fg: var(--btn-secondary-fg);
+  --color-btn-disabled-fg: var(--btn-disabled-fg);
+  --color-action: var(--action-bg);
+  --color-action-hover: var(--action-bg-hover);
+  --color-action-fg: var(--action-fg);
+  --color-focus: var(--focus);
+
+  /* status: bg-success-bg text-success border-success-border (same for warning, danger, neutral) */
+  --color-success: var(--success-fg);
+  --color-success-bg: var(--success-bg);
+  --color-success-border: var(--success-border);
+  --color-warning: var(--warning-fg);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-border: var(--warning-border);
+  --color-danger: var(--danger-fg);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-border: var(--danger-border);
+  --color-neutral: var(--neutral-fg);
+  --color-neutral-bg: var(--neutral-bg);
+  --color-neutral-border: var(--neutral-border);
+
+  /* brand marks (logos only, never UI) */
+  --color-brand-claude: var(--brand-claude);
+  --color-brand-openai: var(--brand-openai);
+
+  /* type: font-sans (the UI font, Tailwind's default), font-heading, text-xs … text-2xl */
+  --font-sans: var(--font-ui);
+  --font-heading: var(--font-display);
+  --text-xs: var(--fs-xs);
+  --text-sm: var(--fs-sm);
+  --text-md: var(--fs-md);
+  --text-lg: var(--fs-lg);
+  --text-xl: var(--fs-xl);
+  --text-2xl: var(--fs-2xl);
+
+  /* radius: rounded-sm … rounded-2xl, rounded-pill */
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  --radius-2xl: var(--r-2xl);
+  --radius-pill: var(--r-pill);
+}

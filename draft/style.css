@@ -103,4 +103,32 @@ svg.lucide { width: 16px; height: 16px; stroke-width: 1.6; flex: none; }
 .empty b { font: 500 15px/1.4 var(--font-ui); color: var(--text-2); }
 .empty span { font: 14px/1.4 var(--font-ui); color: var(--text-3); }
 .thread.blank { justify-content: center; align-items: center; text-align: center; color: var(--text-4); font: 13px/1.5 var(--font-ui); }
-.btn.primary[disabled] { opacity: .45; cursor: not-allowed; }
+.btn.primary[disabled] { color: var(--btn-disabled-fg); cursor: not-allowed; }   /* elevation rule: keep the fill, dim the text */
+
+/* Audit fix: icon buttons inside the raised composer hover two steps up */
+.composer .icon-btn:hover { background: var(--bg-4); }
+
+/* Blank draft: one top row — tabs on the left, actions on the right (body.has-tabs) */
+body.has-tabs { grid-template-rows: 40px minmax(0, 1fr) 28px; }   /* same 40px tab bar as the homes */
+body.has-tabs > .tabbar { grid-column: 1 / 3; height: 40px; padding-right: 8px; }
+.tabbar .tb-spacer { flex: 1; }
+.tabbar .tb-actions { display: flex; align-items: center; gap: 6px; }
+.tabbar .tb-actions .btn { height: 30px; padding: 0 11px; font-size: 13.5px; }
+
+/* Pin every region to its own cell, so an element a browser or extension injects into <body>
+   can't take a cell and shift the whole layout (seen in a real browser: tab bar pushed down). */
+body > .topbar { grid-row: 1; grid-column: 1 / 3; }
+body > .rail { grid-row: 2; grid-column: 1; }
+body > .workspace { grid-row: 2; grid-column: 2; }
+body > .statusbar { grid-row: 3; grid-column: 1 / 3; }
+body.has-tabs > .tabbar { grid-row: 1; grid-column: 1 / 3; }
+body.has-tabs > .rail, body.has-tabs > .workspace { grid-row: 2; }
+body.has-tabs > .statusbar { grid-row: 3; }
+body > :not(.tabbar):not(.topbar):not(.rail):not(.workspace):not(.statusbar):not(script):not(style) { position: fixed; }
+
+/* New blank draft opened from the tab bar: the empty canvas fades in fresh */
+.preview.blank.is-new .empty { animation: draft-in .35s ease-out; }
+@keyframes draft-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .preview.blank.is-new .empty { animation: none; } }
+/* divider between the tools and Settings at the foot of the rail */
+.rail .rail-sep { width: 24px; height: 0; margin: 4px 0; border: 0; border-top: 1px solid var(--border-2); }

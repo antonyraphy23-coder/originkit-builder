@@ -84,3 +84,18 @@ document.getElementById('recent-projects').addEventListener('click', e => {
     grid.classList.toggle('list', b.dataset.view === 'list');
   });
 })();
+
+// Sidebar project markers — options to compare (?pi=a colour dots · b mini previews · c status icons)
+addEventListener('DOMContentLoaded', () => {
+  const pi = new URLSearchParams(location.search).get('pi'); if (!pi) return;
+  const find = name => (window.RECENT_PROJECTS || []).find(p => p.name === name) || {};
+  const DOTS = ['#F08A4B', '#5CC98A', '#6A9CF2', '#B488F0', '#E97BA8', '#E6C55A'];   // orange, green, blue, purple, pink, amber
+  document.querySelectorAll('.side .nav > .tile').forEach((t, i) => {
+    const name = t.parentElement.textContent.replace(t.textContent, '').trim(), p = find(name);
+    t.textContent = ''; t.className = 'tile pi-' + pi;
+    if (pi === 'a') t.style.setProperty('--dot', DOTS[i % DOTS.length]);
+    if (pi === 'b') { if (p.thumb) t.style.backgroundImage = `url("${p.thumb}")`; else t.classList.add('none'); }
+    if (pi === 'c') { t.innerHTML = `<i data-lucide="${p.status === 'Published' ? 'globe' : 'pencil-line'}"></i>`; if (p.status === 'Published') t.classList.add('live'); }
+  });
+  if (window.lucide) lucide.createIcons();
+});

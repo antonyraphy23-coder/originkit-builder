@@ -15,26 +15,29 @@
   <body>
     <main class="page">
       <h1>Getting started</h1>
-      <p class="lede">Sidebar checklist for new users. One step at a time, with a progress ring.</p>
+      <p class="lede">Sidebar checklist for new users. A slim row with a progress ring that opens into the full list.</p>
       <div data-files="/picker/logos.js,/components/getting-started.css,/components/getting-started.js"></div>
       <section>
         <h2>Live</h2>
         <p class="sub">Click the button to move through the steps.</p>
-        <div class="panel" style="width:300px;background:var(--bg-0)"><div class="gs" data-gs-done="0" role="region" style="margin-top:0"></div></div>
+        <div class="panel" style="width:300px;background:var(--bg-0)"><div class="gs" data-gs-done="1" data-gs-open role="region" style="margin-top:0"></div></div>
       </section>
       <section>
         <h2>Steps</h2>
         <p class="sub">Each button does the real thing.</p>
         <ul class="rules" style="margin-top:0">
-          <li><b>1 · Connect your agent</b> with the Claude mark. Placeholder until agent connection exists.</li>
-          <li><b>2 · Build your first page</b> focuses the prompt, same as New project.</li>
+          <li><b>Collapsed</b>: progress ring, “Getting started” and “1 of 4”. On hover the count turns into a square › button. Click to open.</li>
+          <li><b>Open</b>: header with ⋯ (a small menu with <b>Hide setup</b>) and ⌄ (collapse), a progress bar, then the steps as round checkboxes. A brand mark sits on the right where it helps.</li>
+          <li><b>1 · Connect your agent</b> (Claude mark). Placeholder until agent connection exists.</li>
+          <li><b>2 · Build your first page</b> opens the blank draft, same as New draft.</li>
           <li><b>3 · Add a skill</b> opens the + menu with Skills open.</li>
-          <li><b>Done:</b> “You’re all set” with a check.</li>
+          <li><b>4 · Import from GitHub</b> (GitHub mark) opens the GitHub import.</li>
+          <li><b>Done</b>: the circle fills white with a check, the text is struck through and dimmed, and the step moves to the bottom. When all are done the row reads “You’re all set”.</li>
         </ul>
       </section>
       <section>
         <h2>In the app</h2>
-        <p class="sub">Bottom of the sidebar, above My account. New users start at 0/3; the projects home starts at 2/3.</p>
+        <p class="sub">Bottom of the sidebar, above My account. New users start at 0/4; the projects home starts at 2/4. Add <code>data-gs-open</code> to start it open.</p>
         <div><div class="ds-frame" data-src="/" data-title="Home — new user"></div><p class="ds-cap">Home — new user</p></div>
       </section>
       <section>

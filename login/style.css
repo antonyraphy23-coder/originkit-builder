@@ -36,3 +36,11 @@ button { font: inherit; cursor: pointer; border: 0; }
 .btn.secondary:hover { background: rgb(255 255 255 / .45); }
 .legal { font-size: 13px; line-height: 1.6; color: rgb(20 20 20 / .85); }
 .legal a { color: inherit; }
+
+/* Keep the layout safe from elements a browser or extension injects into <body>:
+   pin our own regions and take anything else out of the flow. */
+body > :not(.panel):not(script):not(style) { position: fixed; }
+
+/* Cross-fade between the two log-in screens (both pages opt in; browsers without support just navigate) */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }

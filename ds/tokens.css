@@ -83,7 +83,7 @@
 
 /* Overlays (menus, popovers, dialogs, the model picker): controls step up so they
    never match the surface they sit on. Add a new overlay's class here. */
-.am, .am-sub, .new-menu, .ext:not(.page), .sf-dialog, .picker, .theme-menu, [data-surface="overlay"] {
+.am, .am-sub, .tab-menu, .pm, .new-menu, .ext:not(.page), .sf-dialog, .picker, .theme-menu, [data-surface="overlay"] {
   --btn-primary-bg: var(--bg-5);
   --btn-primary-bg-hover: var(--bg-6);
   --btn-primary-border: var(--border-4);

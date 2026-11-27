@@ -135,8 +135,9 @@ h2 { font-size: var(--fs-lg); font-weight: 500; color: var(--text-1); }
 .mark.claude, .pk-logo.claude { color: var(--brand-claude); }
 .mark.gpt, .pk-logo.gpt { color: var(--brand-openai); }
 .pk-row { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 10px; border-radius: var(--r-lg); color: var(--text-1); font-size: var(--fs-sm); position: relative; }
-.pk-row.hover { background: var(--bg-2); }
-.pk-row.sel { background: var(--bg-3); }
+.pk-row.hover { background: var(--bg-4); }
+.pk-row.sel { background: var(--bg-5); }
+.pk-card:has(.pk-row) { background: var(--surface-overlay); border-color: var(--border-3); }   /* rows shown on the picker's own surface */
 .pk-row em { position: absolute; right: -2px; transform: translateX(100%); font-style: normal; font-size: 11px; color: var(--text-4); padding-left: 10px; }
 .pk-logo { width: 15px; height: 15px; }
 .pk-radio { margin-left: auto; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--border-3); }

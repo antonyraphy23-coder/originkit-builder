@@ -77,3 +77,73 @@ button.tier:hover { border-color: var(--border-3); }
 .page a { color: var(--text-1); }
 button.sw .chip, button.sw .meta { display: block; }
 .sw .use { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Keep the layout safe from elements a browser or extension injects into <body>:
+   pin our own regions and take anything else out of the flow. */
+body > .ds-nav { grid-row: 1; grid-column: 1; }
+body > .page { grid-row: 1; grid-column: 2; }
+body > .ds-toc { grid-row: 1; grid-column: 3; }
+body > :not(.ds-nav):not(.page):not(.ds-toc):not(script):not(style) { position: fixed; }
+
+
+/* ——— Structure (Base / Arc style): nav · reading column · "On this page" ——— */
+body { grid-template-columns: 260px minmax(0, 1fr); }
+body.has-toc { grid-template-columns: 260px minmax(0, 1fr) 232px; }
+.ds-nav { padding: var(--space-6) var(--space-4); background: var(--bg-0); }
+.ds-brand { padding: 0 var(--space-2) var(--space-6); font-size: var(--fs-md); }
+.ds-navlabel { padding: var(--space-6) var(--space-2) var(--space-2); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--text-4); }
+.ds-nav a:not(.ds-brand) { height: 34px; padding: 0 var(--space-3); }
+
+/* reading column */
+.page { max-width: 880px; padding: var(--space-16) var(--space-16) 128px; }
+.ds-head { padding-bottom: var(--space-10, 40px); margin-bottom: var(--space-4); border-bottom: 1px solid var(--border-1); }
+.ds-crumb { display: flex; align-items: center; gap: 6px; margin-bottom: var(--space-4); font-size: var(--fs-sm); color: var(--text-3); }
+.ds-crumb svg.lucide { width: 14px; height: 14px; color: var(--text-4); }
+.ds-crumb span { color: var(--text-2); }
+.ds-head h1 { margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -1.2px; }
+.ds-head .lede { margin-top: var(--space-4); max-width: 620px; font-size: 17px; line-height: 1.6; color: var(--text-3); }
+
+/* sections: divider + air */
+.page section { margin-top: 0; padding: var(--space-12) 0; border-bottom: 1px solid var(--border-1); scroll-margin-top: var(--space-6); }
+.page section:last-of-type { border-bottom: 0; }
+.page h2 { font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.4px; color: var(--text-1); }
+.page > h2 { margin-top: var(--space-12) !important; }
+.page .sub { max-width: 620px; margin: var(--space-2) 0 var(--space-6); font-size: var(--fs-md); line-height: 1.6; }
+.page .sub:empty { display: none; }
+
+/* examples: roomy preview panels */
+.page .panel { padding: var(--space-10, 40px); border-radius: var(--r-xl); background: var(--bg-1); border: 1px solid var(--border-1); }
+.page .panel + .panel { margin-top: var(--space-4); }
+.page .ds-frame { border-color: var(--border-1); }
+.page .ds-cap { margin-top: var(--space-3); font-size: var(--fs-sm); }
+.page .ds-block { margin-top: var(--space-6); }
+.page .ds-head + .ds-block, .page .ds-head ~ div > .ds-block:first-child { margin-top: var(--space-8); }
+
+/* guidance lists: no bullets, one idea per line, more line-height */
+.page .rules { list-style: none; padding: 0; margin-top: var(--space-6); gap: var(--space-4); font-size: var(--fs-md); line-height: 1.6; color: var(--text-3); }
+.page .rules li { position: relative; padding-left: var(--space-5, 20px); }
+.page .rules li::before { content: ''; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--border-4); }
+.page .rules b { color: var(--text-1); }
+
+/* overview cards */
+.page .ds-cards { gap: var(--space-4); margin-top: var(--space-6) !important; }
+.page .ds-card { gap: var(--space-2); padding: var(--space-6); border-radius: var(--r-xl); }
+
+/* On this page */
+.ds-toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: calc(var(--space-16) + 4px) var(--space-6) var(--space-6) 0; }
+.ds-toclabel { margin-bottom: var(--space-3); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--text-4); }
+.ds-toc a { display: block; padding: 6px 0 6px var(--space-3); border-left: 1px solid var(--border-1); color: var(--text-3); font-size: var(--fs-sm); text-decoration: none; }
+.ds-toc a:hover { color: var(--text-1); }
+.ds-toc a.on { color: var(--text-1); border-left-color: var(--text-1); }
+@media (max-width: 1200px) { body.has-toc { grid-template-columns: 260px minmax(0, 1fr); } .ds-toc { display: none; } .page { padding-inline: var(--space-10, 40px); } }
+
+/* Overview · Usage · Specs tabs (component pages) */
+.page.has-tabs .ds-head { border-bottom: 0; padding-bottom: var(--space-6); margin-bottom: 0; }
+.ds-tabs { display: flex; gap: var(--space-6); border-bottom: 1px solid var(--border-1); margin-bottom: var(--space-4); }
+.ds-tabs button { position: relative; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--text-3); font: 500 var(--fs-md) var(--font-ui); }
+.ds-tabs button:hover { color: var(--text-1); }
+.ds-tabs button[aria-selected="true"] { color: var(--text-1); }
+.ds-tabs button[aria-selected="true"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--text-1); }
+.page [data-tab][hidden], .ds-toc a[hidden] { display: none; }
+.page.has-tabs > .ds-block { margin-top: var(--space-12); }
+.page.has-tabs section { border-bottom: 0; padding-bottom: var(--space-6); }

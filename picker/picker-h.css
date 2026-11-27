@@ -10,14 +10,14 @@
 .picker.h .main-col { min-width: 0; padding: 6px; }
 .picker.h .hdr { display: flex; align-items: center; justify-content: space-between; height: 32px; padding: 0 8px; color: var(--text-3); font-size: var(--fs-xs); }
 .picker.h .hdr .qs { display: inline-flex; align-items: center; gap: 6px; color: var(--text-3); font-size: var(--fs-xs); padding: 4px 6px; border-radius: var(--r-sm); }
-.picker.h .hdr .qs:hover { color: var(--text-1); background: var(--bg-2); }
+.picker.h .hdr .qs:hover { color: var(--text-1); background: var(--row-hover); }
 .picker.h .hdr .qs svg.lucide { width: 13px; height: 13px; }
 .picker.h .hdr input { flex: 1; outline: none; color: var(--text-1); font-size: var(--fs-sm); }
 .picker.h .hdr input::placeholder { color: var(--text-3); }
 .picker.h .hlist { max-height: 260px; overflow-y: auto; scrollbar-width: none; }
 .picker.h .mrow { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px; border-radius: var(--r-lg); color: var(--text-1); cursor: pointer; }
-.picker.h .mrow:hover { background: var(--bg-2); }
-.picker.h .mrow.sel { background: var(--bg-3); }
+.picker.h .mrow:hover { background: var(--row-hover); }   /* overlay: bg-4 */
+.picker.h .mrow.sel { background: var(--bg-5); }   /* selected: one step above hover, two+ above the picker */
 .picker.h .mrow .logo svg { width: 15px; height: 15px; }
 .picker.h .mrow .prov-name { color: var(--text-3); font-size: var(--fs-xs); }
 .picker.h .radio { margin-left: auto; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--border-3); flex: none; }
@@ -32,7 +32,7 @@
 
 /* Effort pop-up */
 .picker.h .epop { position: absolute; width: 260px; padding: 12px; border-radius: var(--r-xl); z-index: 2;
-  background: var(--surface-overlay); border: 1px solid var(--border-3); box-shadow: 0 18px 40px rgb(0 0 0 / .35); animation: pick-in .12s ease-out; }
+  background: var(--bg-3); border: 1px solid var(--border-4); box-shadow: 0 16px 36px rgb(0 0 0 / .55), 0 0 0 1px rgb(0 0 0 / .25); animation: pick-in .12s ease-out; }   /* pop-up over an overlay: one level up */
 .picker.h .epop[hidden] { display: none; }
 .picker.h .epop .t { color: var(--text-3); font-size: var(--fs-sm); }
 .picker.h .epop .t b { color: var(--text-1); font-weight: 500; }
@@ -97,12 +97,12 @@
 .picker.h.simple .lvls { font-size: var(--fs-xs); color: var(--text-3); }
 
 /* H3 — uses option I's effort slider: 16px track, white fill, bar thumb, ticks */
-.picker.h.minimal .bar { height: 16px; margin: 8px 0 2px; border-radius: 6px; background: var(--bg-3); border: 1px solid var(--border-1); box-shadow: none; overflow: visible; }
+.picker.h.minimal .bar { height: 16px; margin: 8px 0 2px; border-radius: 6px; background: var(--bg-1); border: 1px solid var(--border-2); box-shadow: none; overflow: visible; }
 .picker.h.minimal .bar .fill, .picker.h.minimal .bar.max .fill, .picker.h.minimal .bar.ultra .fill {
   border-radius: 6px; background: var(--action-bg); box-shadow: none; animation: none; transition: width .15s; }
 .picker.h.minimal .bar .fill::after, .picker.h.minimal .bar.dragging .fill::after, .picker.h.minimal .bar.ultra .fill::after {
   right: -3px; top: 50%; bottom: auto; width: 6px; height: 22px; border-radius: 3px; transform: translateY(-50%);
-  background: var(--text-1); box-shadow: 0 0 0 3px var(--bg-1); }
+  background: var(--text-1); box-shadow: 0 0 0 3px var(--bg-3); }
 .picker.h.minimal .bar.max .fill { background: linear-gradient(100deg, var(--action-bg) 40%, #fff 50%, var(--action-bg) 60%) 0 0 / 250% 100%; animation: sheen 2.4s linear infinite; }
 .picker.h.minimal .bar.ultra .fill { background: linear-gradient(90deg, var(--warning-fg), #FFD98A); box-shadow: 0 0 14px rgb(232 176 74 / .45); }
 @keyframes sheen { to { background-position: -250% 0; } }
