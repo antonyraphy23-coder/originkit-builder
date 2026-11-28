@@ -21,7 +21,7 @@ Pages are dark by default. Add `?theme=light` to any URL for the light theme.
 | Home — new user | `/` | `src/pages/home/` |
 | Home — with projects | `/home-projects` | `src/pages/home-projects/` |
 | Draft — blank | `/draft/new` | `src/pages/draft-new/` |
-| Draft — editor | `/draft` | `src/pages/draft/` |
+| Draft — editor (layers panel open, rail → Pages toggles it) | `/draft` | `src/pages/draft/` |
 
 ### States to review
 
@@ -29,7 +29,8 @@ Pages are dark by default. Add `?theme=light` to any URL for the light theme.
 |---|---|
 | New-user draft | `/draft/new?new` |
 | Named draft tab | `/draft/new?t=Landing` |
-| A sample project in the editor | `/draft?p=Glimmer%20Vale` |
+| A sample project in the editor (Draft — layers) | `/draft?p=Glimmer%20Vale` |
+| Assets popover open (Draft — assets) | `/draft?p=Glimmer%20Vale&assets` |
 | Three drafts open in the tab bar | `/home-projects?tabs=3` |
 | Project switcher | `/home-projects#projects` · new user `/?new#projects` |
 | Near session limit chip | `/?usage=85` |
@@ -40,7 +41,7 @@ Pages are dark by default. Add `?theme=light` to any URL for the light theme.
 ```
 src/
   pages/<page>/          one folder per screen (page component + its CSS)
-  components/<Name>/     shared components (TabBar, Sidebar, Prompt, ModelPicker, Settings, GitHubImport, …)
+  components/<Name>/     shared components (TabBar, Sidebar, Prompt, ModelPicker, Settings, GitHubImport, Layers, Assets, …)
   styles/tokens.css      design tokens: colours, type, spacing, radius (the contract)
   styles/theme-dark.css  dark overrides (dark is the default)
   lib/                   theme helpers, open-tabs store, app events
