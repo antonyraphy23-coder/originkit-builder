@@ -47,6 +47,8 @@ src/
 public/assets/           logo, avatar, brand marks
 ```
 
+`src/pages/lab/` holds design experiments (each folder appears at `/lab/<name>`). They're explorations, not screens to build.
+
 Each page renders a root `<div className="page page-<name>">`, and page CSS is scoped under that class.
 
 ## Tailwind

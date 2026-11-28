@@ -4,7 +4,7 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 import { Upload } from 'lucide-react';
 import TabBar from '../../components/TabBar/TabBar.jsx';
 import { SettingsHost } from '../../components/Settings/Settings.jsx';
-import { EditorRail, CanvasBar, ChatPanel } from '../../components/Editor/Editor.jsx';
+import { EditorRail, CanvasBar, ChatPanel, StatusBar } from '../../components/Editor/Editor.jsx';
 import './DraftNewPage.css';
 
 export default function DraftNewPage() {
@@ -56,11 +56,7 @@ export default function DraftNewPage() {
         </ChatPanel>
       </main>
 
-      <footer className="statusbar">
-        <span><span className="dot muted"></span>Not published</span>
-        <span className="spacer"></span>
-        <span>v0.2.22</span>
-      </footer>
+      <StatusBar />
 
       <SettingsHost />
     </div>

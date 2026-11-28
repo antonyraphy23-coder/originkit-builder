@@ -6,6 +6,11 @@ import HomeProjectsPage from './pages/home-projects/HomeProjectsPage.jsx';
 import DraftNewPage from './pages/draft-new/DraftNewPage.jsx';
 import DraftPage from './pages/draft/DraftPage.jsx';
 
+// Design experiments: every src/pages/lab/<name>/index.jsx becomes /lab/<name> automatically.
+// Labs are explorations shown on the Playground canvas, not screens to build.
+const LABS = Object.entries(import.meta.glob('./pages/lab/*/index.jsx', { eager: true, import: 'default' }))
+  .map(([file, Page]) => [file.split('/').at(-2), Page]);
+
 // One route per screen. Each page lives in its own folder under src/pages/.
 export default function App() {
   return (
@@ -16,6 +21,7 @@ export default function App() {
       <Route path="/home-projects" element={<HomeProjectsPage />} />
       <Route path="/draft/new" element={<DraftNewPage />} />
       <Route path="/draft" element={<DraftPage />} />
+      {LABS.map(([name, Page]) => <Route key={name} path={`/lab/${name}`} element={<Page />} />)}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

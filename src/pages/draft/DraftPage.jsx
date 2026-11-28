@@ -1,10 +1,10 @@
 // /draft — the editor with a thread and live preview. ?p=<project name> opens that sample project.
 import { useEffect } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { Upload, RefreshCw, Check, Copy, Code, Layers, ChevronDown, CircleX, TriangleAlert } from 'lucide-react';
+import { Upload, RefreshCw, Check, Copy, Code, Layers, ChevronDown } from 'lucide-react';
 import TabBar from '../../components/TabBar/TabBar.jsx';
 import { SettingsHost } from '../../components/Settings/Settings.jsx';
-import { EditorRail, CanvasBar, ChatPanel } from '../../components/Editor/Editor.jsx';
+import { EditorRail, CanvasBar, ChatPanel, StatusBar } from '../../components/Editor/Editor.jsx';
 import { PROJECTS } from '../../data/projects.js';
 import './DraftPage.css';
 
@@ -70,20 +70,7 @@ export default function DraftPage() {
         </ChatPanel>
       </main>
 
-      <footer className="statusbar">
-        <span className="on"><span className="dot"></span>Preview live</span>
-        <span><CircleX />0 <TriangleAlert />0</span>
-        <span className="ok"><Check />Synced</span>
-        <span className="spacer"></span>
-        <span className="on"><span className="dot"></span>OriginKit</span>
-        <span className="on"><span className="dot"></span>Claude Code</span>
-        <span className="on"><span className="dot"></span>Figma</span>
-        <span className="on"><span className="dot"></span>ChatGPT</span>
-        <span><span className="dot muted"></span>GitHub</span>
-        <span>Plugins</span>
-        <span className="on"><span className="dot"></span>Published <span className="url">this-footer-section.originkit.site</span></span>
-        <span>v0.2.22</span>
-      </footer>
+      <StatusBar published="this-footer-section.originkit.site" />
 
       <SettingsHost />
     </div>

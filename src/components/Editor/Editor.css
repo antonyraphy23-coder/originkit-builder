@@ -83,6 +83,11 @@
 :where(.page-draft, .page-draft-new) .statusbar .spacer { flex: 1; }
 :where(.page-draft, .page-draft-new) .statusbar .on { color: var(--text-2); }
 :where(.page-draft, .page-draft-new) .statusbar .url { color: var(--text-3); }
+:where(.page-draft, .page-draft-new) .statusbar .plan { color: var(--text-4); }
+:where(.page-draft, .page-draft-new) .statusbar .updating { color: var(--text-2); }
+:where(.page-draft, .page-draft-new) .statusbar .updating svg.lucide { animation: sb-spin 1s linear infinite; }
+@keyframes sb-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { :where(.page-draft, .page-draft-new) .statusbar .updating svg.lucide { animation: none; } }
 
 /* One top row — tabs on the left, actions on the right (.has-tabs) */
 :where(.page-draft, .page-draft-new).has-tabs { grid-template-rows: 40px minmax(0, 1fr) 28px; }   /* same 40px tab bar as the homes */
