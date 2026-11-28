@@ -49,6 +49,24 @@ public/assets/           logo, avatar, brand marks
 
 Each page renders a root `<div className="page page-<name>">`, and page CSS is scoped under that class.
 
+## Tailwind
+
+Tailwind v4 is set up with the design tokens as its theme (`src/styles/tailwind.css`). Use it for new work:
+
+| Token | Class |
+|---|---|
+| `--bg-0 … --bg-6`, `--bg-inset` | `bg-surface-0 … bg-surface-6`, `bg-inset` |
+| `--surface-shell / panel / overlay` | `bg-shell`, `bg-panel`, `bg-overlay` |
+| `--text-1 … --text-4` | `text-fg-1 … text-fg-4` |
+| `--border-1 … --border-4` | `border-line-1 … border-line-4` |
+| status | `text-success bg-success-bg border-success-border` (also warning, danger, neutral) |
+| `--fs-xs … --fs-2xl` | `text-xs … text-2xl` |
+| `--r-sm … --r-2xl`, `--r-pill` | `rounded-sm … rounded-2xl`, `rounded-pill` |
+| `--space-1 … --space-16` (4px steps) | Tailwind's own scale: `p-1` = 4px, `p-4` = 16px |
+
+- Only token colours exist; the stock palette (`bg-red-500` …) is switched off on purpose.
+- There is no Tailwind reset (preflight), and utilities sit in a lower cascade layer. That means the existing component CSS always wins and nothing on the current screens changed. Moving a component to classes is safe to do one at a time.
+
 ## Rules
 
 - **Tokens only.** Colours, type, spacing and radius come from `src/styles/tokens.css`. No new hex values.
