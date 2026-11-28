@@ -1,4 +1,4 @@
-// /draft — the editor with a thread and live preview. ?p=<project name> opens that sample project.
+// /draft — the editor with a thread and live preview. ?p=<project name> opens that sample project; ?assets opens the Assets popover.
 import { useEffect, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { Upload, RefreshCw, Check, Copy, Code, Layers, ChevronDown } from 'lucide-react';
@@ -7,6 +7,7 @@ import { SettingsHost } from '../../components/Settings/Settings.jsx';
 import { EditorRail, CanvasBar, ChatPanel } from '../../components/Editor/Editor.jsx';
 import StatusBar from '../../components/StatusBar/StatusBar.jsx';
 import LayersPanel from '../../components/Layers/Layers.jsx';
+import Assets from '../../components/Assets/Assets.jsx';
 import { PROJECTS } from '../../data/projects.js';
 import './DraftPage.css';
 
@@ -17,6 +18,7 @@ export default function DraftPage() {
   const p = PROJECTS.find(x => x.name === params.get('p')) || PROJECTS[0];
 
   const [layers, setLayers] = useState(true);   // rail → Pages toggles the Layers panel
+  const [assets, setAssets] = useState(params.has('assets') ? 'auto' : null);   // rail → Assets: the button it opens beside ('auto' = ?assets review)
 
   useEffect(() => { document.title = `${p.name} — OriginKit`; }, [p.name]);
 
@@ -34,7 +36,7 @@ export default function DraftPage() {
         }
       />
 
-      <EditorRail pagesOpen={layers} onPages={() => setLayers(o => !o)} />
+      <EditorRail pagesOpen={layers} onPages={() => setLayers(o => !o)} onAssets={btn => setAssets(a => (a ? null : btn))} assetsOpen={!!assets} />
 
       <main className={`workspace${layers ? ' with-outline' : ''}`}>
         {layers && <LayersPanel site={`${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.originkit.site`} />}
@@ -75,6 +77,7 @@ export default function DraftPage() {
 
       <StatusBar draft published="this-footer-section.originkit.site" />
 
+      <Assets anchor={assets} onClose={() => setAssets(null)} />
       <SettingsHost />
     </div>
   );

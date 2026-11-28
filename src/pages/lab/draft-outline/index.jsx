@@ -9,9 +9,8 @@ import { EditorRail, CanvasBar, ChatPanel } from '../../../components/Editor/Edi
 import StatusBar from '../../../components/StatusBar/StatusBar.jsx';
 import { PROJECTS } from '../../../data/projects.js';
 import LayersPanel from '../../../components/Layers/Layers.jsx';
-import AssetsModal from './AssetsModal.jsx';
+import AssetsModal from '../../../components/Assets/Assets.jsx';
 import '../../draft/DraftPage.css';
-import './assets.css';
 
 export default function DraftOutlineLab() {
   const { pathname, search } = useLocation();

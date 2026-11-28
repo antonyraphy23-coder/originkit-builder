@@ -1,11 +1,12 @@
 // /draft/new — the blank draft. ?t=Name names the tab, ?ask=… prefills the composer, ?new = new user.
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { Upload } from 'lucide-react';
 import TabBar from '../../components/TabBar/TabBar.jsx';
 import { SettingsHost } from '../../components/Settings/Settings.jsx';
 import { EditorRail, CanvasBar, ChatPanel } from '../../components/Editor/Editor.jsx';
 import StatusBar from '../../components/StatusBar/StatusBar.jsx';
+import Assets from '../../components/Assets/Assets.jsx';
 import './DraftNewPage.css';
 
 export default function DraftNewPage() {
@@ -13,6 +14,7 @@ export default function DraftNewPage() {
   const [params] = useSearchParams();
   const name = params.get('t') || 'Untitled draft';
   const ask = params.get('ask') || '';
+  const [assets, setAssets] = useState(null);   // rail → Assets: the button the popover opens beside
   const firstSearch = useRef(search).current;   // a new draft opened while on this page fades in fresh
 
   useEffect(() => { document.title = `${name} — OriginKit`; }, [name]);
@@ -30,7 +32,7 @@ export default function DraftNewPage() {
         }
       />
 
-      <EditorRail />
+      <EditorRail onAssets={btn => setAssets(a => (a ? null : btn))} assetsOpen={!!assets} />
 
       {/* keyed on the address so a new draft gets a fresh canvas and an empty composer */}
       <main className="workspace" key={search}>
@@ -59,6 +61,7 @@ export default function DraftNewPage() {
 
       <StatusBar draft />
 
+      <Assets anchor={assets} onClose={() => setAssets(null)} />
       <SettingsHost />
     </div>
   );

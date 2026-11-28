@@ -2,11 +2,12 @@
 // ponytail: images are the sample project posters plus anything uploaded this session (object URLs, not saved).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { X, Upload, Search, ImagePlus } from 'lucide-react';
-import { PROJECTS } from '../../../data/projects.js';
+import { PROJECTS } from '../../data/projects.js';
+import './Assets.css';
 
 const SAMPLE = PROJECTS.filter(p => p.thumb).map(p => ({ name: p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.jpg', src: p.thumb, used: true }));
 
-export default function AssetsModal({ anchor, onClose }) {
+export default function Assets({ anchor, onClose }) {
   const open = !!anchor;
   const [images, setImages] = useState(SAMPLE);
   const [q, setQ] = useState('');
@@ -28,8 +29,10 @@ export default function AssetsModal({ anchor, onClose }) {
   useLayoutEffect(() => {
     if (!open) return setPos(null);
     const btn = anchor instanceof Element ? anchor : document.querySelector('.rail [aria-label="Assets"]');
-    const r = btn.getBoundingClientRect(), top = Math.max(8, r.top - 6);
-    setPos({ left: r.right + 10, top, maxHeight: `calc(100vh - ${top + 12}px)` });
+    const place = () => { const r = btn.getBoundingClientRect(), top = Math.max(8, r.top - 6); setPos({ left: r.right + 10, top, maxHeight: `calc(100vh - ${top + 12}px)` }); };
+    place();
+    const id = requestAnimationFrame(place);   // again once the editor layout has settled
+    return () => cancelAnimationFrame(id);
   }, [open, anchor]);
   if (!open || !pos) return null;
 
