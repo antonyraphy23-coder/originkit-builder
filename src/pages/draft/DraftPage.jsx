@@ -4,7 +4,8 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 import { Upload, RefreshCw, Check, Copy, Code, Layers, ChevronDown } from 'lucide-react';
 import TabBar from '../../components/TabBar/TabBar.jsx';
 import { SettingsHost } from '../../components/Settings/Settings.jsx';
-import { EditorRail, CanvasBar, ChatPanel, StatusBar } from '../../components/Editor/Editor.jsx';
+import { EditorRail, CanvasBar, ChatPanel } from '../../components/Editor/Editor.jsx';
+import StatusBar from '../../components/StatusBar/StatusBar.jsx';
 import { PROJECTS } from '../../data/projects.js';
 import './DraftPage.css';
 
@@ -70,7 +71,7 @@ export default function DraftPage() {
         </ChatPanel>
       </main>
 
-      <StatusBar published="this-footer-section.originkit.site" />
+      <StatusBar draft published="this-footer-section.originkit.site" />
 
       <SettingsHost />
     </div>

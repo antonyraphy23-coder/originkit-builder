@@ -120,10 +120,11 @@
   & .version { padding: 6px 8px 0; }
 
   /* Replit-style top tab bar */
-  &.page { grid-template-rows: 40px minmax(0, 1fr); }
+  &.page { grid-template-rows: 40px minmax(0, 1fr) 28px; }   /* tab bar · sidebar + main · status bar */
   &.page > .tabbar { grid-area: 1 / 1 / 2 / 3; }
   &.page > .side { grid-area: 2 / 1; }
-  &.page > .main { grid-area: 2 / 2; margin-top: 0; }
+  &.page > .main { grid-area: 2 / 2; margin-top: 0; margin-bottom: 0; }   /* the status bar sits right under the panel, as in the draft */
+  &.page > .statusbar.statusbar { grid-area: 3 / 2 / 4 / 3; padding: 0 8px 0 0; }   /* lines up with the main panel edges */
   & .tabbar { display: flex; padding: 0 12px 0 17px; background: var(--side);   /* alignment + gap come from TabBar.css (stretch, 0) */
     font: 15px 'IBM Plex Sans', var(--font); color: #8A8A8A; }
   & .tb-btn { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; color: var(--text-4); }
@@ -163,7 +164,7 @@
 
   /* Keep the layout safe from elements a browser or extension injects into the page root:
      pin our own regions and take anything else out of the flow. */
-  &.page > :not(.tabbar):not(.side):not(.main):not(script):not(style) { position: fixed; }
+  &.page > :not(.tabbar):not(.side):not(.main):not(.statusbar):not(script):not(style) { position: fixed; }
 
   /* Sidebar: Search row with its shortcut, "View all" on the Projects label */
   & .side .nav kbd { margin-left: auto; padding: 0 6px; height: 20px; display: inline-grid; place-items: center; border-radius: 5px; border: 1px solid var(--border-2);

@@ -1,6 +1,7 @@
 // Home with projects (port of home-projects/): the hero stays pinned while the projects sheet scrolls up over it
 // and parks 16px from the top; cards scroll inside the sheet only once it's parked.
 // ?scroll=flow: heading + prompt scroll with the page, only the fire stays put.
+import StatusBar from '../../components/StatusBar/StatusBar.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, ArrowDownUp, ChevronDown, LayoutGrid, List } from 'lucide-react';
@@ -127,6 +128,7 @@ export default function HomeProjectsPage() {
           </div>
         </section>
       </main>
+      <StatusBar />
       <SettingsHost />
       <GitHubImportHost />
     </div>

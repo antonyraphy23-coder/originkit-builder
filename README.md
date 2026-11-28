@@ -15,6 +15,7 @@ Pages are dark by default. Add `?theme=light` to any URL for the light theme.
 
 | Page | Route | Folder |
 |---|---|---|
+| Splash (app opening / updating) | `/splash` (plays, then fades into Log in; `?hold` stays) | `src/pages/splash/` |
 | Log in | `/login` | `src/pages/login/` |
 | Log in — split | `/login-split` | `src/pages/login-split/` |
 | Home — new user | `/` | `src/pages/home/` |

@@ -2,9 +2,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Layers, Component, Frame, LayoutPanelTop, ChartLine, Plug, Settings, File, ChevronDown, Monitor, Tablet, Smartphone,
+  Layers, Component, Frame, LayoutPanelTop, ChartLine, Settings, File, ChevronDown, Monitor, Tablet, Smartphone,
   ScanEye, Columns2, Maximize2, RotateCw, ExternalLink, Plus, History, Paperclip, LayoutGrid, Asterisk, Mic,
-  CircleX, TriangleAlert, Check, LoaderCircle,
 } from 'lucide-react';
 import { emit } from '../../lib/bus.js';
 import { withTheme } from '../../lib/theme.js';
@@ -21,7 +20,6 @@ export function EditorRail() {
       <button className="icon-btn" aria-label="Layout"><LayoutPanelTop /></button>
       {/* ponytail: a link to /draft/analytics in the spec; that page isn't ported yet, so a plain button for now */}
       <button className="icon-btn" aria-label="Analytics" title="Analytics"><ChartLine /></button>
-      <button className="icon-btn bottom" aria-label="Integrations"><Plug /></button>
       <hr className="rail-sep" />
       <button className="icon-btn" aria-label="Settings" onClick={() => emit('settings:open')}><Settings /></button>
     </nav>
@@ -84,22 +82,3 @@ export function ChatPanel({ tab, blank, children, placeholder, label, defaultVal
   );
 }
 
-// Bottom status bar for both draft pages: preview, problems, sync · connected services, update.
-// ponytail: static sample state; real values come from the preview server, the agent connections and the updater.
-const SERVICES = [['OriginKit'], ['Claude Code', 'Max'], ['Figma'], ['ChatGPT'], ['GitHub']];
-export function StatusBar({ published }) {
-  return (
-    <footer className="statusbar">
-      <span className="on"><span className="dot"></span>Preview live</span>
-      <span title="0 errors, 0 warnings"><CircleX />0 <TriangleAlert />0</span>
-      <span className="ok"><Check />Synced</span>
-      <span className="spacer"></span>
-      {SERVICES.map(([name, plan]) => (
-        <span key={name} className="on"><span className="dot"></span>{name}{plan && <span className="plan">{plan}</span>}</span>
-      ))}
-      <span className="on">Plugins</span>
-      {published && <span className="on"><span className="dot"></span>Published <span className="url">{published}</span></span>}
-      <span className="updating"><LoaderCircle />Updating v0.2.25</span>
-    </footer>
-  );
-}

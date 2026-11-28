@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
+import SplashPage from './pages/splash/SplashPage.jsx';
 import LoginPage from './pages/login/LoginPage.jsx';
 import LoginSplitPage from './pages/login-split/LoginSplitPage.jsx';
 import HomePage from './pages/home/HomePage.jsx';
@@ -15,6 +16,7 @@ const LABS = Object.entries(import.meta.glob('./pages/lab/*/index.jsx', { eager:
 export default function App() {
   return (
     <Routes>
+      <Route path="/splash" element={<SplashPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/login-split" element={<LoginSplitPage />} />
       <Route path="/" element={<HomePage />} />

@@ -1,4 +1,5 @@
 // New-user home (port of index.html + home-hybrid/): sidebar, flame panel, prompt tray. Layout CSS lives in Sidebar.css.
+import StatusBar from '../../components/StatusBar/StatusBar.jsx';
 import { useEffect } from 'react';
 import TabBar from '../../components/TabBar/TabBar.jsx';
 import Sidebar, { PromptTray, callPrompt, isMac } from '../../components/Sidebar/Sidebar.jsx';
@@ -25,6 +26,7 @@ export default function HomePage() {
         <UsageChip />
         <PromptTray newUser />
       </main>
+      <StatusBar />
       <SettingsHost />
       <GitHubImportHost />
     </div>
