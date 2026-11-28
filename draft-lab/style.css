@@ -131,3 +131,6 @@ body > :not(.tabbar):not(.topbar):not(.rail):not(.workspace):not(.statusbar):not
 .preview.blank.is-new .empty { animation: draft-in .35s ease-out; }
 @keyframes draft-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .preview.blank.is-new .empty { animation: none; } }
+/* device switch: icons only (names in tooltips), square buttons */
+.seg button { width: 32px; padding: 0; justify-content: center; }
+.seg button svg.lucide { width: 16px; height: 16px; }

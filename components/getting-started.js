@@ -7,7 +7,7 @@
   const github = '<svg class="mark-gh" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.52c.48.09.65-.2.65-.46v-1.6c-2.64.57-3.2-1.27-3.2-1.27-.43-1.1-1.06-1.39-1.06-1.39-.86-.59.07-.58.07-.58.95.07 1.45.98 1.45.98.85 1.45 2.22 1.03 2.76.79.09-.61.33-1.03.6-1.27-2.11-.24-4.33-1.05-4.33-4.69 0-1.04.37-1.89.98-2.55-.1-.24-.42-1.21.09-2.52 0 0 .8-.26 2.61.97a9.1 9.1 0 0 1 4.76 0c1.81-1.23 2.61-.97 2.61-.97.51 1.31.19 2.28.09 2.52.61.66.98 1.51.98 2.55 0 3.65-2.23 4.45-4.35 4.68.34.3.65.88.65 1.78v2.64c0 .26.17.56.66.46A9.5 9.5 0 0 0 12 2.5z"/></svg>';
   const STEPS = [
     { label: 'Connect your agent', mark: claude, run() {} },   // ponytail: no agent connection flow yet, the click just completes the step
-    { label: 'Build your first page', run() { const q = new URLSearchParams(location.search); if (!document.querySelector('.card-p')) q.set('new', ''); const s = q.toString().replace(/=(&|$)/g, '$1'); location.assign('/draft/new/' + (s ? '?' + s : '')); } },   // same page as New draft (keeps ?theme=dark)
+    { label: 'Build your first page', run() { const q = new URLSearchParams(location.search); if (!document.querySelector('.card-p')) q.set('new', ''); const s = q.toString().replace(/=(&|$)/g, '$1'); location.assign('/draft/new/' + (s ? '?' + s : '')); } },   // same page as New draft (keeps ?theme=light)
     { label: 'Add a skill', mark: '<i data-lucide="shapes"></i>', run() {
         const plus = document.querySelector('.prompt .bar [aria-label="Attach"]'); if (!plus) return;
         setTimeout(() => { plus.click(); document.querySelector('.am [data-sub="skills"]')?.click(); }, 50); } },

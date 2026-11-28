@@ -67,7 +67,7 @@
   showTab?.(new URLSearchParams(location.search).get('tab') || 'overview');
   nav.addEventListener('click', e => {
     const v = e.target.closest('[data-theme-val]')?.dataset.themeVal; if (!v || (v === 'dark') === dark) return;
-    const u = new URL(location.href); v === 'dark' ? u.searchParams.set('theme', 'dark') : u.searchParams.delete('theme');
+    const u = new URL(location.href); v === 'dark' ? u.searchParams.delete('theme') : u.searchParams.set('theme', 'light');
     location.assign(u.pathname + u.search + u.hash);
   });
 
@@ -97,7 +97,7 @@
   // Live previews of real screens: <div class="ds-frame" data-src="/ext-c2/" data-open=".split .more"></div>
   document.querySelectorAll('.ds-frame[data-src]').forEach(box => {
     const f = document.createElement('iframe');
-    const u = new URL(box.dataset.src, location.origin); if (dark) u.searchParams.set('theme', 'dark');
+    const u = new URL(box.dataset.src, location.origin); if (!dark) u.searchParams.set('theme', 'light');
     f.src = u.pathname + u.search + u.hash; f.loading = 'lazy'; f.title = box.dataset.title || 'Live preview'; f.tabIndex = -1;
     box.appendChild(f);
     new ResizeObserver(() => box.style.setProperty('--s', box.clientWidth / 1512)).observe(box);

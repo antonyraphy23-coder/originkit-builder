@@ -8,7 +8,7 @@ UI design for OriginKit, an AI website builder. Static HTML/CSS/JS, no build ste
 PORT=4700 node server.mjs
 ```
 
-Open http://localhost:4700. Add `?theme=dark` to any page for the dark theme.
+Run `PORT=4710 node dev-server.mjs` and open http://localhost:4710. Pages are dark by default; add `?theme=light` to any page for the light theme.
 
 ## Layout
 

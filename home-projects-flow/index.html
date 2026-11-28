@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="/ds/tokens.css" />
     <link rel="stylesheet" href="/home-projects/style.css" />
     <link rel="stylesheet" href="/components/new-menu.css" />
+    <link rel="stylesheet" href="/components/github-import.css" />
     <link rel="stylesheet" href="/components/prompt-tray.css" />
     <link rel="stylesheet" href="/components/extensions.css" />
     <link rel="stylesheet" href="/components/settings.css" />
@@ -32,19 +33,19 @@
       </div>
 
       <div class="split">
-        <button class="main-act" id="new-project" aria-keyshortcuts="Meta+K Control+K" title="New project (⌘K)"><i data-lucide="circle-plus"></i>New project</button>
+        <button class="main-act" id="new-project" title="New project"><i data-lucide="circle-plus"></i>New project</button>
         <button class="more" aria-label="More ways to start"><i data-lucide="chevron-down"></i></button>
       </div>
-      <a class="nav" id="new-draft" href="/draft/new/"><i data-lucide="square-pen"></i>New draft</a>
+      <a class="nav" id="new-draft" href="/draft/new/"><i data-lucide="square-pen"></i>Blank draft</a>
 
       <div class="group">
-        <a class="nav" id="recent-projects" href="#projects"><i data-lucide="clock"></i>Recent projects</a>
+        <button class="nav" id="search-projects" type="button"><i data-lucide="search"></i>Search<kbd>⌘K</kbd></button>
         <a class="nav"><i data-lucide="book-open"></i>Components</a>
         <a class="nav ext-trigger" role="button" tabindex="0" data-ext-open><i data-lucide="blocks"></i>Plugins &amp; skills<span class="ext-count">1</span></a>
       </div>
 
       <div class="group">
-        <div class="label">Projects</div>
+        <div class="label">Projects<a class="label-link" id="recent-projects" href="#projects">View all</a></div>
         <a class="nav"><span class="tile">S</span>Single Glass Keyboard</a>
         <a class="nav"><span class="tile">C</span>Crumb &amp; Co</a>
         <a class="nav"><span class="tile">G</span>Glimmer Vale</a>
@@ -59,6 +60,7 @@
         <button><i data-lucide="plug"></i>Connect agent</button>
       </div>
       <div class="me-row"><img class="av" src="/assets/avatar.png" alt="" />My account
+        <button class="icon-btn" aria-label="Help &amp; feedback" title="Help &amp; feedback" data-help><i data-lucide="circle-help"></i></button>
         <button class="icon-btn" aria-label="Settings"><i data-lucide="settings"></i></button>
       </div>
       <div class="version">Version 0.2.22</div>
@@ -189,6 +191,7 @@
     <script src="/ds/flame.js"></script>
     <script src="/home-projects/app.js"></script>
     <script src="/components/new-menu.js"></script>
+    <script src="/components/github-import.js"></script>
     <script src="/picker/logos.js"></script>
     <script src="/picker/picker-h.js"></script>
     <script src="/components/settings.js"></script>

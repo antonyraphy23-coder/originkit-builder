@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Analytics · This footer section — OriginKit</title>
+    <link rel="icon" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/ds/tokens.css" />
+    <link rel="stylesheet" href="/draft/style.css" />
+    <link rel="stylesheet" href="/components/tab-menu.css" />
+    <link rel="stylesheet" href="/components/settings.css" />
+    <link rel="stylesheet" href="/draft/analytics.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="has-tabs">
+    <!-- Tab bar: tabs on the left, actions on the right -->
+    <header class="tabbar">
+      <button class="tb-btn" aria-label="Back"><i data-lucide="chevron-left"></i></button>
+      <button class="tb-btn" aria-label="Forward"><i data-lucide="chevron-right"></i></button>
+      <a class="tb-btn tb-home" href="/home-projects/" data-home aria-label="Home"><i data-lucide="house"></i></a>
+      <div class="tab active" role="tab" tabindex="0" data-current data-edited="Edited 20h ago" data-thumb="url(&quot;https://cdn.originkit.dev/components/vector-wordmark-poster.jpg&quot;)">This footer section</div>
+      <button class="tb-btn" aria-label="New tab"><i data-lucide="plus"></i></button>
+      <span class="tb-spacer"></span>
+      <div class="tb-actions">
+        <button class="btn outline"><i data-lucide="upload"></i>Export</button>
+        <button class="btn outline"><i data-lucide="refresh-cw"></i>Up to date</button>
+        <button class="btn outline"><img class="av" src="/assets/avatar.png" alt="" />Share</button>
+        <button class="btn primary"><span class="dot"></span>Publish</button>
+      </div>
+    </header>
+
+    <!-- Left rail -->
+    <nav class="rail" aria-label="Editor tools">
+      <a href="/" aria-label="Home"><img class="logo" src="/assets/logo.svg" alt="OriginKit" /></a>
+      <a class="icon-btn" href="/draft/" aria-label="Pages" title="Pages"><i data-lucide="layers"></i></a>
+      <button class="icon-btn" aria-label="Components"><i data-lucide="component"></i></button>
+      <button class="icon-btn" aria-label="Frames"><i data-lucide="frame"></i></button>
+      <button class="icon-btn" aria-label="Layout"><i data-lucide="layout-panel-top"></i></button>
+      <a class="icon-btn on" href="/draft/analytics/" aria-label="Analytics" title="Analytics" aria-current="page"><i data-lucide="chart-line"></i></a>
+      <button class="icon-btn bottom" aria-label="Integrations"><i data-lucide="plug"></i></button>
+      <hr class="rail-sep" />
+      <button class="icon-btn" aria-label="Settings"><i data-lucide="settings"></i></button>
+    </nav>
+
+    <!-- Canvas + chat -->
+    <main class="workspace">
+      <section class="canvas an" aria-label="Analytics">
+        <div class="canvas-bar an-bar">
+          <div class="left"><b class="an-title">Analytics</b><span class="an-live"><span class="dot"></span><span id="an-online">3</span> online</span></div>
+          <div class="seg an-range" role="tablist" aria-label="Date range">
+            <button role="tab" data-range="7d" class="on" aria-selected="true">7d</button><button role="tab" data-range="30d" aria-selected="false">30d</button><button role="tab" data-range="90d" aria-selected="false">90d</button><button role="tab" data-range="12m" aria-selected="false">12m</button>
+          </div>
+          <div class="right">
+            <label class="an-compare"><input type="checkbox" id="an-compare" checked /><span></span>Compare</label>
+            <button class="icon-btn" aria-label="Refresh" title="Refresh"><i data-lucide="rotate-cw"></i></button>
+          </div>
+        </div>
+        <div class="an-body" id="an-body"></div>
+      </section>
+
+      <aside class="chat" aria-label="Chat">
+        <div class="chat-bar">
+          <button class="chat-tab">New chat</button>
+          <button class="icon-btn" aria-label="New chat"><i data-lucide="plus"></i></button>
+          <span class="spacer"></span>
+          <button class="icon-btn" aria-label="Chat history"><i data-lucide="history"></i></button>
+        </div>
+        <div class="thread an-ask">
+          <h3>Ask about your traffic</h3>
+          <p>Your agent can read these numbers and change the page for you.</p>
+          <div class="an-sugs">
+            <button type="button" data-ask="Why is bounce higher on mobile than desktop?">Why is mobile bounce higher?</button>
+            <button type="button" data-ask="Summarise this week's traffic and what changed.">Summarise this week</button>
+            <button type="button" data-ask="What should I change on /pricing to get more sign-ups?">What should change on /pricing?</button>
+          </div>
+        </div>
+        <div class="composer">
+          <textarea placeholder="Ask about your analytics…" aria-label="Ask about your analytics"></textarea>
+          <div class="row">
+            <button class="icon-btn" aria-label="Attach"><i data-lucide="paperclip"></i></button>
+            <button class="icon-btn" aria-label="Components"><i data-lucide="layout-grid"></i></button>
+            <span class="spacer"></span>
+            <button class="btn ghost"><i data-lucide="asterisk"></i>Opus 5.5<i data-lucide="chevron-down"></i></button>
+            <button class="send" aria-label="Voice"><i data-lucide="mic"></i></button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Status bar -->
+    <footer class="statusbar">
+      <span class="on"><span class="dot"></span>Preview live</span>
+      <span><i data-lucide="circle-x"></i>0 <i data-lucide="triangle-alert"></i>0</span>
+      <span class="ok"><i data-lucide="check"></i>Synced</span>
+      <span class="spacer"></span>
+      <span class="on"><span class="dot"></span>OriginKit</span>
+      <span class="on"><span class="dot"></span>Claude Code</span>
+      <span class="on"><span class="dot"></span>Figma</span>
+      <span class="on"><span class="dot"></span>ChatGPT</span>
+      <span><span class="dot muted"></span>GitHub</span>
+      <span>Plugins</span>
+      <span class="on"><span class="dot"></span>Published <span class="url">this-footer-section.originkit.site</span></span>
+      <span>v0.2.22</span>
+    </footer>
+
+    <script src="/main.js"></script>
+    <script src="/components/projects.js"></script>
+    <script src="/components/tab-menu.js"></script>
+    <script src="/components/settings.js"></script>
+    <script src="/draft/analytics.js"></script>
+  </body>
+</html>

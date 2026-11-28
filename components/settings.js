@@ -54,7 +54,7 @@
         if (e.target.closest('[data-su-close]')) return close();
         const nav = e.target.closest('[data-su]'); if (nav) { section = nav.dataset.su; return render(); }
         const t = e.target.closest('[data-theme-val]'); if (t && (t.dataset.themeVal === 'dark') !== dark) {
-          const u = new URL(location.href); t.dataset.themeVal === 'dark' ? u.searchParams.set('theme', 'dark') : u.searchParams.delete('theme'); location.assign(u.pathname + u.search + u.hash); }
+          const u = new URL(location.href); t.dataset.themeVal === 'dark' ? u.searchParams.delete('theme') : u.searchParams.set('theme', 'light'); location.assign(u.pathname + u.search + u.hash); }
       });
       modal.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     }
@@ -69,6 +69,21 @@
   function close() { scrim.hidden = modal.hidden = true; lastFocus?.focus?.(); }
   document.addEventListener('click', e => { const g = e.target.closest('[aria-label="Settings"]'); if (g && !g.closest('.su')) { e.preventDefault(); e.stopPropagation(); open(); } }, true);
   window.Settings = { open };
+
+  // ---------- Help & feedback menu (the ? next to the account gear) ----------
+  const helpBtn = document.querySelector('[data-help]');
+  if (helpBtn) {
+    const menu = document.createElement('div'); menu.className = 'su-help'; menu.hidden = true; menu.setAttribute('role', 'menu');
+    // ponytail: placeholder links until docs / changelog / support exist
+    menu.innerHTML = `<a role="menuitem" href="#"><i data-lucide="book-open-text"></i>Documentation</a><a role="menuitem" href="#"><i data-lucide="sparkles"></i>What’s new</a>
+      <a role="menuitem" href="#"><i data-lucide="keyboard"></i>Keyboard shortcuts</a><hr /><a role="menuitem" href="#"><i data-lucide="bug"></i>Report a bug</a><a role="menuitem" href="#"><i data-lucide="message-circle"></i>Contact support</a>`;
+    helpBtn.closest('.me-row')?.appendChild(menu); icons();
+    helpBtn.setAttribute('aria-haspopup', 'menu'); helpBtn.setAttribute('aria-expanded', 'false');
+    const show = v => { menu.hidden = !v; helpBtn.setAttribute('aria-expanded', v); if (v) menu.querySelector('a')?.focus(); };
+    helpBtn.addEventListener('click', e => { e.stopPropagation(); show(menu.hidden); });
+    document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target)) show(false); });
+    menu.addEventListener('keydown', e => { if (e.key === 'Escape') { show(false); helpBtn.focus(); } });
+  }
 
   // ---------- Model picker footer ----------
   const pop = document.querySelector('.picker.h');

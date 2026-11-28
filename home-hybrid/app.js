@@ -9,9 +9,8 @@ function callPrompt() {
 }
 document.getElementById('new-project').addEventListener('click', callPrompt);
 
-// ⌘K / Ctrl+K from anywhere on the page does the same
+// ⌘K / Ctrl+K from anywhere on the page: a new user has nothing to search yet, so it focuses the prompt
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
-if (!isMac) document.getElementById('new-project').title = 'New project (Ctrl+K)';
 // listen in the capture phase so other key handlers can't swallow it first
 window.addEventListener('keydown', e => {
   if ((isMac ? e.metaKey : e.ctrlKey) && e.key.toLowerCase() === 'k') {

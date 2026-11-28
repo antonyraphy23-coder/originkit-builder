@@ -1,4 +1,4 @@
-// "New" dropdown on the split button: Start with a prompt · Upload a folder · Import from GitHub · Join with an invite code
+// "New" dropdown on the split button: Start with a prompt · Upload a folder · Import from GitHub (modal, github-import.js) · Join with an invite code
 (() => {
   const split = document.querySelector('.split'); if (!split) return;
   const more = split.querySelector('.more');
@@ -11,10 +11,6 @@
     <div class="nm-label">Bring your existing code</div>
     <button class="nm-item" role="menuitem" data-act="folder"><i data-lucide="folder-up"></i>Upload a folder</button>
     <button class="nm-item" role="menuitem" data-act="github">${GH}Import from GitHub</button>
-    <form class="nm-repo" hidden>
-      <input type="url" placeholder="https://github.com/owner/repo" aria-label="GitHub repository URL" required />
-      <div class="nm-row"><button type="button" class="nm-btn ghost">Cancel</button><button type="submit" class="nm-btn primary" disabled>Import</button></div>
-    </form>
     <div class="nm-sep" role="separator"></div>
     <button class="nm-item" role="menuitem" data-act="code"><i data-lucide="key-round"></i>Join with an invite code</button>
     <form class="nm-repo nm-code" hidden>
@@ -28,12 +24,12 @@
   if (window.lucide) lucide.createIcons();
 
   const items = () => [...menu.querySelectorAll('.nm-item')];
-  const repo = menu.querySelector('.nm-repo:not(.nm-code)'), code = menu.querySelector('.nm-code'), codeIn = code.querySelector('input'), join = code.querySelector('[type=submit]'), url = repo.querySelector('input'), go = repo.querySelector('[type=submit]');
+  const code = menu.querySelector('.nm-code'), codeIn = code.querySelector('input'), join = code.querySelector('[type=submit]');
   const status = menu.querySelector('.nm-status'), picker = menu.querySelector('input[type=file]');
   const say = t => { status.textContent = t; status.hidden = false; };
   function open(v) {
     menu.hidden = !v; more.setAttribute('aria-expanded', v);
-    if (v) { repo.hidden = code.hidden = true; status.hidden = true; items()[0].focus(); } else more.focus({ preventScroll: true });
+    if (v) { code.hidden = true; status.hidden = true; items()[0].focus(); } else more.focus({ preventScroll: true });
   }
   more.addEventListener('click', e => { e.stopPropagation(); open(menu.hidden); });
   document.addEventListener('click', e => { if (!menu.hidden && !split.contains(e.target)) open(false); });
@@ -46,18 +42,13 @@
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (act === 'chat') { open(false); document.getElementById('new-project')?.click(); }
     if (act === 'folder') picker.click();
-    if (act === 'github') { repo.hidden = false; code.hidden = true; status.hidden = true; url.focus(); }
-    if (act === 'code') { code.hidden = false; repo.hidden = true; status.hidden = true; codeIn.focus(); }
+    if (act === 'github') { menu.hidden = true; more.setAttribute('aria-expanded', 'false'); window.GitHubImport?.open(); }   // modal in github-import.js
+    if (act === 'code') { code.hidden = false; status.hidden = true; codeIn.focus(); }
   });
   picker.addEventListener('change', () => {
     const f = picker.files[0]; if (!f) return;
     say(`Uploading “${f.webkitRelativePath.split('/')[0]}” · ${picker.files.length} files`);   // ponytail: no upload yet, wire to import API later
   });
-  const valid = v => /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(v.trim());
-  url.addEventListener('input', () => { go.disabled = !valid(url.value); url.setAttribute('aria-invalid', url.value && !valid(url.value)); });
-  repo.querySelector('.ghost').addEventListener('click', () => { repo.hidden = true; items()[2].focus(); });
-  repo.addEventListener('submit', e => { e.preventDefault(); if (!valid(url.value)) return;
-    say(`Importing ${url.value.trim().replace('https://github.com/', '')}…`); repo.hidden = true; });   // ponytail: placeholder until import exists
   // Join with a code — ponytail: format check only, no join API yet
   const okCode = v => /^[A-Za-z0-9-]{6,}$/.test(v.trim());
   codeIn.addEventListener('input', () => { join.disabled = !okCode(codeIn.value); });
