@@ -5,7 +5,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './Layers.css';
 import {
-  Plus, ChevronRight, File, Hash, Rows3, Type, Image as ImageIcon, Component, Link2, Eye, EyeOff, Lock, LockOpen,
+  Plus, ChevronRight, File, Hash, Rows3, Type, Image as ImageIcon, Component, Link2, Eye, EyeOff, Lock, LockOpen, Check,
 } from 'lucide-react';
 
 const PAGES = ['Home', 'Work', 'About', 'Contact'];
@@ -91,6 +91,7 @@ export default function Layers({ site = 'your-site.originkit.site', addOpen = fa
 function AddPage({ anchor, site, taken, onAdd, onClose }) {
   const [title, setTitle] = useState('');
   const [slug, setSlug] = useState(null);   // null = follow the title
+  const [editing, setEditing] = useState(false);   // footer becomes a field for the page part
   const [pos, setPos] = useState(null);
   const box = useRef(null), field = useRef(null);
   const close = useRef(onClose); close.current = onClose;
@@ -112,6 +113,7 @@ function AddPage({ anchor, site, taken, onAdd, onClose }) {
   const name = title.trim(), path = slug ?? slugify(name);
   const dupe = taken.some(t => t.toLowerCase() === name.toLowerCase());
   const ok = name && path && !dupe;
+  const done = () => { setEditing(false); setSlug(s => (s ? s.replace(/-+$/, '') || null : null)); };   // empty = follow the title again
   const submit = e => { e.preventDefault(); if (ok) onAdd(name); };
   const free = SUGGEST.filter(s => !taken.includes(s));
   const err = dupe && <p className="ap-err">There’s already a page called {name}.</p>;
@@ -120,24 +122,38 @@ function AddPage({ anchor, site, taken, onAdd, onClose }) {
   );
 
   return shell('', 'Add a page', <>
-      <span className="ap-icon"><File /></span>
-      <b className="ap-title">Add a page</b>
-      <p className="ap-sub">Gets its own address. Link it from the navbar or footer.</p>
-      <input ref={field} className="ap-input" placeholder="Page title" aria-label="Page title" value={title} onChange={e => setTitle(e.target.value)} />
-      <div className="ap-chips">
-        {free.map(s => <button type="button" key={s} className="ap-chip" onClick={() => { setTitle(s); setSlug(null); field.current.focus(); }}>{s}</button>)}
-      </div>
-      <label className="ap-addr">
-        <span className="ap-addr-k">Address</span>
-        <span className="ap-addr-v">{site}/</span>
-        {slug === null
-          ? <><span className={`ap-addr-v ap-slug${path ? '' : ' empty'}`}>{path || 'page'}</span><button type="button" className="ap-edit" onClick={() => setSlug(path)}>Edit</button></>
-          : <input className="ap-slug-in" autoFocus aria-label="Page address" value={slug} onChange={e => setSlug(slugify(e.target.value) + (e.target.value.endsWith('-') ? '-' : ''))} />}
-      </label>
-      {err}
-      <div className="ap-acts">
-        <button type="button" className="btn" onClick={onClose}>Cancel</button>
-        <button type="submit" className="btn primary" disabled={!ok}>Add page</button>
-      </div>
+    <div className="ap-hdr"><span>New page</span></div>
+    <input ref={field} className="ap-input" placeholder="Page title" aria-label="Page title" value={title} onChange={e => setTitle(e.target.value)} />
+    {free.length > 0 && (
+      <ul className="ap-list" role="listbox" aria-label="Suggested pages">
+        {free.map(s => {
+          const on = name.toLowerCase() === s.toLowerCase();
+          return (
+            <li key={s} role="option" aria-selected={on} className={`ap-row${on ? ' sel' : ''}`} onClick={() => { setTitle(s); setSlug(null); field.current.focus(); }}>
+              <File /><span>{s}</span><span className="ap-row-path">/{slugify(s)}</span><span className="ap-radio" />
+            </li>
+          );
+        })}
+      </ul>
+    )}
+    {err}
+    <div className="ap-foot">
+      {editing ? (
+        <label className="ap-addr editing" title={`${site}/${path}`}>
+          <span className="ap-addr-pre">/</span>
+          <input className="ap-slug-in" autoFocus aria-label={`Page address on ${site}`} placeholder={slugify(name) || 'page'} value={slug ?? ''}
+            onChange={e => setSlug(slugify(e.target.value) + (e.target.value.endsWith('-') ? '-' : ''))}
+            onBlur={done} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); done(); } }} />
+          <button type="button" className="ap-done" aria-label="Done" onMouseDown={e => e.preventDefault()} onClick={done}><Check /></button>
+        </label>
+      ) : (
+        <div className="ap-addr" title={`${site}/${path}`}>
+          <span className="ap-addr-v">{site}/</span>
+          <span className={`ap-addr-v ap-slug${path ? '' : ' empty'}`}>{path || 'page'}</span>
+          <button type="button" className="ap-edit" onClick={() => { setSlug(path); setEditing(true); }}>Edit</button>
+        </div>
+      )}
+      <button type="submit" className="ap-add" disabled={!ok}>Add page</button>
+    </div>
   </>);
 }
