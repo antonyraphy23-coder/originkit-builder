@@ -1,0 +1,68 @@
+// /draft/new — the blank draft. ?t=Name names the tab, ?ask=… prefills the composer, ?new = new user.
+import { useEffect, useRef } from 'react';
+import { useLocation, useSearchParams } from 'react-router-dom';
+import { Upload } from 'lucide-react';
+import TabBar from '../../components/TabBar/TabBar.jsx';
+import { SettingsHost } from '../../components/Settings/Settings.jsx';
+import { EditorRail, CanvasBar, ChatPanel } from '../../components/Editor/Editor.jsx';
+import './DraftNewPage.css';
+
+export default function DraftNewPage() {
+  const { pathname, search } = useLocation();
+  const [params] = useSearchParams();
+  const name = params.get('t') || 'Untitled draft';
+  const ask = params.get('ask') || '';
+  const firstSearch = useRef(search).current;   // a new draft opened while on this page fades in fresh
+
+  useEffect(() => { document.title = `${name} — OriginKit`; }, [name]);
+
+  return (
+    <div className="page page-draft-new has-tabs">
+      <TabBar
+        current={{ name, href: pathname + search, edited: 'Edited just now' }}
+        actions={
+          <div className="tb-actions">
+            <button className="btn outline"><Upload />Export</button>
+            <button className="btn outline"><img className="av" src="/assets/avatar.png" alt="" />Share</button>
+            <button className="btn primary" disabled title="Build something first">Publish</button>
+          </div>
+        }
+      />
+
+      <EditorRail />
+
+      {/* keyed on the address so a new draft gets a fresh canvas and an empty composer */}
+      <main className="workspace" key={search}>
+        <section className="canvas">
+          <CanvasBar />
+          <div className={search !== firstSearch ? 'preview blank is-new' : 'preview blank'}>
+            <div className="empty">
+              <svg viewBox="0 0 340 200" fill="none" aria-hidden="true">
+                <g transform="rotate(-4 95 110)"><rect x="10" y="30" width="170" height="150" rx="8" fill="#2E2E2E"/><circle cx="125" cy="72" r="14" fill="#3A3A3A"/><path d="M10 150l50-48 38 34 30-22 52 46v12a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="#383838"/></g>
+                <g transform="rotate(4 240 95)"><rect x="150" y="10" width="180" height="170" rx="10" fill="#333" stroke="#3D3D3D"/><circle cx="166" cy="26" r="4" fill="#4A4A4A"/><rect x="286" y="23" width="16" height="4" rx="2" fill="#4A4A4A"/><rect x="306" y="23" width="12" height="4" rx="2" fill="#4A4A4A"/>
+                  <rect x="164" y="46" width="118" height="8" rx="3" fill="#4A4A4A"/><rect x="164" y="60" width="80" height="6" rx="3" fill="#424242"/><rect x="164" y="72" width="98" height="5" rx="2.5" fill="#424242"/>
+                  <rect x="164" y="88" width="34" height="9" rx="4.5" fill="#484848"/><rect x="204" y="88" width="34" height="9" rx="4.5" fill="#484848"/>
+                  <rect x="164" y="124" width="48" height="36" rx="4" fill="#3F3F3F"/><rect x="218" y="124" width="48" height="36" rx="4" fill="#3F3F3F"/><rect x="272" y="124" width="46" height="36" rx="4" fill="#3F3F3F"/></g>
+              </svg>
+              <b>Paste an image to use as a reference</b>
+              <span>Or describe what you want in chat</span>
+            </div>
+          </div>
+        </section>
+
+        <ChatPanel tab="New chat" blank placeholder="Describe what you want to design…" label="Describe what to design"
+          defaultValue={ask} autoFocus>
+          Your conversation shows up here.
+        </ChatPanel>
+      </main>
+
+      <footer className="statusbar">
+        <span><span className="dot muted"></span>Not published</span>
+        <span className="spacer"></span>
+        <span>v0.2.22</span>
+      </footer>
+
+      <SettingsHost />
+    </div>
+  );
+}

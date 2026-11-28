@@ -1,0 +1,8 @@
+/* Global resets. Each page renders a root <div className="page page-<name> …"> that stands in for <body>,
+   so page CSS uses .page where the old static pages used body. */
+* { box-sizing: border-box; margin: 0; }
+html, body, #root { height: 100%; }
+body { background: var(--bg-0); color: var(--text-2); font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
+.page { min-height: 100%; }
+button, input, textarea, select { font: inherit; color: inherit; }
+img, svg { display: block; }
