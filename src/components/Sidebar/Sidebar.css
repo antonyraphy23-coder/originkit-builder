@@ -122,7 +122,7 @@
   /* Replit-style top tab bar */
   &.page { grid-template-rows: 40px minmax(0, 1fr) 28px; }   /* tab bar · sidebar + main · status bar */
   &.page > .tabbar { grid-area: 1 / 1 / 2 / 3; }
-  &.page > .side { grid-area: 2 / 1; }
+  &.page > .side { grid-area: 2 / 1; padding-bottom: 0; }   /* version line ends on the main panel's bottom edge */
   &.page > .main { grid-area: 2 / 2; margin-top: 0; margin-bottom: 0; }   /* the status bar sits right under the panel, as in the draft */
   &.page > .statusbar.statusbar { grid-area: 3 / 2 / 4 / 3; padding: 0 8px 0 0; }   /* lines up with the main panel edges */
   & .tabbar { display: flex; padding: 0 12px 0 17px; background: var(--side);   /* alignment + gap come from TabBar.css (stretch, 0) */

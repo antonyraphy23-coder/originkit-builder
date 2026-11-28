@@ -1,0 +1,16 @@
+/* Shared by the project-card labs (wrap the page in .cf-link; the doubled class beats each lab’s own footer rules whatever the load order):
+   name (16px) on its own line, then [published site link ↗ | Draft badge] on the left and the time on the right (14px). */
+.cf-link.cf-link .cards-open:not(.list) .card-foot { display: block; }
+.cf-link.cf-link .cards-open:not(.list) .card-title { font-size: var(--fs-lg); font-weight: 400; color: var(--text-1); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }   /* 16px */
+.cf-link.cf-link .cards-open:not(.list) .card-meta { display: flex; align-items: center; gap: 12px; margin-top: 6px; min-height: 24px; }
+.cf-link.cf-link .cards-open:not(.list) .card-meta > span:first-child { order: 2; margin: 0 0 0 auto; font-size: 14px; color: var(--text-3); white-space: nowrap; }
+.cf-link.cf-link .cards-open:not(.list) .card-meta > span:first-child::before { content: none; }   /* "20h ago" */
+.cf-link.cf-link .cards-open:not(.list) .card-meta .status { order: 1; grid-column: auto; grid-row: auto; }
+.cf-link.cf-link .cards-open:not(.list) .card-meta .status-published { display: none; }   /* the link says it's live */
+
+/* the site link: quiet text, dotted underline, ↗ */
+.cf-link.cf-link .card-p .card-site { order: 1; display: inline-flex; align-items: center; gap: 4px; min-width: 0; font-size: 14px; color: var(--text-2);
+  text-decoration: underline dotted var(--text-4); text-underline-offset: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cf-link.cf-link .card-p .card-site:hover { color: var(--text-1); text-decoration-color: var(--text-2); }
+.cf-link.cf-link .card-p .card-site:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.cf-link.cf-link .card-p .card-site svg.lucide { width: 14px; height: 14px; flex: none; color: var(--text-3); }

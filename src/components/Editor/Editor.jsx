@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Layers, Component, Frame, LayoutPanelTop, ChartLine, Settings, File, ChevronDown, Monitor, Tablet, Smartphone,
+  Layers, Images, Frame, LayoutPanelTop, ChartLine, Settings, File, ChevronDown, Monitor, Tablet, Smartphone,
   ScanEye, Columns2, Maximize2, RotateCw, ExternalLink, Plus, History, Paperclip, LayoutGrid, Asterisk, Mic,
 } from 'lucide-react';
 import { emit } from '../../lib/bus.js';
@@ -10,12 +10,13 @@ import { withTheme } from '../../lib/theme.js';
 import { isNewUser } from '../../data/projects.js';
 import './Editor.css';
 
-export function EditorRail() {
+// Optional: pagesOpen / onPages toggle a layers panel from the Pages button; onAssets adds an Assets button that opens the assets window.
+export function EditorRail({ pagesOpen = true, onPages, onAssets, assetsOpen = false }) {
   return (
     <nav className="rail" aria-label="Editor tools">
       <Link to={withTheme(isNewUser() ? '/?new' : '/')} aria-label="Home"><img className="logo" src="/assets/logo.svg" alt="OriginKit" /></Link>
-      <button className="icon-btn on" aria-label="Pages"><Layers /></button>
-      <button className="icon-btn" aria-label="Components"><Component /></button>
+      <button className={`icon-btn${pagesOpen ? ' on' : ''}`} aria-label="Pages" aria-pressed={onPages ? pagesOpen : undefined} onClick={onPages}><Layers /></button>
+      {onAssets && <button className={`icon-btn${assetsOpen ? ' on' : ''}`} aria-expanded={assetsOpen} aria-label="Assets" title="Assets" aria-haspopup="dialog" onClick={e => onAssets(e.currentTarget)}><Images /></button>}
       <button className="icon-btn" aria-label="Frames"><Frame /></button>
       <button className="icon-btn" aria-label="Layout"><LayoutPanelTop /></button>
       {/* ponytail: a link to /draft/analytics in the spec; that page isn't ported yet, so a plain button for now */}

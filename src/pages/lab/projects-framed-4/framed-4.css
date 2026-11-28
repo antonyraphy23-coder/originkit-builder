@@ -1,0 +1,9 @@
+/* Four per row: tighter gap, footer type one step down so names still fit */
+.lab-framed-4 .proj-grid.cards-open:not(.list) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1280px) { .lab-framed-4 .proj-grid.cards-open:not(.list) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lab-framed-4 .cards-open:not(.list) .card-p { border-radius: 16px; }
+.lab-framed-4 .cards-open:not(.list) .card-p .thumb { border-radius: 10px; }
+.lab-framed-4 .cards-open:not(.list) .card-p .thumb.empty { font-size: 44px; }
+.lab-framed-4 .cards-open:not(.list) .card-foot { padding: 12px 8px 8px; }
+.lab-framed-4 .cards-open:not(.list) .card-title { font-size: 16px; }
+.lab-framed-4 .cards-open:not(.list) .card-meta > span:first-child { font-size: var(--fs-sm); }

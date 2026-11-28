@@ -1,11 +1,12 @@
 // /draft — the editor with a thread and live preview. ?p=<project name> opens that sample project.
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { Upload, RefreshCw, Check, Copy, Code, Layers, ChevronDown } from 'lucide-react';
 import TabBar from '../../components/TabBar/TabBar.jsx';
 import { SettingsHost } from '../../components/Settings/Settings.jsx';
 import { EditorRail, CanvasBar, ChatPanel } from '../../components/Editor/Editor.jsx';
 import StatusBar from '../../components/StatusBar/StatusBar.jsx';
+import LayersPanel from '../../components/Layers/Layers.jsx';
 import { PROJECTS } from '../../data/projects.js';
 import './DraftPage.css';
 
@@ -14,6 +15,8 @@ export default function DraftPage() {
   const [params] = useSearchParams();
   // ponytail: unknown or missing ?p= shows the first sample project ("This footer section"), as the spec page does
   const p = PROJECTS.find(x => x.name === params.get('p')) || PROJECTS[0];
+
+  const [layers, setLayers] = useState(true);   // rail → Pages toggles the Layers panel
 
   useEffect(() => { document.title = `${p.name} — OriginKit`; }, [p.name]);
 
@@ -31,14 +34,13 @@ export default function DraftPage() {
         }
       />
 
-      <EditorRail />
+      <EditorRail pagesOpen={layers} onPages={() => setLayers(o => !o)} />
 
-      <main className="workspace">
+      <main className={`workspace${layers ? ' with-outline' : ''}`}>
+        {layers && <LayersPanel site={`${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.originkit.site`} />}
         <section className="canvas">
           <CanvasBar />
-          <div className="preview" style={{ backgroundImage: p.thumb ? `url("${p.thumb}")` : 'none' }}>
-            <span className="preview-tag"><span className="dot"></span>Live preview</span>
-          </div>
+          <div className="preview" style={{ backgroundImage: p.thumb ? `url("${p.thumb}")` : 'none' }} />
         </section>
 
         {/* ponytail: canned sample thread; the real one streams from the agent */}

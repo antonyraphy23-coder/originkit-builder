@@ -1,0 +1,24 @@
+/* Lab · framed project cards: a thin outer frame with a few px of padding, the preview in its own
+   rounded, bordered well (image fills it), then name over time on the left and the status badge on the right. Three per row. */
+.lab-framed { height: 100%; }
+.lab-framed .proj-grid.cards-open:not(.list) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+
+.lab-framed .cards-open:not(.list) .card-p { padding: 6px; border-radius: 18px; background: var(--bg-1); border: 1px solid var(--border-2);
+  transition: background .15s, border-color .15s; }
+.lab-framed .cards-open:not(.list) .card-p:hover, .lab-framed .cards-open:not(.list) .card-p:focus-visible { background: var(--bg-2); border-color: var(--border-3); }
+.lab-framed .cards-open:not(.list) .card-p:focus-visible { box-shadow: 0 0 0 2px var(--focus); }
+
+/* preview well */
+.lab-framed .cards-open:not(.list) .card-p .thumb { aspect-ratio: 1.6 / 1; padding: 0; border: 1px solid var(--border-2); border-radius: 12px;
+  background-color: var(--bg-2); background-size: cover; background-position: top center; background-repeat: no-repeat;
+  background-origin: border-box; box-shadow: none; }
+.lab-framed .cards-open:not(.list) .card-p:hover .thumb, .lab-framed .cards-open:not(.list) .card-p:focus-visible .thumb { border-color: var(--border-3); box-shadow: none; }
+/* no preview yet: the project's first letter, large and quiet */
+.lab-framed .cards-open:not(.list) .card-p .thumb.empty { display: grid; place-items: center; font: 400 56px/1 var(--font-ui); color: var(--text-3); }
+.lab-framed .cards-open:not(.list) .card-p .thumb.empty::after { content: none; }
+
+/* footer: name over "20h ago" on the left, Published / Draft badge on the right (same chip as the real cards) */
+.lab-framed .cards-open:not(.list) .card-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 14px 10px 10px; }
+.lab-framed .cards-open:not(.list) .card-title { min-width: 0; font-size: 18px; font-weight: 400; color: var(--text-1); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lab-framed .cards-open:not(.list) .card-meta > span:first-child { font-size: 15px; }
+.lab-framed .cards-open:not(.list) .card-meta > span:first-child::before { content: none; }   /* "20h ago", no "Edited" */

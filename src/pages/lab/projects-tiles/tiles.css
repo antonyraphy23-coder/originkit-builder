@@ -1,0 +1,21 @@
+/* Lab · project tiles: one solid tile per project — recessed preview well on top, lighter footer
+   with the name and "Edited …" on the left and the status badge on the right. Three per row. Scoped to this lab only. */
+.lab-tiles { height: 100%; }
+.lab-tiles .proj-grid.cards-open:not(.list) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+
+.lab-tiles .cards-open:not(.list) .card-p { border-radius: var(--r-xl); overflow: hidden; background: var(--bg-3);
+  transition: background .15s, transform .2s; }
+.lab-tiles .cards-open:not(.list) .card-p:hover, .lab-tiles .cards-open:not(.list) .card-p:focus-visible { background: var(--bg-4); transform: translateY(-2px); }
+.lab-tiles .cards-open:not(.list) .card-p:focus-visible { box-shadow: 0 0 0 2px var(--focus); }
+
+/* preview: the screenshot fills the whole area above the footer */
+.lab-tiles .cards-open:not(.list) .card-p .thumb { aspect-ratio: 1.95 / 1; border: 0; border-radius: 0; padding: 0;
+  background-color: var(--bg-1); background-size: cover; background-position: center; background-repeat: no-repeat;
+  background-origin: border-box; background-clip: border-box; box-shadow: none; }
+.lab-tiles .cards-open:not(.list) .card-p:hover .thumb, .lab-tiles .cards-open:not(.list) .card-p:focus-visible .thumb { border: 0; box-shadow: none; }
+.lab-tiles .cards-open:not(.list) .card-p .thumb.empty { background-color: var(--bg-1); }
+
+/* footer: name over "Edited 20h ago" on the left, the status badge (same chip as the real cards) on the right */
+.lab-tiles .cards-open:not(.list) .card-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 16px 18px 18px; }
+.lab-tiles .cards-open:not(.list) .card-title { font-size: 16px; font-weight: 400; color: var(--text-1); }
+.lab-tiles .cards-open:not(.list) .card-meta .status-draft { background: var(--bg-5); }   /* tile is bg-3: chip sits 2 steps above */

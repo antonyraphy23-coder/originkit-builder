@@ -44,3 +44,6 @@
 .cards-open:not(.list) .card-meta .status { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; height: 24px; padding: 0 8px; border: 0; border-radius: 6px; font-size: 13px; }
 .cards-open:not(.list) .card-meta .status::before { content: none; }
 .cards-open:not(.list) .card-meta .status-draft { color: var(--text-2); background: var(--bg-3); }
+
+/* Published site link: hidden by default; a layout can show it in place of the Published chip (see lab/projects-framed-link) */
+.card-p .card-site { display: none; }
