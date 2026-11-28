@@ -1,5 +1,5 @@
 // Settings window (Account · Usage) + agent usage:
-//   <SettingsHost />  render once per page; opens on emit('settings:open', 'account'|'usage')
+//   <SettingsHost />  render once per page; opens on emit('settings:open', 'account'|'usage') or ?settings=usage|account
 //   <HelpButton />    the ? icon button with the Help & feedback menu (sits in the account row .me-row)
 //   <UsageChip />     near-limit chip above the prompt when a session is ≥ WARN % used (?usage=85 forces it)
 import { useEffect, useRef, useState } from 'react';
@@ -52,7 +52,8 @@ function Body({ section }) {
 
 // Settings window: icon rail (model-picker style) + one section at a time. Themes are off for now (dark only).
 export function SettingsHost() {
-  const [section, setSection] = useState(null);   // null = closed
+  // null = closed; ?settings=usage|account opens it on load (canvas review)
+  const [section, setSection] = useState(() => { const q = new URLSearchParams(location.search).get('settings'); return SECTIONS.some(x => x[0] === q) ? q : null; });
   const last = useRef('usage'), lastFocus = useRef(null), navRef = useRef(null);
   useEffect(() => on('settings:open', which => {
     if (!navRef.current) lastFocus.current = document.activeElement;

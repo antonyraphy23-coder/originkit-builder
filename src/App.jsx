@@ -6,6 +6,7 @@ import HomePage from './pages/home/HomePage.jsx';
 import HomeProjectsPage from './pages/home-projects/HomeProjectsPage.jsx';
 import DraftNewPage from './pages/draft-new/DraftNewPage.jsx';
 import DraftPage from './pages/draft/DraftPage.jsx';
+import SettingsPage from './pages/settings/SettingsPage.jsx';
 
 // Design experiments: every src/pages/lab/<name>/index.jsx becomes /lab/<name> automatically.
 // Labs are explorations shown on the Playground canvas, not screens to build.
@@ -23,6 +24,7 @@ export default function App() {
       <Route path="/home-projects" element={<HomeProjectsPage />} />
       <Route path="/draft/new" element={<DraftNewPage />} />
       <Route path="/draft" element={<DraftPage />} />
+      <Route path="/settings/:section?" element={<SettingsPage />} />
       {LABS.map(([name, Page]) => <Route key={name} path={`/lab/${name}`} element={<Page />} />)}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

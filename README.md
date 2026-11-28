@@ -22,6 +22,7 @@ Pages are dark by default. Add `?theme=light` to any URL for the light theme.
 | Home — with projects | `/home-projects` | `src/pages/home-projects/` |
 | Draft — blank | `/draft/new` | `src/pages/draft-new/` |
 | Draft — editor (layers panel open, rail → Pages toggles it) | `/draft` | `src/pages/draft/` |
+| Settings — usage / account | `/settings` · `/settings/account` | `src/pages/settings/` |
 
 ### States to review
 
