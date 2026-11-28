@@ -49,7 +49,7 @@
       const PLUS = '.prompt .bar [aria-label="Attach"]';
       const TARGETS = [];
       for (const dark of [false, true]) {
-        const q = dark ? '' : '?theme=light', t = dark ? ' · dark' : ' · light';
+        const q = dark ? '?theme=dark' : '', t = dark ? ' · dark' : '';
         TARGETS.push(
           ['Home — new user' + t, '/' + q, [], 'Default'],
           ['Home — new user' + t, '/' + q, [PLUS, '.am [data-sub="skills"]'], '+ menu · Skills'],

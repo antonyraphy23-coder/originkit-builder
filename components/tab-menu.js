@@ -17,7 +17,7 @@
   // New user: the new-user home (no project cards) or any page opened with ?new
   const keep = () => { const q = new URLSearchParams(location.search); if (newUser) q.set('new', ''); const s = q.toString().replace(/=(&|$)/g, '$1'); return s ? '?' + s : ''; };
   // Home for this user: projects home if they have projects, the new-user home otherwise
-  const homeHref = () => (PROJECTS.length ? '/home-projects/' : '/') + (location.search.includes('theme=light') ? '?theme=light' : '');
+  const homeHref = () => (PROJECTS.length ? '/home-projects/' : '/') + (location.search.includes('theme=dark') ? '?theme=dark' : '');
   const homeLink = bar.querySelector('a[data-home]'); if (homeLink) homeLink.href = homeHref();
   const lastName = document.querySelector('.side .label ~ .nav')?.lastChild?.textContent.trim() || PROJECTS[0]?.name || '';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -53,46 +53,14 @@
     return upgrade(tab);
   }
   bar.querySelectorAll('.tab').forEach(upgrade);
-
-  // ---- open tabs persist across pages for this browser session, until closed with × ----
-  // Each tab = { name, href, thumb, edited }. A page adds itself (its data-current tab) and shows the rest.
-  const KEY = 'ok-open-tabs';
-  const demoN = +new URLSearchParams(location.search).get('tabs');   // ?tabs=3: demo open drafts for review, kept in memory only
-  let mem = demoN ? [...Array(demoN)].map((_, i) => ({ name: i ? `Untitled draft ${i + 1}` : 'Untitled draft', href: '/draft/new/?t=' + encodeURIComponent(i ? `Untitled draft ${i + 1}` : 'Untitled draft'), thumb: '', edited: 'Edited just now' })) : null;
-  const load = () => { if (mem) return mem.slice(); try { return JSON.parse(sessionStorage.getItem(KEY)) || []; } catch { return []; } };
-  const save = list => { if (mem) { mem = list; return; } try { sessionStorage.setItem(KEY, JSON.stringify(list)); } catch { /* private mode: tabs just won't persist */ } };
-  const urlWith = (path, k, v) => { const q = new URLSearchParams(location.search); q.delete('p'); q.delete('t'); if (newUser) q.set('new', ''); q.set(k, v);
-    return path + '?' + q.toString().replace(/=(&|$)/g, '$1'); };
-  const labelOf = t => t.querySelector('.tab-label')?.textContent.trim() || t.textContent.trim();
-  const nextDraftName = () => { const taken = new Set([...load().map(x => x.name), ...[...bar.querySelectorAll('.tab-label')].map(l => l.textContent)]);
-    let n = 1; while (taken.has(n > 1 ? `Untitled draft ${n}` : 'Untitled draft')) n++; return n > 1 ? `Untitled draft ${n}` : 'Untitled draft'; };
-  const remember = (tab, name, href) => { tab.dataset.href = href; const list = load(), i = list.findIndex(x => x.href === href || x.name === name);
-    const item = { name, href, thumb: tab.dataset.thumb || '', edited: tab.dataset.edited || '' }; i >= 0 ? (list[i] = item) : list.push(item); save(list); };
-  const forget = name => save(load().filter(x => x.name !== name));
-  {
-    const cur = bar.querySelector('.tab[data-current]'), params = new URLSearchParams(location.search);
-    if (cur) {
-      let t = params.get('t');
-      // a fresh blank draft whose name is already open elsewhere gets the next free one ("Untitled draft 2"…)
-      if (!t && !window.PROJECT_PARAM && document.querySelector('.preview.blank') && load().some(x => x.name === labelOf(cur) && x.href !== location.pathname + location.search)) {
-        t = nextDraftName(); history.replaceState(null, '', urlWith(location.pathname, 't', t) + location.hash); }
-      if (t) { cur.querySelector('.tab-label').textContent = t; document.title = `${t} — OriginKit`; }   // a named blank draft
-      remember(cur, window.PROJECT_PARAM || t || labelOf(cur), location.pathname + location.search);
-    }
-    const curHref = cur?.dataset.href;
-    load().forEach(item => plus.before(item.href === curHref ? cur : makeTab(item.name, { href: item.href, thumb: item.thumb, edited: item.edited })));
-    icons();   // draw the × on the restored tabs
-  }
   // Working state: spinner in the close button's place (aria-busy for screen readers)
   const busy = (tab, ms) => { if (!tab) return; tab.classList.add('is-busy'); tab.setAttribute('aria-busy', 'true');
     clearTimeout(tab._busy); tab._busy = setTimeout(() => { tab.classList.remove('is-busy'); tab.removeAttribute('aria-busy'); }, ms); };
-  // add(name, href): a new (not current) tab before + that persists like the others, e.g. a GitHub import in progress
-  const add = (name, href, keep = true) => { const t = makeTab(name, { href }); plus.before(t); if (keep) remember(t, name, href); else t.dataset.href = href; icons(); return t; };   // keep=false: review-only, not saved
-  window.TabBar = { busy, add, close: t => close(t), current: () => bar.querySelector('.tab.active'), openProjects: () => openProjects() };
+  window.TabBar = { busy, current: () => bar.querySelector('.tab.active') };
   const activate = t => { bar.querySelectorAll('.tab').forEach(o => o.classList.toggle('active', o === t)); icons(); };   // icons() draws the × on tabs added since
 
   function close(tab) {
-    hideCard(); forget(labelOf(tab));
+    hideCard();
     if (tab.hasAttribute('data-current')) { location.assign(homeHref()); return; }   // closing this page → back home
     const wasActive = tab.classList.contains('active'); tab.remove();
     if (wasActive) activate(bar.querySelector('.tab[data-current]') || bar.querySelector('.tab'));
@@ -110,8 +78,6 @@
       const name = label.textContent.trim().replace(/\s+/g, ' ').slice(0, 60);
       label.textContent = save && name ? name : before;
       tab.querySelector('.tab-x')?.setAttribute('aria-label', `Close ${label.textContent}`);
-      if (label.textContent !== before) { const list = load(), item = list.find(x => x.name === before);   // keep the saved tab in step
-        if (item) { item.name = label.textContent; if (/[?&]t=/.test(item.href)) item.href = urlWith('/draft/new/', 't', item.name); tab.dataset.href = item.href; save(list); } }
       if (tab.hasAttribute('data-current') && label.textContent !== before) {   // keep the page in step
         const proj = document.querySelector('.topbar .project'); if (proj?.firstChild) proj.firstChild.textContent = label.textContent;
         document.title = `${label.textContent} — OriginKit`;
@@ -143,9 +109,7 @@
   bar.addEventListener('click', e => {
     const x = e.target.closest('.tab-x'); if (x) { e.preventDefault(); close(x.closest('.tab')); return; }
     const t = e.target.closest('.tab'); if (!t || t.querySelector('[contenteditable="plaintext-only"],[contenteditable="true"]')) return;
-    if (!isHome(t)) { e.preventDefault(); if (t.classList.contains('active')) return;
-      if (t.dataset.href && !t.hasAttribute('data-current')) { location.assign(t.dataset.href); return; }   // another page's tab
-      activate(t); }
+    if (!isHome(t)) { e.preventDefault(); activate(t); }
   });
   bar.addEventListener('dblclick', e => { const t = e.target.closest('.tab'); if (t && !isHome(t)) { e.preventDefault(); rename(t); } });
   bar.addEventListener('keydown', e => {   // F2 renames, Delete closes the focused tab
@@ -165,7 +129,7 @@
     if (existing) { activate(existing.closest('.tab')); return; }
     const thumb = p.thumb ? (p.thumb.startsWith('url(') ? p.thumb : `url("${p.thumb}")`) : '';
     const tab = makeTab(p.name, { thumb, edited: `Edited ${p.edited || 'just now'}` });
-    plus.before(tab); activate(tab); busy(tab, 1400); remember(tab, p.name, urlWith('/draft/', 'p', p.name));
+    plus.before(tab); activate(tab); busy(tab, 1400);
   }   // ponytail: opens the tab only; loading the project's workspace comes with real projects
 
   // ---- project switcher (Open a project… on drafts / editor) ----
@@ -207,7 +171,7 @@
     const rows = () => [...modal.querySelectorAll('.pm-row[data-pm]:not([hidden])')];
     const mark = () => { modal.querySelectorAll('.pm-row.is-sel[data-pm]').forEach(r => r.classList.remove('is-sel')); rows().forEach((r, i) => r.classList.toggle('is-sel', i === sel)); const r = rows()[sel]; if (r) { r.scrollIntoView({ block: 'nearest' }); input?.setAttribute('aria-activedescendant', r.id); } };
     const go = (how, name) => { const p = PROJECTS.find(x => x.name === name); if (!p) return; closeProjects();
-      if (how === 'tab') openProject(p); else location.assign('/draft/?p=' + encodeURIComponent(p.name) + (location.search.includes('theme=light') ? '&theme=light' : '')); };
+      if (how === 'tab') openProject(p); else location.assign('/draft/?p=' + encodeURIComponent(p.name) + (location.search.includes('theme=dark') ? '&theme=dark' : '')); };
     mark(); (input || modal.querySelector('[data-pm-draft]')).focus();
     scrim.addEventListener('click', closeProjects);
     ['mousemove', 'mouseover'].forEach(t => modal.addEventListener(t, e => { const r = e.target.closest('.pm-row[data-pm]'); if (r) { const i = rows().indexOf(r); if (i !== sel) { sel = i; mark(); } } }));
@@ -248,10 +212,10 @@
       openProject(PROJECTS.find(p => p.name === lastName) || { name: lastName, thumb: thumbOf(lastName), edited: '2d ago' });
     },   // ponytail: opens the tab only; loading the project's workspace comes with real projects
     draft() {
-      const name = nextDraftName();
-      if (!document.body.matches('.has-tabs') || !document.querySelector('.preview.blank')) { location.assign(urlWith('/draft/new/', 't', name)); return; }
-      const tab = makeTab(name, { edited: 'Edited just now' });
-      plus.before(tab); activate(tab); remember(tab, name, urlWith('/draft/new/', 't', name));
+      if (!document.body.matches('.has-tabs') || !document.querySelector('.preview.blank')) { location.assign('/draft/new/' + keep()); return; }
+      const n = [...bar.querySelectorAll('.tab-label')].filter(l => /^Untitled draft/.test(l.textContent)).length + 1;
+      const tab = makeTab(n > 1 ? `Untitled draft ${n}` : 'Untitled draft', { edited: 'Edited just now' });
+      plus.before(tab); activate(tab);
       const ta = document.querySelector('.composer textarea'); if (ta) { ta.value = ''; ta.focus(); }
       document.title = `${tab.querySelector('.tab-label').textContent} — OriginKit`;
       const canvas = document.querySelector('.preview.blank'); canvas?.classList.remove('is-new'); void canvas?.offsetWidth; canvas?.classList.add('is-new');

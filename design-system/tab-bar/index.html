@@ -29,10 +29,9 @@
         <ul class="rules" style="margin-top:0">
           <li><b>Back / Forward</b> move through history. With nowhere to go they’re <b>disabled</b>: icon drops to <code>--border-4</code>, no hover. Never opacity.</li>
           <li><b>Home</b> is a house icon (<code>.tb-btn.tb-home</code>). It goes to the projects home if you have projects, otherwise the new-user home. On a home it shows as current (<code>--text-1</code>).</li>
-          <li><b>Tabs</b> are 220px and full height. Short centred dividers (<code>--border-3</code>, like Chrome) sit after Home, between tabs and after the last tab. The active tab merges into the panel below: same fill (<code>--surface-panel</code>) and edge (<code>--border-2</code>), rounded top, no bottom edge, and 10px curved feet where it meets the panel. Hovering an inactive tab shows a rounded <code>--bg-2</code> chip inside it, and the dividers beside it hide. The × appears only on hover.</li>
+          <li><b>Tabs</b> are 220px, full height, divided by a left border. The active tab merges into the panel below: same fill (<code>--surface-panel</code>) and edge (<code>--border-2</code>), rounded top, no bottom edge, and 10px curved feet where it meets the panel. Hovering an inactive tab shows a rounded <code>--bg-2</code> chip inside it, and the dividers beside it hide. The × appears only on hover.</li>
           <li><b>Busy tab</b> (<code>.is-busy</code>) shows a spinner where the × goes, like Onlook. Hovering brings the × back. <code>TabBar.busy(tab, ms)</code> sets it.</li>
           <li><b>Rename</b>: double-click or F2. Enter or click away saves, Esc cancels. <b>Close</b>: × or Delete. Closing the current tab goes home.</li>
-          <li><b>Open drafts stay open</b>: tabs persist across pages (<code>sessionStorage</code> key <code>ok-open-tabs</code>) until you close them, so they still show on the home. A fresh blank draft whose name is taken gets the next one (“Untitled draft 2”). <code>?tabs=3</code> fills in three demo tabs for review.</li>
           <li><b>Hover card</b>: thumbnail, name and “Edited …” under the tab.</li>
           <li><b>+ menu</b>: Reopen last project ⇧⌘T · New blank draft ⌘T · Open a project… ⌘O (opens the <a href="/design-system/project-switcher/">project switcher</a>).</li>
         </ul>

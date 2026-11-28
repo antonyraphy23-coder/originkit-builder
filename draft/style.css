@@ -132,6 +132,3 @@ body > :not(.tabbar):not(.topbar):not(.rail):not(.workspace):not(.statusbar):not
 @media (prefers-reduced-motion: reduce) { .preview.blank.is-new .empty { animation: none; } }
 /* divider between the tools and Settings at the foot of the rail */
 .rail .rail-sep { width: 24px; height: 0; margin: 4px 0; border: 0; border-top: 1px solid var(--border-2); }
-/* device switch: icons only (names in tooltips), square buttons */
-.seg button { width: 32px; padding: 0; justify-content: center; }
-.seg button svg.lucide { width: 16px; height: 16px; }

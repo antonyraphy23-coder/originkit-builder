@@ -15,7 +15,6 @@
     <link rel="stylesheet" href="/components/getting-started.css" />
     <link rel="stylesheet" href="/components/tab-menu.css" />
     <link rel="stylesheet" href="/components/settings.css" />
-    <link rel="stylesheet" href="/components/github-import.css" />
     <link rel="stylesheet" href="/picker/picker.css" />
     <link rel="stylesheet" href="/picker/picker-h.css" />
     <link rel="stylesheet" href="/ds/theme-dark.css" />
@@ -36,19 +35,18 @@
       </div>
 
       <div class="split">
-        <button class="main-act" id="new-project" title="New project"><i data-lucide="circle-plus"></i>New project</button>
+        <button class="main-act" id="new-project" aria-keyshortcuts="Meta+K Control+K" title="New project (⌘K)"><i data-lucide="circle-plus"></i>New project</button>
         <button class="more" aria-label="More ways to start"><i data-lucide="chevron-down"></i></button>
       </div>
-      <a class="nav" id="new-draft" href="/draft/new/?new"><i data-lucide="square-pen"></i>Blank draft</a>
+      <a class="nav" id="new-draft" href="/draft/new/?new"><i data-lucide="square-pen"></i>New draft</a>
 
       <div class="group">
         <a class="nav"><i data-lucide="book-open"></i>Components</a>
         <a class="nav ext-trigger" role="button" tabindex="0" data-ext-open><i data-lucide="blocks"></i>Plugins &amp; skills<span class="ext-count">1</span></a>
       </div>
 
-      <div class="gs" data-gs-done="0" data-gs-open role="region"></div>
+      <div class="gs" data-gs-done="0" role="region"></div>
       <div class="me-row"><img class="av" src="/assets/avatar.png" alt="" />My account
-        <button class="icon-btn" aria-label="Help &amp; feedback" title="Help &amp; feedback" data-help><i data-lucide="circle-help"></i></button>
         <button class="icon-btn" aria-label="Settings"><i data-lucide="settings"></i></button>
       </div>
       <div class="version">Version 0.2.22</div>
@@ -102,6 +100,5 @@
     <script src="/components/getting-started.js"></script>
     <script src="/components/projects.js"></script>
     <script src="/components/tab-menu.js"></script>
-    <script src="/components/github-import.js"></script>
   </body>
 </html>

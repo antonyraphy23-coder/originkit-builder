@@ -161,7 +161,7 @@ body { grid-template-columns: 284px 1fr; }
 .label { padding: 0 2px 10px; }
 .card { padding: 12px; }
 .card p { margin: 4px 0 14px; }
-.me-row { margin-top: 18px; padding: 0 4px 0 6px; }   /* avatar 7px from the left edge = its 7px from the top; buttons 5px from the right = 5px from the top */
+.me-row { margin-top: 18px; padding: 0 8px; }
 .version { padding: 6px 8px 0; }
 
 /* Invite button: neutral, no brand fill */
@@ -221,14 +221,3 @@ a.nav { text-decoration: none; color: inherit; }
 /* Keep the layout safe from elements a browser or extension injects into <body>:
    pin our own regions and take anything else out of the flow. */
 body > :not(.tabbar):not(.side):not(.main):not(script):not(style) { position: fixed; }
-
-/* Sidebar: Search row with its shortcut, "View all" on the Projects label */
-.side .nav kbd { margin-left: auto; padding: 0 6px; height: 20px; display: inline-grid; place-items: center; border-radius: 5px; border: 1px solid var(--border-2);
-  background: var(--bg-1); color: var(--text-4); font: 500 11px var(--font-ui); }
-.side button.nav { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
-.side .label { display: flex; align-items: center; }
-.side .label-link { margin-left: auto; color: var(--text-4); font-size: 12px; text-decoration: none; }
-.side .label-link:hover, .side .label-link.active { color: var(--text-1); }
-.me-row .icon-btn + .icon-btn { margin-left: 0; }
-
-.side button.nav:hover { background: var(--bg-2); color: var(--text-1); }   /* buttons in the nav get the same hover as links */

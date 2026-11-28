@@ -18,7 +18,7 @@ No install. `dev-server.mjs` serves the folder with live reload.
 | Design system docs | `/design-system/`: tokens, components, files, behaviour (Overview · Usage · Specs tabs) |
 | Tokens (the contract) | `/ds/tokens.css`: colours, type, spacing, radius as CSS variables |
 | Tailwind theme | `/ds/tailwind.css`: maps the tokens to Tailwind v4 class names |
-| Themes | Dark is the default; `?theme=light` for light. Dark colours: `/ds/theme-dark.css` |
+| Dark theme | `/ds/theme-dark.css`, switched with `?theme=dark` |
 | Colour rule | `/design-system/colors/`: the elevation rule (below) |
 | Colour audit | `/design-system/audit/`: checks every screen against that rule |
 
@@ -36,7 +36,7 @@ Only these are final. Everything else in the repo (`ext-*`, `picker-*`, `skills-
 | Draft — editor | `/draft/` | `?p=<project name>` opens that project |
 | Project switcher | any page + `#projects` | `?new#projects` = new user |
 
-Every page is dark by default. Add `?theme=light` for the light version (or use the sun/moon switch on the log-in screens, or Settings › Appearance).
+Every page also has a dark version: add `?theme=dark` (or use the sun/moon switch on the log-in screens).
 
 ## Components
 
@@ -50,7 +50,6 @@ Each one is a CSS file (looks) and usually a JS file (behaviour) in `/components
 | Prompt tray (home prompt + quick-start buttons) | `prompt-tray.css`, `new-menu.js` | Home — new user / with projects |
 | Settings (Account · Usage · Appearance) | `settings.css/.js` | Gear on My account / draft rail |
 | New project menu | `new-menu.css/.js` | `/design-system/new-project-menu/` |
-| Import from GitHub modal | `github-import.css/.js` | `/design-system/new-project-menu/` |
 | + menu (attach) | `attach-menu.css/.js` | `/design-system/attach-menu/` |
 | Plugins & skills | `extensions.css/.js`, `skill-forms.js` | `/design-system/plugins-skills/` |
 | Getting started | `getting-started.css/.js` | `/design-system/getting-started/` |
@@ -58,14 +57,6 @@ Each one is a CSS file (looks) and usually a JS file (behaviour) in `/components
 | Theme toggle / log-in switch | `theme-toggle.*`, `theme-switch.*` | `/design-system/theme-toggle/` |
 
 Sample data lives in `components/projects.js` (`RECENT_PROJECTS`).
-
-### Tab bar notes
-
-- **Open tabs persist** until the user closes them, including on the homes. The prototype keeps them in `sessionStorage` under `ok-open-tabs` as `[{ name, href, thumb, edited }]`. In the app, keep this in app state per account, not per page.
-- **Blank drafts** open at `/draft/new/?t=NAME` and projects at `/draft/?p=NAME`. If the name is taken, a new blank draft gets the next free name ("Untitled draft 2").
-- **Dividers** are short centred lines (`--border-3`, 16px tall): after Home, between tabs, and after the last tab. They hide next to the active or hovered tab.
-- **The + button** shows on every screen, homes included.
-- `?tabs=3` fills in three demo tabs for review only. Don't port it.
 
 ## Tokens in Tailwind
 
@@ -102,8 +93,7 @@ On **Tailwind v3**, put the same mapping in `theme.extend` in `tailwind.config.j
 
 Search the code for `ponytail:`. Each one marks a stand-in:
 
-- Upload a folder / Join with an invite code: UI and validation only (`new-menu.js`)
-- Import from GitHub: Connect sets a session flag instead of OAuth / the GitHub App, the repo list is sample data, and the Importing stages (clone, install, start preview) are timed, then a named blank draft opens in place of the imported project (`github-import.js`). `acme-studio/launch-page` always fails at install to demo the error state (`?ghs=error`). "Ask the agent to fix" passes the log to the draft prompt via `?ask=`
+- Upload a folder / Import from GitHub / Join with an invite code: UI and validation only (`new-menu.js`)
 - Attaching a repo or Figma link: link only, no fetch (`attach-menu.js`)
 - Plugin "Connect": no OAuth (`extensions.js`)
 - Getting started "Connect your agent": completes on click (`getting-started.js`)

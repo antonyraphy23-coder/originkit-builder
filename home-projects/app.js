@@ -24,23 +24,14 @@ function callPrompt() {
 }
 document.getElementById('new-project').addEventListener('click', callPrompt);
 
-// ⌘K / Ctrl+K from anywhere on the page opens Search (the project switcher)
+// ⌘K / Ctrl+K from anywhere on the page does the same
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
-const searchRow = document.getElementById('search-projects');
-if (!isMac && searchRow) searchRow.querySelector('kbd').textContent = 'Ctrl K';
-// Search: slide the projects sheet all the way up, then put the cursor in its "Search projects" box
-function goToSearch() {
-  const input = document.querySelector('.proj-search input'); if (!input) return window.TabBar?.openProjects();
-  const smooth = !reduceMotion.matches && Math.abs(main.scrollTop - parkAt()) > 2;
-  main.scrollTo({ top: parkAt(), behavior: smooth ? 'smooth' : 'auto' });
-  setTimeout(() => { input.focus({ preventScroll: true }); input.select(); }, smooth ? 450 : 0);
-}
-searchRow?.addEventListener('click', goToSearch);
+if (!isMac) document.getElementById('new-project').title = 'New project (Ctrl+K)';
 // listen in the capture phase so other key handlers can't swallow it first
 window.addEventListener('keydown', e => {
   if ((isMac ? e.metaKey : e.ctrlKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
-    goToSearch();
+    callPrompt();
   }
 }, true);
 
@@ -69,7 +60,7 @@ function updateDim() {
 main.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateDim); } }, { passive: true });
 updateDim();
 
-// View all (on the Projects label): slide the sheet all the way up (opposite of New project)
+// Recent projects: slide the sheet all the way up (opposite of New project)
 document.getElementById('recent-projects').addEventListener('click', e => {
   e.preventDefault();
   main.scrollTo({ top: parkAt(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });

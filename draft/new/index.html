@@ -20,6 +20,10 @@
       <button class="tb-btn" aria-label="New tab"><i data-lucide="plus"></i></button>
       <span class="tb-spacer"></span>
       <div class="tb-actions">
+        <button class="btn outline">
+        <svg class="brand-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.52c.48.09.65-.2.65-.46v-1.6c-2.64.57-3.2-1.27-3.2-1.27-.43-1.1-1.06-1.39-1.06-1.39-.86-.59.07-.58.07-.58.95.07 1.45.98 1.45.98.85 1.45 2.22 1.03 2.76.79.09-.61.33-1.03.6-1.27-2.11-.24-4.33-1.05-4.33-4.69 0-1.04.37-1.89.98-2.55-.1-.24-.42-1.21.09-2.52 0 0 .8-.26 2.61.97a9.1 9.1 0 0 1 4.76 0c1.81-1.23 2.61-.97 2.61-.97.51 1.31.19 2.28.09 2.52.61.66.98 1.51.98 2.55 0 3.65-2.23 4.45-4.35 4.68.34.3.65.88.65 1.78v2.64c0 .26.17.56.66.46A9.5 9.5 0 0 0 12 2.5z"/></svg>
+        Connect GitHub
+        </button>
         <button class="btn outline"><i data-lucide="upload"></i>Export</button>
             <button class="btn outline"><img class="av" src="/assets/avatar.png" alt="" />Share</button>
         <button class="btn primary" disabled title="Build something first">Publish</button>
@@ -34,7 +38,7 @@
       <button class="icon-btn" aria-label="Components"><i data-lucide="component"></i></button>
       <button class="icon-btn" aria-label="Frames"><i data-lucide="frame"></i></button>
       <button class="icon-btn" aria-label="Layout"><i data-lucide="layout-panel-top"></i></button>
-      <a class="icon-btn" href="/draft/analytics/" aria-label="Analytics" title="Analytics"><i data-lucide="chart-line"></i></a>
+      <button class="icon-btn" aria-label="Analytics"><i data-lucide="chart-line"></i></button>
       <button class="icon-btn bottom" aria-label="Integrations"><i data-lucide="plug"></i></button>
       <hr class="rail-sep" />
       <button class="icon-btn" aria-label="Settings"><i data-lucide="settings"></i></button>
@@ -48,9 +52,9 @@
             <button class="btn ghost"><i data-lucide="file"></i>Home<i data-lucide="chevron-down"></i></button>
           </div>
           <div class="seg" role="tablist" aria-label="Viewport">
-            <button class="on" role="tab" aria-selected="true" aria-label="Desktop" title="Desktop"><i data-lucide="monitor"></i></button>
-            <button role="tab" aria-selected="false" aria-label="Tablet" title="Tablet"><i data-lucide="tablet"></i></button>
-            <button role="tab" aria-selected="false" aria-label="Mobile" title="Mobile"><i data-lucide="smartphone"></i></button>
+            <button class="on" role="tab" aria-selected="true"><i data-lucide="monitor"></i>Desktop</button>
+            <button role="tab" aria-selected="false"><i data-lucide="tablet"></i>Tablet</button>
+            <button role="tab" aria-selected="false"><i data-lucide="smartphone"></i>Mobile</button>
           </div>
           <div class="right">
             <div class="mode">
@@ -112,9 +116,5 @@
     <script src="/components/projects.js"></script>
     <script src="/components/tab-menu.js"></script>
     <script src="/components/settings.js"></script>
-    <script>
-      // ?ask=… prefills the agent prompt (e.g. "Ask the agent to fix" from a failed GitHub import)
-      (() => { const a = new URLSearchParams(location.search).get('ask'), t = document.querySelector('.composer textarea'); if (a && t) { t.value = a; t.focus(); } })();
-    </script>
   </body>
 </html>

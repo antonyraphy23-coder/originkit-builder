@@ -1,4 +1,4 @@
-// Account gear → Appearance: Light / Dark. Switches via ?theme=light (dark is the default) (see /ds/theme.js).
+// Account gear → Appearance: Light / Dark. Switches via ?theme=dark (see /ds/theme.js).
 (() => {
   const gear = document.querySelector('.me-row .icon-btn[aria-label="Settings"]'); if (!gear) return;
   const dark = document.documentElement.dataset.theme === 'dark';
@@ -24,7 +24,7 @@
     const val = e.target.closest('[data-theme-val]')?.dataset.themeVal; if (!val) return;
     if ((val === 'dark') === dark) return open(false);
     const u = new URL(location.href);
-    val === 'dark' ? u.searchParams.delete('theme') : u.searchParams.set('theme', 'light');
+    val === 'dark' ? u.searchParams.set('theme', 'dark') : u.searchParams.delete('theme');
     location.assign(u.pathname + u.search + u.hash);   // reload so the fire repaints in the new palette
   });
 })();

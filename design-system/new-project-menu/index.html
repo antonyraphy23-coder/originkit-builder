@@ -15,18 +15,16 @@
     <main class="page">
       <h1>New project menu</h1>
       <p class="lede">The dropdown on the New project split button: start from chat, a folder or a GitHub repository, or join someone else's project with a code.</p>
-      <div data-files="/components/new-menu.css,/components/new-menu.js,/components/github-import.css,/components/github-import.js"></div>
+      <div data-files="/components/new-menu.css,/components/new-menu.js"></div>
       <section>
         <h2>Live</h2>
         <p class="sub">Opened on the home screen.</p>
         <div><div class="ds-frame" data-src="/home-projects/" data-open='.split .more' data-title="New project menu, opened"></div><p class="ds-cap">New project menu, opened</p></div>
-        <div class="ds-grid2"><div><div class="ds-frame" data-src="/?ghs=connect" data-title="Import from GitHub, connect"></div><p class="ds-cap">Import from GitHub: connect</p></div>
-        <div><div class="ds-frame" data-src="/home-projects/?ghs=repos" data-title="Import from GitHub, repositories"></div><p class="ds-cap">Import from GitHub: pick a repository</p></div></div>
       </section>
       <section>
         <h2>Behaviour</h2>
         <p class="sub"></p>
-        <ul class="rules" style="margin-top:0"><li><b>Start with a prompt</b> focuses the prompt.</li><li><b>Upload a folder</b> opens the folder picker and uploads it to the cloud.</li><li><b>Import from GitHub</b> opens the GitHub modal. Not connected yet: Connect GitHub, or paste a public repo link. Connected: search your repos, or paste any link, and Import on a row. Import adds the project tab right away with a busy spinner. The card shows Cloning → Installing → Starting preview. Continue in background (or Esc) hides the card, and the tab stops spinning when it’s ready. Cancel import removes the tab. If the card is still open at the end, the project opens. <b>If a step fails</b>, the tab stops spinning and the card comes back, even from the background. It marks the failed step in danger colour and gives the reason in plain words, with the last lines of the log. The actions are Ask the agent to fix (opens the project with the error in the prompt), Retry and Cancel. The quick button under the prompt and Getting started open the same modal.</li><li><b>Join with an invite code</b> expands an invite-code field with Join. Lives here so new users can reach it too.</li><li><b>Needs</b> a <code>.split</code> container with a <code>.more</code> chevron button.</li></ul>
+        <ul class="rules" style="margin-top:0"><li><b>Start with a prompt</b> focuses the prompt.</li><li><b>Upload a folder</b> opens the folder picker and uploads it to the cloud.</li><li><b>Import from GitHub</b> expands an inline URL field with Import.</li><li><b>Join with an invite code</b> expands an invite-code field with Join. Lives here so new users can reach it too.</li><li><b>Needs</b> a <code>.split</code> container with a <code>.more</code> chevron button.</li></ul>
       </section>
 
     </main>
