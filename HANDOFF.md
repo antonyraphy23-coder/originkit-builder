@@ -3,6 +3,8 @@
 This repo is the **design spec**: plain HTML/CSS/JS screens that behave like the product, plus a design system.
 Build it in the real app (Vite + React + Tailwind). Don't copy the markup; copy the tokens, the components' look and the behaviour.
 
+**Phase 1 (build first): [PHASE-1.md](PHASE-1.md) covers the Home and Draft screens.** This file has the rules that apply everywhere.
+
 ## Run it
 
 ```sh
@@ -30,8 +32,9 @@ Only these are final. Everything else in the repo (`ext-*`, `picker-*`, `skills-
 |---|---|---|
 | Log in | `/login/` | Log in → split screen (fire flare + cross-fade) |
 | Log in — split | `/login-split/` | Continue → new-user home |
-| Home — new user | `/` | Quick-start buttons, Getting started 0/3 |
-| Home — with projects | `/home-projects/` | Open project cards, sort, grid/list |
+| Home — new user | `/` | Quick-start buttons, Getting started open (0 of 4) |
+| Home — with projects | `/home-projects/` | Open project cards, sort, grid/list, ⌘K search |
+| Import from GitHub | `/?ghs=connect` · `repos` · `importing` · `error` | Connect → pick a repo → importing → failed |
 | Draft — blank | `/draft/new/` | `?new` = new user |
 | Draft — editor | `/draft/` | `?p=<project name>` opens that project |
 | Project switcher | any page + `#projects` | `?new#projects` = new user |

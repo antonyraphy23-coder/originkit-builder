@@ -2,13 +2,15 @@
 
 UI design for OriginKit, an AI website builder. Static HTML/CSS/JS, no build step.
 
+**Developers: start with [PHASE-1.md](PHASE-1.md) (Home + Draft), then [HANDOFF.md](HANDOFF.md).**
+
 ## Run
 
 ```sh
-PORT=4700 node server.mjs
+PORT=4710 node dev-server.mjs
 ```
 
-Run `PORT=4710 node dev-server.mjs` and open http://localhost:4710. Pages are dark by default; add `?theme=light` to any page for the light theme.
+Open http://localhost:4710. Pages are dark by default; add `?theme=light` to any page for the light theme.
 
 ## Layout
 
