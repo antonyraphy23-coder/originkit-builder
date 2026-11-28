@@ -89,7 +89,7 @@ export default function LoginSplitPage() {
 
       <section className="fire" aria-hidden="true">
         <FlameBackground />
-        <div className="prompt">
+        <div className="ls-prompt">   {/* not "prompt": that class belongs to the home prompt box */}
           <span className="typed"><span>{typed}</span><span className="caret" /></span>
           <button className="btn send" tabIndex={-1}><ArrowUp /></button>
         </div>

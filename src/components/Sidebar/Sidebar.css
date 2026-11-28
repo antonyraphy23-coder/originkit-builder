@@ -42,7 +42,7 @@
     font: 600 11px var(--font); color: #fff; background: linear-gradient(135deg, var(--flame-1), var(--flame-2)); }
   & .icon-btn { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; }
   & .icon-btn:hover { background: var(--bg-4); }
-  & .split { display: flex; height: 34px; border-radius: 6px; background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-border); margin-bottom: 10px; overflow: hidden; }
+  & .split { display: flex; height: 34px; border-radius: 6px; background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-border); margin-bottom: 10px; }   /* no overflow: hidden, the New project menu drops out below */
   & .split button { display: flex; align-items: center; gap: 8px; color: var(--btn-primary-fg); font-size: 15px; }
   & .split button:hover { background: var(--btn-primary-bg-hover); }
   & .split .main-act { flex: 1; padding: 0 10px; }

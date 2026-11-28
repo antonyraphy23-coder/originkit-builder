@@ -22,8 +22,8 @@ export default function DraftNewPage() {
         current={{ name, href: pathname + search, edited: 'Edited just now' }}
         actions={
           <div className="tb-actions">
-            <button className="btn outline"><Upload />Export</button>
-            <button className="btn outline"><img className="av" src="/assets/avatar.png" alt="" />Share</button>
+            <button className="btn btn-outline"><Upload />Export</button>
+            <button className="btn btn-outline"><img className="av" src="/assets/avatar.png" alt="" />Share</button>
             <button className="btn primary" disabled title="Build something first">Publish</button>
           </div>
         }
@@ -51,7 +51,7 @@ export default function DraftNewPage() {
         </section>
 
         <ChatPanel tab="New chat" blank placeholder="Describe what you want to design…" label="Describe what to design"
-          defaultValue={ask} autoFocus>
+          defaultValue={ask} autoFocus={!!ask}>   {/* focus only when prefilled; otherwise the box rests on its normal border */}
           Your conversation shows up here.
         </ChatPanel>
       </main>

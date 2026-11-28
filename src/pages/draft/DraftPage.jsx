@@ -22,9 +22,9 @@ export default function DraftPage() {
         current={{ name: p.name, href: pathname + search, thumb: p.thumb, edited: `Edited ${p.edited}` }}
         actions={
           <div className="tb-actions">
-            <button className="btn outline"><Upload />Export</button>
-            <button className="btn outline"><RefreshCw />Up to date</button>
-            <button className="btn outline"><img className="av" src="/assets/avatar.png" alt="" />Share</button>
+            <button className="btn btn-outline"><Upload />Export</button>
+            <button className="btn btn-outline"><RefreshCw />Up to date</button>
+            <button className="btn btn-outline"><img className="av" src="/assets/avatar.png" alt="" />Share</button>
             <button className="btn primary"><span className="dot"></span>Publish</button>
           </div>
         }
