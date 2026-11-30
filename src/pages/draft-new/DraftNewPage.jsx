@@ -10,7 +10,7 @@ import Assets from '../../components/Assets/Assets.jsx';
 import LayersPanel from '../../components/Layers/Layers.jsx';
 import './DraftNewPage.css';
 
-export default function DraftNewPage({ AssetsUI = Assets }) {   // AssetsUI: labs swap in other asset windows
+export default function DraftNewPage() {
   const { pathname, search } = useLocation();
   const [params] = useSearchParams();
   const name = params.get('t') || 'Untitled draft';
@@ -64,7 +64,7 @@ export default function DraftNewPage({ AssetsUI = Assets }) {   // AssetsUI: lab
 
       <StatusBar draft />
 
-      <AssetsUI anchor={assets} onClose={() => setAssets(null)} />
+      <Assets anchor={assets} onClose={() => setAssets(null)} />
       <SettingsHost />
     </div>
   );
