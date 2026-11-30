@@ -12,7 +12,7 @@
 .tab-menu .tmi svg { width: 16px; height: 16px; flex: none; color: var(--text-3); }
 .tab-menu .tmi:hover:not(:disabled) svg { color: var(--text-1); }
 .tab-menu kbd { margin-left: auto; font: 12px var(--font-ui); color: var(--text-4); letter-spacing: .04em; }
-.tab-menu .tm-sep { height: 1px; margin: 6px 4px; background: var(--border-1); }
+.tab-menu .tm-sep { height: 1px; margin: 6px 4px; background: var(--border-2); }   /* border-2: reads on the overlay grey without shouting */
 .tb-btn[aria-expanded="true"] { background: var(--bg-3); color: var(--text-1); }
 /* Tabs: close (×), rename (double-click), hover preview */
 .tabbar .tab { position: relative; max-width: 220px; user-select: none; }

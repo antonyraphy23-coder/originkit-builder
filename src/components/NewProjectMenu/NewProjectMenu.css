@@ -14,7 +14,7 @@
 .new-menu .nm-item:hover, .new-menu .nm-item:focus-visible { background: var(--row-hover); color: var(--text-1, #EDEDED); outline: none; }
 .new-menu .nm-item svg { width: 16px; height: 16px; flex: none; color: var(--text-3, #8F8F8F); }
 .new-menu .nm-item:hover svg, .new-menu .nm-item:focus-visible svg { color: var(--text-1, #EDEDED); }
-.new-menu .nm-sep { height: 1px; margin: 6px 4px; background: var(--border-1, #2A2A2A); }
+.new-menu .nm-sep { height: 1px; margin: 6px 4px; background: var(--border-2); }   /* border-2: reads on the overlay grey without shouting */
 .new-menu .nm-label { padding: 4px 10px 6px; color: var(--text-3, #8F8F8F); font-size: 12px; }
 .new-menu .nm-repo { display: grid; gap: 8px; padding: 6px 4px 4px; }
 .new-menu .nm-repo[hidden] { display: none; }

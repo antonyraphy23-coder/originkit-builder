@@ -50,24 +50,28 @@ function Body({ section }) {
   </>;
 }
 
-// Settings window: icon rail (model-picker style) + one section at a time. Themes are off for now (dark only).
+// Settings window: icon rail (model-picker style) + one section at a time.
 export function SettingsHost() {
   // null = closed; ?settings=usage|account opens it on load (canvas review)
   const [section, setSection] = useState(() => { const q = new URLSearchParams(location.search).get('settings'); return SECTIONS.some(x => x[0] === q) ? q : null; });
-  const last = useRef('usage'), lastFocus = useRef(null), navRef = useRef(null);
+  const lastFocus = useRef(null), navRef = useRef(null);
   useEffect(() => on('settings:open', which => {
     if (!navRef.current) lastFocus.current = document.activeElement;
-    setSection(last.current = SECTIONS.some(s => s[0] === which) ? which : last.current);
+    setSection(SECTIONS.some(s => s[0] === which) ? which : 'account');   // the gear opens on Account; links like the picker's Usage pass a section
   }), []);
   const open = !!section;
   useEffect(() => { if (open) navRef.current?.querySelector('[aria-current]')?.focus(); }, [open]);
-  const close = () => { setSection(null); lastFocus.current?.focus?.(); };
+  const close = () => {
+    setSection(null); lastFocus.current?.focus?.(); emit('settings:closed');
+    const u = new URL(location.href);   // drop ?settings so a refresh doesn't reopen it
+    if (u.searchParams.has('settings')) { u.searchParams.delete('settings'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
+  };
   if (!open) return null;
   return createPortal(<>
     <div className="su-scrim" onClick={close} />
     <div className="su" role="dialog" aria-modal="true" aria-label="Settings" onKeyDown={e => e.key === 'Escape' && close()}>
       <nav className="su-rail" ref={navRef} aria-label="Settings sections">
-        {SECTIONS.map(([k, Icon, t]) => <button key={k} title={t} aria-label={t} aria-current={k === section ? 'page' : undefined} onClick={() => setSection(last.current = k)}><Icon /></button>)}
+        {SECTIONS.map(([k, Icon, t]) => <button key={k} title={t} aria-label={t} aria-current={k === section ? 'page' : undefined} onClick={() => setSection(k)}><Icon /></button>)}
       </nav>
       <div className="su-main">
         <header className="su-head"><b>{SECTIONS.find(s => s[0] === section)[2]}</b><button className="su-x" onClick={close} aria-label="Close"><X /></button></header>

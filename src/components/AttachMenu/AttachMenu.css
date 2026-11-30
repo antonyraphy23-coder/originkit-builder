@@ -16,7 +16,7 @@
 .am-item svg { width: 16px; height: 16px; flex: none; color: var(--text-3); }
 .am-item:hover svg, .am-item:focus-visible svg, .am-item[aria-expanded="true"] svg { color: var(--text-1); }
 .am-item .am-chev { margin-left: auto; width: 14px; height: 14px; color: var(--text-4); }
-.am-sep { height: 1px; margin: 6px 4px 2px; background: var(--border-1); }
+.am-sep { height: 1px; margin: 6px 4px 2px; background: var(--border-2); }   /* border-2: reads on the overlay grey without shouting */
 
 /* Inline URL field for GitHub / Figma */
 .am-url { display: grid; gap: 8px; margin: 4px 4px 2px; padding: 10px; border-radius: var(--r-lg); background: var(--surface-panel); border: 1px solid var(--border-2); }

@@ -63,7 +63,9 @@ export default function FlameBackground({ className = '' }) {
     const HEAT = dark ? 0.9 : 0.62, CURVE = dark ? 1.05 : 1.25;
     const PALETTE = dark ? PALETTE_DARK : PALETTE_LIGHT;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let img, W, H, flareAt = -1e9, raf = 0;
+    // Animates only while its window has focus or the pointer is over it; otherwise it holds a still frame.
+    // On a design canvas full of live copies that means only the one you're working in moves (saves a lot of CPU).
+    let img, W, H, flareAt = -1e9, raf = 0, running = false, lastT = 0, hover = false;
 
     const flare = t => {
       const k = (t - flareAt) / FLARE_MS;
@@ -112,7 +114,7 @@ export default function FlameBackground({ className = '' }) {
       H = Math.max(1, Math.ceil(canvas.clientHeight / CELL));
       canvas.width = W; canvas.height = H;
       img = ctx.createImageData(W, H);
-      if (still) draw(0);
+      if (still || !running) draw(lastT);
     }
 
     // Follows the container's size (not just the window), so it also tracks sidebar/layout changes.
@@ -120,16 +122,22 @@ export default function FlameBackground({ className = '' }) {
     ro.observe(canvas);
     resize();
 
-    if (!still) {
-      let last = 0;
-      const loop = t => {
-        if (t - last > 33) { draw(t); last = t; } // ~30fps is plenty for slow flames
-        raf = requestAnimationFrame(loop);
-      };
+    const loop = t => {
+      if (!running) return;
+      if (t - lastT > 33) { draw(t); lastT = t; } // ~30fps is plenty for slow flames
       raf = requestAnimationFrame(loop);
-    }
+    };
+    const start = () => { if (still || running || document.hidden) return; running = true; raf = requestAnimationFrame(loop); };
+    const stop = () => { running = false; cancelAnimationFrame(raf); };
+    const sync = () => ((hover || document.hasFocus()) && !document.hidden ? start() : stop());
+    const enter = () => { hover = true; sync(); }, leave = () => { hover = false; sync(); };
+    const root = document.documentElement;
+    document.addEventListener('visibilitychange', sync);
+    addEventListener('focus', sync); addEventListener('blur', sync);
+    root.addEventListener('pointerenter', enter); root.addEventListener('pointerleave', leave);
+    sync();
 
-    const fire = () => { flareAt = performance.now(); };
+    const fire = () => { flareAt = performance.now(); start(); };
     const box = canvas.parentElement;
     const onClick = e => { if (e.target.closest('.btn.send')) fire(); };
     const onKey = e => { if (e.key === 'Enter' && !e.shiftKey && e.target.matches('.prompt textarea')) fire(); };
@@ -138,7 +146,10 @@ export default function FlameBackground({ className = '' }) {
     const off = on('flame:ignite', fire);
 
     return () => {
-      cancelAnimationFrame(raf); ro.disconnect(); off();
+      stop(); ro.disconnect(); off();
+      document.removeEventListener('visibilitychange', sync);
+      removeEventListener('focus', sync); removeEventListener('blur', sync);
+      root.removeEventListener('pointerenter', enter); root.removeEventListener('pointerleave', leave);
       box.removeEventListener('click', onClick);
       box.removeEventListener('keydown', onKey);
     };
