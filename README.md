@@ -22,7 +22,6 @@ Pages are dark by default. Add `?theme=light` to any URL for the light theme.
 | Home — with projects | `/home-projects` | `src/pages/home-projects/` |
 | Draft — blank | `/draft/new` | `src/pages/draft-new/` |
 | Draft — editor (layers panel open, rail → Pages toggles it) | `/draft` | `src/pages/draft/` |
-| Draft — analytics (rail → chart icon) | `/draft/analytics` | `src/pages/draft-analytics/` |
 | Draft — data (rail → database icon): form entries | `/draft/data` | `src/pages/draft-data/` |
 | Settings — usage / account | `/settings` · `/settings/account` | `src/pages/settings/` |
 
