@@ -22,6 +22,8 @@ Pages are dark by default. Add `?theme=light` to any URL for the light theme.
 | Home — with projects | `/home-projects` | `src/pages/home-projects/` |
 | Draft — blank | `/draft/new` | `src/pages/draft-new/` |
 | Draft — editor (layers panel open, rail → Pages toggles it) | `/draft` | `src/pages/draft/` |
+| Draft — analytics (rail → chart icon) | `/draft/analytics` | `src/pages/draft-analytics/` |
+| Draft — data (rail → database icon): form entries | `/draft/data` | `src/pages/draft-data/` |
 | Settings — usage / account | `/settings` · `/settings/account` | `src/pages/settings/` |
 
 ### States to review
@@ -36,13 +38,17 @@ Pages are dark by default. Add `?theme=light` to any URL for the light theme.
 | Project switcher | `/home-projects#projects` · new user `/?new#projects` |
 | Near session limit chip | `/?usage=85` |
 | Import from GitHub | `/?ghs=connect` · `repos` · `importing` · `error` |
+| Draft with the chat prefilled | `/draft?p=Glimmer%20Vale&ask=Add%20a%20contact%20form` |
+| Canvas mode on (Select / Area / Edit) | `/draft/new?new&mode=select` · `ask` · `edit` |
+| Code view open | `/draft?p=Glimmer%20Vale&code` |
+| Data: an entry open · a form with no entries · no forms at all | `/draft/data?p=Glimmer%20Vale&row=0` · `&form=launch` · `&empty` |
 
 ## Layout
 
 ```
 src/
   pages/<page>/          one folder per screen (page component + its CSS)
-  components/<Name>/     shared components (TabBar, Sidebar, Prompt, ModelPicker, Settings, GitHubImport, Layers, Assets, …)
+  components/<Name>/     shared components (TabBar, Sidebar, Prompt, ModelPicker, Settings, GitHubImport, Layers, Assets, Editor, CodeView, …)
   styles/tokens.css      design tokens: colours, type, spacing, radius (the contract)
   styles/theme-dark.css  dark overrides (dark is the default)
   lib/                   theme helpers, open-tabs store, app events

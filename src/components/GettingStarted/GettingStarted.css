@@ -56,3 +56,6 @@
 .gs-step.is-done .gs-mark, .gs-step.is-done .gs-mark .mark-claude { color: var(--text-4); }
 /* The card pushes the account row to the bottom of the sidebar; when hidden, the next element takes over that push */
 .gs[hidden] + * { margin-top: auto; }
+
+/* rows never touch */
+.gs-menu button + button, .gs-step + .gs-step { margin-top: 2px; }

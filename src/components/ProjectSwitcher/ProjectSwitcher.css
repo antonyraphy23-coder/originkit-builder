@@ -94,3 +94,6 @@
 .pm-plus { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--bg-5); border: 1px solid var(--border-4); color: var(--text-1); }
 .pm-plus svg { width: 20px; height: 20px; }
 .pm-newcard .card-meta kbd { margin-left: auto; }
+
+/* rows never touch */
+.pm-row + .pm-row { margin-top: 2px; }

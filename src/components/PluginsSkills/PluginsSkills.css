@@ -174,3 +174,6 @@
 .nav.ext-trigger { cursor: pointer; }
 .nav.ext-trigger .ext-count { margin-left: -4px; transition: background .15s; }   /* sits right after the label (8px) */
 .nav.ext-trigger:hover .ext-count, .nav.ext-trigger.active .ext-count { background: var(--border-3); color: var(--text-1); }
+
+/* rows never touch */
+.ext-row + .ext-row { margin-top: 2px; }

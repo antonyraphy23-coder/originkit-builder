@@ -1,0 +1,55 @@
+// Analytics explorations (/lab/analytics-overview | -map | -bento): the /draft/analytics editor shell around one of the
+// Explore layouts (./Explore.jsx). Chat suggestions prefill the composer, like the real page.
+import { Upload, RefreshCw, ExternalLink, RotateCw, Sparkles } from 'lucide-react';
+import TabBar from '../../../components/TabBar/TabBar.jsx';
+import { EditorRail, ChatPanel } from '../../../components/Editor/Editor.jsx';
+import StatusBar from '../../../components/StatusBar/StatusBar.jsx';
+import { PROJECTS } from '../../../data/projects.js';
+import Explore from './Explore.jsx';
+import '../../draft/DraftPage.css';
+import '../../draft-analytics/DraftAnalyticsPage.css';
+import './explore.css';
+
+const ask = q => { const t = document.querySelector('.chat .composer textarea'); if (!t) return; t.value = q; t.dispatchEvent(new Event('input', { bubbles: true })); t.focus(); t.setSelectionRange(q.length, q.length); };
+const SUGGEST = ['Why do most visitors leave from Home?', 'When should I post my link?', 'What changed after I published?'];
+
+export default function AnalyticsLab({ variant }) {
+  const p = PROJECTS.find(x => x.name === 'Glimmer Vale') || PROJECTS[0];
+  const site = `${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.originkit.site`;
+  return (
+    <div className="page page-draft has-tabs is-analytics">
+      <TabBar
+        current={{ name: p.name, href: location.pathname, thumb: p.thumb, edited: `Edited ${p.edited}` }}
+        actions={
+          <div className="tb-actions">
+            <button className="btn btn-outline"><Upload />Export</button>
+            <button className="btn btn-outline"><RefreshCw />Up to date</button>
+            <button className="btn btn-outline"><img className="av" src="/assets/avatar.png" alt="" />Share</button>
+            <button className="btn primary"><span className="dot"></span>Publish</button>
+          </div>
+        }
+      />
+      <EditorRail view="analytics" />
+      <main className="workspace an">
+        <section className="an-pane">
+          <header className="an-head">
+            <h1>Analytics</h1>
+            <a className="an-site" href={`https://${site}`} target="_blank" rel="noopener" data-tip="Open the live site">{site}<ExternalLink /></a>
+            <span className="an-online ex-live"><span className="dot" />1 online</span>
+            <span className="st-fill" />
+            <span className="ex-unit">Last 30 days</span>
+            <button className="icon-btn" aria-label="Refresh" data-tip="Refresh"><RotateCw /></button>
+          </header>
+          <div className={`an-body ex-body ex-${variant}`}><Explore variant={variant} /></div>
+        </section>
+        <ChatPanel tab="New chat" placeholder="Ask about your traffic, or describe a change" label="Ask about your traffic">
+          <div className="an-suggest">
+            <span className="an-sk"><Sparkles />Ask about your traffic</span>
+            {SUGGEST.map(q => <button key={q} type="button" className="an-q" onClick={() => ask(q)}>{q}</button>)}
+          </div>
+        </ChatPanel>
+      </main>
+      <StatusBar draft published={site} />
+    </div>
+  );
+}

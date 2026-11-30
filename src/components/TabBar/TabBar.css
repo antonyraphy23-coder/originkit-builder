@@ -148,3 +148,6 @@
 .tabbar .tb-spacer { flex: 1; }
 .tabbar .tb-actions { display: flex; align-items: center; gap: 6px; }
 .tabbar .tb-actions .btn { height: 30px; padding: 0 11px; font-size: 13.5px; }
+
+/* rows never touch */
+.tab-menu .tmi + .tmi { margin-top: 2px; }

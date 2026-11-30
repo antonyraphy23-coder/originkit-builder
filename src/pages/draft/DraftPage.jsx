@@ -17,7 +17,7 @@ export default function DraftPage() {
   // ponytail: unknown or missing ?p= shows the first sample project ("This footer section"), as the spec page does
   const p = PROJECTS.find(x => x.name === params.get('p')) || PROJECTS[0];
 
-  const [layers, setLayers] = useState(true);   // rail → Pages toggles the Layers panel
+  const [layers, setLayers] = useState(() => !params.has('assets'));   // rail → Pages toggles the Layers panel; arriving for Assets (from Data / Analytics) opens just the assets window
   const [assets, setAssets] = useState(params.has('assets') ? 'auto' : null);   // rail → Assets: the button it opens beside ('auto' = ?assets review)
 
   useEffect(() => { document.title = `${p.name} — OriginKit`; }, [p.name]);
@@ -39,14 +39,14 @@ export default function DraftPage() {
       <EditorRail pagesOpen={layers} onPages={() => setLayers(o => !o)} onAssets={btn => setAssets(a => (a ? null : btn))} assetsOpen={!!assets} />
 
       <main className={`workspace${layers ? ' with-outline' : ''}`}>
-        {layers && <LayersPanel site={`${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.originkit.site`} />}
+        {layers && <LayersPanel site={`${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.originkit.site`} onClose={() => setLayers(false)} />}
         <section className="canvas">
-          <CanvasBar />
+          <CanvasBar pages={['Home', 'Work', 'About', 'Contact']} site={`${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.originkit.site`} />
           <div className="preview" style={{ backgroundImage: p.thumb ? `url("${p.thumb}")` : 'none' }} />
         </section>
 
         {/* thread left empty for now; the real one streams from the agent */}
-        <ChatPanel tab="create this footer" placeholder="Describe a change to the page" label="Describe a change" />
+        <ChatPanel tab="create this footer" placeholder="Describe a change to the page" label="Describe a change" defaultValue={params.get('ask') || ''} autoFocus={params.has('ask')} />   {/* ?ask= prefills the chat (e.g. Data → Add a form) */}
       </main>
 
       <StatusBar draft published="this-footer-section.originkit.site" />

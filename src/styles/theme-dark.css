@@ -2,7 +2,7 @@
    Edit a page's normal styles and the dark variant follows; only colour swaps live here. */
 
 /* Home (new user + with projects): black fire, dark hero controls */
-[data-theme="dark"] .page > .main { background: #0A0A0A; }
+[data-theme="dark"] .page > .main { background: #0A0A0B; }
 [data-theme="dark"] .main h1 { color: var(--text-1); }
 [data-theme="dark"] .main .pill { background: rgb(31 31 31 / .72); border-color: var(--border-2); color: var(--text-1); box-shadow: 0 4px 14px rgb(0 0 0 / .4); backdrop-filter: blur(10px); }
 [data-theme="dark"] .main .pill:hover { background: rgb(44 44 44 / .8); }
@@ -22,8 +22,8 @@
 }
 
 /* Login (centered) */
-[data-theme="dark"] .page:has(> .panel) { background: #0E0E0E; color: var(--text-1); }
-[data-theme="dark"] .panel { background: #0A0A0A; box-shadow: 0 0 0 1px var(--border-1); }
+[data-theme="dark"] .page:has(> .panel) { background: #0E0E0F; color: var(--text-1); }
+[data-theme="dark"] .panel { background: #0A0A0B; box-shadow: 0 0 0 1px var(--border-1); }
 [data-theme="dark"] .panel .brand, [data-theme="dark"] .panel .intro h1 { color: var(--text-1); }
 [data-theme="dark"] .panel .intro p { color: var(--text-2); }
 [data-theme="dark"] .panel .btn.primary { background: var(--action-bg); color: var(--action-fg); box-shadow: 0 6px 18px rgb(0 0 0 / .45); }
@@ -34,7 +34,7 @@
 [data-theme="dark"] .panel .legal a { color: var(--text-2); }
 
 /* Login — split (form side is already dark; only the fire panel changes) */
-[data-theme="dark"] .fire { background: #0A0A0A; border-color: var(--border-1); }
+[data-theme="dark"] .fire { background: #0A0A0B; border-color: var(--border-1); }
 [data-theme="dark"] .fire .ls-prompt { background: rgb(31 31 31 / .78); box-shadow: 0 0 0 1px var(--border-2), 0 20px 50px rgb(0 0 0 / .45); }
 [data-theme="dark"] .fire .typed { color: var(--text-1); }
 [data-theme="dark"] .fire .caret { background: var(--text-1); }
