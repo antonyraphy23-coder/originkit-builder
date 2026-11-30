@@ -377,3 +377,16 @@
 :where(.page-draft, .page-draft-new) .cb-pair .icon-btn:is(:hover, :focus-visible) { box-shadow: none; }
 :where(.page-draft, .page-draft-new) .cb-pair-sep { width: 1px; height: 14px; background: var(--border-3); }
 :where(.page-draft, .page-draft-new) .chat { position: relative; }   /* the chat history panel (?chats=c) covers the thread */
+
+/* chat mode pill (a mode is on): its icon + ×, raised and ringed so it reads as "on" */
+:where(.page-draft, .page-draft-new) .cm-mode-pill { display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 0 2px 0 8px; border-radius: 999px;
+  background: var(--bg-6); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-4); animation: cm-pill .16s cubic-bezier(.16, 1, .3, 1); }
+:where(.page-draft, .page-draft-new) .cm-mode-pill > svg.lucide { width: 14px; height: 14px; }
+:where(.page-draft, .page-draft-new) .cm-mode-pill button { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; color: var(--text-2); transition: background-color .12s, color .12s; }
+:where(.page-draft, .page-draft-new) .cm-mode-pill button:hover { background: var(--bg-4); color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .cm-mode-pill button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+:where(.page-draft, .page-draft-new) .cm-mode-pill button svg.lucide { width: 12px; height: 12px; }
+@keyframes cm-pill { from { opacity: 0; transform: scale(.9); } }
+@media (prefers-reduced-motion: reduce) { :where(.page-draft, .page-draft-new) .cm-mode-pill { animation: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:where(.page-draft, .page-draft-new) .composer .cm-mode-btn { width: 28px; padding: 0; justify-content: center; }   /* default: the arrow alone, a round tool like + and grid */

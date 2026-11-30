@@ -40,15 +40,15 @@
   & .top-row > img { width: 18px; height: 18px; }
   & .av { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none;
     font: 600 11px var(--font); color: #fff; background: linear-gradient(135deg, var(--flame-1), var(--flame-2)); }
-  & .icon-btn { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; }
+  & .icon-btn { width: 32px; height: 32px; border-radius: var(--r-md); display: grid; place-items: center; }
   & .icon-btn:hover { background: var(--bg-4); }
-  & .split { display: flex; height: 34px; border-radius: 6px; background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-border); margin-bottom: 10px; }   /* no overflow: hidden, the New project menu drops out below */
+  & .split { display: flex; height: 34px; border-radius: var(--r-md); background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-border); margin-bottom: 10px; }   /* no overflow: hidden, the New project menu drops out below */
   & .split button { display: flex; align-items: center; gap: 8px; color: var(--btn-primary-fg); font-size: 15px; }
   & .split button:hover { background: var(--btn-primary-bg-hover); }
   & .split .main-act { flex: 1; padding: 0 10px; }
   & .split .main-act svg.lucide { fill: var(--btn-primary-fg); color: var(--btn-primary-bg); stroke-width: 2; }
   & .split .more { width: 40px; justify-content: center; border-left: 1px solid var(--btn-primary-divider); }
-  & .nav { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 12px; border-radius: 6px; color: var(--text-2); }
+  & .nav { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 12px; border-radius: var(--r-md); color: var(--text-2); }
   & .nav:hover { background: var(--bg-2); }
   & .nav.active { background: var(--bg-3); color: var(--text-1); }
   & .me-row { display: flex; align-items: center; gap: 8px; height: 38px; margin-top: 8px; padding: 0 4px 0 6px; border-radius: 999px; background: var(--bg-3); border: 1px solid transparent; }
@@ -127,11 +127,11 @@
   &.page > .statusbar.statusbar { grid-area: 3 / 2 / 4 / 3; padding: 0 8px 0 0; }   /* lines up with the main panel edges */
   & .tabbar { display: flex; padding: 0 12px 0 17px; background: var(--side);   /* alignment + gap come from TabBar.css (stretch, 0) */
     font: 15px var(--font); color: #8A8A8A; }
-  & .tb-btn { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; color: var(--text-4); }
+  & .tb-btn { width: 26px; height: 26px; border-radius: var(--r-md); display: grid; place-items: center; color: var(--text-4); }
   & .tb-btn:hover { background: var(--bg-2); color: var(--text-2); }
   & .tb-btn svg.lucide { width: 15px; height: 15px; stroke-width: 1.6; }
   & .tb-btn:last-child svg.lucide { width: 17px; height: 17px; }
-  & .tab { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 6px; color: var(--text-2); }
+  & .tab { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: var(--r-md); color: var(--text-2); }
   & .tab.active { background: var(--bg-3); color: var(--text-1); }
   & .tab:hover { color: var(--text-2); }
   & .tab .dot { width: 6px; height: 6px; border-radius: 50%; background: #3F7D4A; }

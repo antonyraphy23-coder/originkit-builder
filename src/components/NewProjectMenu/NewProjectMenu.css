@@ -32,8 +32,8 @@
 .new-menu .nm-status[hidden] { display: none; }
 /* let the menu escape the split button (it clips for its rounded corners) */
 .split { overflow: visible; }
-.split .main-act { border-radius: 5px 0 0 5px; }
-.split .more { border-radius: 0 5px 5px 0; }
+.split .main-act { border-radius: calc(var(--r-md) - 1px) 0 0 calc(var(--r-md) - 1px); }
+.split .more { border-radius: 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0; }
 
 /* rows never touch */
 .new-menu .nm-item + .nm-item { margin-top: 2px; }

@@ -115,7 +115,8 @@
   --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
 
   /* Shape */
-  --r-sm: 4px;  --r-md: 6px;  --r-lg: 8px;  --r-xl: 12px;  --r-2xl: 14px;  --r-pill: 999px;
+  /* soft corners across the product (2026-11-30): chips 8 · controls 10 · fields / rows 12 · cards / menus 16 · dialogs 18 */
+  --r-sm: 8px;  --r-md: 10px;  --r-lg: 12px;  --r-xl: 16px;  --r-2xl: 18px;  --r-pill: 999px;
 
   /* Type */
   --font-ui: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;

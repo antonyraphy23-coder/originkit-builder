@@ -37,11 +37,11 @@
 
 /* Shared tab bar basics, so any page can carry the tab bar (homes also style it in their own sheets) */
 .tabbar { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 17px; background: var(--bg-0); font: 15px var(--font-ui); color: var(--text-3); }
-.tabbar .tb-btn { width: 26px; height: 26px; border: 0; border-radius: 6px; display: grid; place-items: center; background: none; color: var(--text-4); cursor: pointer; }
+.tabbar .tb-btn { width: 26px; height: 26px; border: 0; border-radius: var(--r-md); display: grid; place-items: center; background: none; color: var(--text-4); cursor: pointer; }
 .tabbar .tb-btn:hover { background: var(--bg-2); color: var(--text-2); }
 .tabbar .tb-btn svg.lucide { width: 15px; height: 15px; stroke-width: 1.6; }
 .tabbar .tb-btn:last-of-type svg.lucide { width: 17px; height: 17px; }
-.tabbar .tab { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: var(--text-2); font: inherit; cursor: pointer; text-decoration: none; }
+.tabbar .tab { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-2); font: inherit; cursor: pointer; text-decoration: none; }
 .tabbar .tab.active { background: var(--bg-3); color: var(--text-1); }
 .tabbar .tab .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success-fg); }
 
@@ -72,7 +72,7 @@
 
 /* Close (×): clearly visible on hover, on every tab.
    Busy tab: a spinner sits in the ×'s place; hovering shows the × again (like Onlook). */
-.tabbar .tab .tab-x { width: 20px; height: 20px; margin-right: 0; border-radius: 6px;   /* 5px from the tab's top and right edge */ color: var(--text-2); }
+.tabbar .tab .tab-x { width: 20px; height: 20px; margin-right: 0; border-radius: var(--r-md);   /* 5px from the tab's top and right edge */ color: var(--text-2); }
 .tabbar .tab .tab-x svg { width: 14px; height: 14px; stroke-width: 2; }
 .tabbar .tab.active .tab-x { color: var(--text-1); }   /* × only on hover, even on the active tab */
 .tabbar .tab .tab-x:hover { background: var(--bg-5); color: var(--text-1); }

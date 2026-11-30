@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Layers, Images, Shapes, Frame, Database, ChartNoAxesCombined, Settings, File, ChevronDown, Monitor, Tablet, Smartphone,
+  Layers, Images, Frame, Database, ChartNoAxesCombined, Settings, File, ChevronDown, Monitor, Tablet, Smartphone,
   PenLine, Play, Pause, RotateCw, Plus, Check, History, Paperclip, LayoutGrid, Mic, ArrowUp, SquareDashed, Eraser, AlignLeft, AlignCenter, AlignRight, Clock, Blend, MousePointer2, MessageSquareDashed, MessageSquarePlus, Type, Link2, Image, RectangleHorizontal,
   Grid2x2Plus,
   SquareDashedMousePointer, X,
@@ -37,7 +37,7 @@ export function EditorRail({ pagesOpen = false, onPages, onAssets, assetsOpen = 
       <Link to={withTheme(isNewUser() ? '/?new' : '/')} aria-label="Home"><img className="logo" src="/assets/logo.svg" alt="OriginKit" /></Link>
       <hr className="rail-sep" />
       <button className={`icon-btn${pagesOpen && !away ? ' on' : ''}`} data-tip={away ? 'Back to editor' : 'Layers'} data-tip-side="right" aria-label="Pages" aria-pressed={onPages ? pagesOpen : undefined} onClick={onPages}><Layers /></button>
-      <button className="icon-btn" aria-label="Canvas" data-tip="Canvas" data-tip-side="right"><Shapes /></button>
+      <button className="icon-btn" aria-label="Canvas" data-tip="Canvas" data-tip-side="right"><Frame /></button>
       {onAssets && <button className={`icon-btn${assetsOpen ? ' on' : ''}`} aria-expanded={assetsOpen} aria-label="Assets" data-tip="Assets" data-tip-side="right" aria-haspopup="dialog" onClick={e => onAssets(e.currentTarget)}><Images /></button>}
       <Link to={to('/draft/data')} className={`icon-btn${data ? ' on' : ''}`} aria-label="Data" aria-current={data ? 'page' : undefined} data-tip="Data" data-tip-side="right"><Database /></Link>
       <Link to={to('/draft/analytics')} className={`icon-btn${analytics ? ' on' : ''}`} aria-label="Analytics" aria-current={analytics ? 'page' : undefined} data-tip="Analytics" data-tip-side="right"><ChartNoAxesCombined /></Link>
@@ -396,9 +396,17 @@ function ModeMenu() {
   const cur = MODES.find(m => m[0] === mode), Icon = cur ? cur[1] : MousePointer2;
   return (
     <div className="cm-add cm-mode" ref={wrap}>
-      <button className={`cm-mode-btn${open ? ' on' : ''}${cur ? ' set' : ''}`} aria-haspopup="menu" aria-expanded={open} aria-label={`Canvas mode: ${cur ? cur[2] : 'off'}`} data-tip={open ? undefined : cur ? `${cur[2]} mode` : 'Canvas mode'} data-tip-side="top" onClick={() => setOpen(v => !v)}>
-        <Icon /><ChevronDown className="cm-chev" />   {/* icon only; the tooltip names the mode */}
-      </button>
+      {/* off: the pointer arrow opens the modes · on: a pill with the mode's icon and × (× turns it off, back to the arrow) */}
+      {cur ? (
+        <span className="cm-mode-pill" data-tip={`${cur[2]} mode · ${cur[3]}`} data-tip-side="top">
+          <Icon aria-hidden="true" /><span className="sr-only">{cur[2]} mode on</span>
+          <button aria-label={`Turn off ${cur[2]} mode`} onClick={() => emit('canvas:mode', null)}><X /></button>
+        </span>
+      ) : (
+        <button className={`cm-mode-btn${open ? ' on' : ''}`} aria-haspopup="menu" aria-expanded={open} aria-label="Canvas mode" data-tip={open ? undefined : 'Canvas mode'} data-tip-side="top" onClick={() => setOpen(v => !v)}>
+          <Icon />
+        </button>
+      )}
       {open && (
         <div className="cm-menu" role="menu" data-surface="overlay">
           {MODES.map(([id, MIcon, label, k]) => (
