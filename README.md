@@ -29,6 +29,8 @@ Pages are dark by default. Add `?theme=light` to any URL for the light theme.
 
 ### States to review
 
+Start at **`/states`**: it lists every state and links to it. `/states/github`, `/states/share` and `/states/publish` are boards that render the real components, one card per state.
+
 | State | URL |
 |---|---|
 | New-user draft | `/draft/new?new` |
@@ -39,7 +41,7 @@ Pages are dark by default. Add `?theme=light` to any URL for the light theme.
 | Project switcher | `/home-projects#projects` · new user `/?new#projects` |
 | Near session limit chip | `/?usage=85` |
 | Import from GitHub | `/?ghs=connect` · `repos` · `importing` · `error` |
-| Share (draft top bar) | `/draft?share` |
+| Share (draft top bar) | `/draft?share` · `=solo` · `inviting` · `menu` · `copied` |
 | Publish (draft top bar) | `/draft?publish` · `=first` · `live` · `changes` · `confirm` |
 | Push to GitHub (draft top bar) | `/draft?gh=connect` · `form` · `taken` · `pushing` · `pushed` · `changes` · `behind` · `both` · `confirm` |
 | Draft with the chat prefilled | `/draft?p=Glimmer%20Vale&ask=Add%20a%20contact%20form` |

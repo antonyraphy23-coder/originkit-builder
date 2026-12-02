@@ -13,6 +13,8 @@ import DraftAnalyticsPage from './pages/draft-analytics/DraftAnalyticsPage.jsx';
 import DraftDataPage from './pages/draft-data/DraftDataPage.jsx';
 import DraftCanvasPage from './pages/draft-canvas/DraftCanvasPage.jsx';
 
+const StatesPage = lazy(() => import('./pages/states/StatesPage.jsx'));   // developer handoff boards, loaded on demand
+
 // Design experiments: every src/pages/lab/<name>/index.jsx becomes /lab/<name> automatically.
 // Labs are explorations shown on the Playground canvas, not screens to build.
 // Loaded on demand, so a frame only downloads the one lab it shows.
@@ -34,6 +36,7 @@ export default function App() {
       <Route path="/draft/data" element={<DraftDataPage />} />
       <Route path="/draft/canvas" element={<DraftCanvasPage />} />
       <Route path="/settings/:section?" element={<SettingsPage />} />
+      <Route path="/states/:board?" element={<Suspense fallback={null}><StatesPage /></Suspense>} />
       {LABS.map(([name, Page]) => <Route key={name} path={`/lab/${name}`} element={<Suspense fallback={null}><Page /></Suspense>} />)}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

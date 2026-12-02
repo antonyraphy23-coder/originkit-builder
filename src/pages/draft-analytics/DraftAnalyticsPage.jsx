@@ -147,7 +147,7 @@ export default function DraftAnalyticsPage() {
           <div className="an-body an-none">
             <EmptyState icon={ChartNoAxesCombined} title="No visitors yet"
               text="Analytics starts counting once your site is published and someone opens it. Share your link to get the first visits."
-              actions={[{ icon: Send, label: 'Publish', primary: true }, { icon: Link2, label: 'Copy link', onClick: () => navigator.clipboard?.writeText(`https://${site}`) }]} />
+              actions={[{ icon: Send, label: 'Publish', primary: true, onClick: () => document.querySelector('.pb-trigger')?.click() }, { icon: Link2, label: 'Copy link', onClick: () => navigator.clipboard?.writeText(`https://${site}`) }]} />
           </div>
         ) : (
         <div className="an-body">
@@ -180,7 +180,7 @@ export default function DraftAnalyticsPage() {
 
         {/* the same chat as the editor, so you can ask about (or act on) what the numbers show */}
         <ChatPanel tab="create this footer" placeholder="Describe a change to the page" label="Describe a change">
-          <Suggestions peak={top[1] > 0 ? top[0] : null} bounce="62%" />
+          {!params.has('empty') && <Suggestions peak={top[1] > 0 ? top[0] : null} bounce="62%" />}
         </ChatPanel>
       </main>
 
