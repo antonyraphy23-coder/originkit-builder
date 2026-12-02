@@ -130,3 +130,7 @@
 .ap.from-center { transform-origin: 50% 0; animation: ap-center .16s cubic-bezier(.16, 1, .3, 1); }
 @keyframes ap-center { from { opacity: 0; transform: translateY(-4px) scale(.97); } }
 @media (prefers-reduced-motion: reduce) { .ap.from-center { animation: none; } }
+
+/* pages you're not on recede so the current one reads as the only active page; hover / focus bring them back */
+:is(.page-draft, .page-draft-new) .ly-page:not(.sel) { opacity: .5; transition: opacity .12s, background-color .12s, color .12s; }
+:is(.page-draft, .page-draft-new) .ly-page:not(.sel):is(:hover, :focus-visible) { opacity: 1; }

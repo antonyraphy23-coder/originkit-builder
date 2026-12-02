@@ -3,7 +3,7 @@
    Surface values sampled from Replit's dark UI (cool, slightly blue-grey).
    Rule of thumb (from Replit): each layer sits exactly one step above what it's on;
    borders separate, text tiers carry hierarchy, color only means something. */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap');
 
 :root {
   /* Surfaces — back to front */
@@ -119,8 +119,11 @@
   --r-sm: 8px;  --r-md: 10px;  --r-lg: 12px;  --r-xl: 16px;  --r-2xl: 18px;  --r-pill: 999px;
 
   /* Type */
-  --font-ui: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-ui);   /* one family everywhere: headings use Plex at 600 */
+  /* Inter everywhere (was IBM Plex Sans), with Framer's character alternates and slightly tight tracking — see base.css body */
+  --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-ui);   /* one family everywhere: headings use Inter at 600 */
+  --font-features: 'cv01', 'cv05', 'cv09', 'cv11', 'ss03', 'ss07';
+  --tracking-ui: -0.01em;
   --fs-xs: 12px;  --fs-sm: 13.5px;  --fs-md: 15px;  --fs-lg: 16px;  --fs-xl: 22px;  --fs-2xl: 34px;
 }
 

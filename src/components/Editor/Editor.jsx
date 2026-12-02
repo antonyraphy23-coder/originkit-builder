@@ -6,7 +6,7 @@ import {
   PenLine, Play, Pause, RotateCw, Plus, Check, History, Paperclip, LayoutGrid, Mic, ArrowUp, SquareDashed, Eraser, AlignLeft, AlignCenter, AlignRight, Clock, Blend, MousePointer2, MessageSquareDashed, MessageSquarePlus, Type, Link2, Image, RectangleHorizontal,
   Grid2x2Plus,
   SquareDashedMousePointer, X,
-  CodeXml,
+  CodeXml, Eye, Crosshair,
   Ellipsis, RotateCcw, ChevronLeft, ChevronRight,
   SquareArrowOutUpRight, Maximize2,
 } from 'lucide-react';
@@ -27,7 +27,7 @@ export function EditorRail({ pagesOpen = false, onPages, onAssets, assetsOpen = 
   const { search } = useLocation(), navigate = useNavigate();
   const proj = new URLSearchParams(search).get('p');
   const to = path => withTheme(proj ? `${path}?p=${encodeURIComponent(proj)}` : path);
-  const analytics = view === 'analytics', data = view === 'data', away = analytics || data;
+  const analytics = view === 'analytics', data = view === 'data', board = view === 'canvas', away = analytics || data || board;
   if (away) {   // no layers / assets here: both take you back to the editor, Assets with its window open
     onPages = () => navigate(to('/draft'));
     onAssets = () => navigate(withTheme(proj ? `/draft?p=${encodeURIComponent(proj)}&assets` : '/draft?assets'));
@@ -37,7 +37,7 @@ export function EditorRail({ pagesOpen = false, onPages, onAssets, assetsOpen = 
       <Link to={withTheme(isNewUser() ? '/?new' : '/')} aria-label="Home"><img className="logo" src="/assets/logo.svg" alt="OriginKit" /></Link>
       <hr className="rail-sep" />
       <button className={`icon-btn${pagesOpen && !away ? ' on' : ''}`} data-tip={away ? 'Back to editor' : 'Layers'} data-tip-side="right" aria-label="Pages" aria-pressed={onPages ? pagesOpen : undefined} onClick={onPages}><Layers /></button>
-      <button className="icon-btn" aria-label="Canvas" data-tip="Canvas" data-tip-side="right"><Frame /></button>
+      <Link to={to('/draft/canvas')} className={`icon-btn${board ? ' on' : ''}`} aria-label="Canvas" aria-current={board ? 'page' : undefined} data-tip="Canvas" data-tip-side="right"><Frame /></Link>
       {onAssets && <button className={`icon-btn${assetsOpen ? ' on' : ''}`} aria-expanded={assetsOpen} aria-label="Assets" data-tip="Assets" data-tip-side="right" aria-haspopup="dialog" onClick={e => onAssets(e.currentTarget)}><Images /></button>}
       <Link to={to('/draft/data')} className={`icon-btn${data ? ' on' : ''}`} aria-label="Data" aria-current={data ? 'page' : undefined} data-tip="Data" data-tip-side="right"><Database /></Link>
       {/* ponytail: the Analytics page isn't in the repo yet (still being designed); the button is a placeholder */}
@@ -52,7 +52,7 @@ const DEVICES = [['Desktop', Monitor], ['Tablet', Tablet], ['Mobile', Smartphone
 
 // Canvas mode toolbar: floats at the bottom centre of the canvas (Inflight-style). Select (V) · Ask (C) · Edit (T);
 // the active mode is the white circle. Keys switch modes unless you're typing.
-export const MODES = [['select', MousePointer2, 'Select', 'V'], ['ask', MessageSquareDashed, 'Area', 'C'], ['edit', PenLine, 'Edit', 'T']];
+export const MODES = [['select', MousePointer2, 'Select', 'V'], ['ask', MessageSquareDashed, 'Ask', 'C'], ['edit', PenLine, 'Edit', 'T']];
 // Keyboard: V / C / T switch canvas modes (same key again turns it off), unless you're typing.
 function ModeKeys({ setMode }) {
   useEffect(() => {
@@ -123,13 +123,13 @@ function sectionAt(x, y) {
 
 // The inline prompt that opens on the canvas (Ask: under a dragged area · Select: under the picked element).
 // stacked (Ask): a two-row card — chip + field on top; attach on the left, comment · model · send on the right below.
-function InlinePrompt({ style, icon: Icon, label, where, text, setText, onSend, field, children, stacked = false }) {
+export function InlinePrompt({ style, icon: Icon, thumb, label, where, text, setText, onSend, field, children, stacked = false }) {   // thumb: a tiny crop of the dragged area for the chip
   const ready = !!text.trim();
   if (stacked) return (
     <div className="ask-pop" style={style}>
       <form className="ask-prompt ask-card" onSubmit={onSend} data-surface="overlay">
         <div className="ac-top">
-          <span className="ask-chip"><Icon />{label}{where && <em> · {where}</em>}</span>
+          <span className="ask-chip">{thumb ? <i className="ask-thumb" style={thumb} /> : <Icon />}{label}{where && <em> · {where}</em>}</span>
           <input ref={field} value={text} onChange={e => setText(e.target.value)} placeholder="What should change?" aria-label={`What should change in this ${label.toLowerCase()}?`} />
         </div>
         <div className="ac-row">
@@ -157,7 +157,7 @@ function InlinePrompt({ style, icon: Icon, label, where, text, setText, onSend, 
 }
 
 // Quick format tools under the Select prompt. ponytail: visual states only; the edits go through the agent later.
-function FormatBar() {
+export function FormatBar() {
   const [align, setAlign] = useState('left');
   const [size, setSize] = useState(null);
   return (
@@ -196,7 +196,6 @@ function SelectLayer({ edit = false }) {
     const esc = e => { if (e.key === 'Escape' && sel) { setSel(null); setText(''); } };
     addEventListener('keydown', esc); return () => removeEventListener('keydown', esc);
   }, [sel]);
-  useEffect(() => { if (edit && sel) field.current?.focus(); }, [sel, edit]);
   useEffect(() => { setSel(null); setText(''); }, [edit]);   // switching Select ↔ Edit starts fresh
   // the element under the pointer inside the preview (the layer sits on top, so look underneath it)
   const pick = e => {
@@ -208,18 +207,22 @@ function SelectLayer({ edit = false }) {
   };
   const move = e => { if (!e.target.closest('.ask-pop')) setHover(pick(e)); };
   const click = e => { if (e.target.closest('.ask-pop')) return; const p = pick(e); setSel(p && { ...p, where: sectionAt(e.clientX, e.clientY) }); setText(''); };
-  const send = e => { e.preventDefault(); if (!text.trim()) return; setSel(null); setText(''); };
+  const send = e => { e.preventDefault(); if (!text.trim()) return; emit('chat:ask', { kind: sel.kind, where: sel.kind === 'Page' ? null : sel.where, text: text.trim() }); setSel(null); setText(''); };
+  useEffect(() => { if (sel) field.current?.focus(); }, [sel]);
+  // the prompt sits under what you clicked (above it when there's no room), inside the canvas
   let pos = null;
-  if (edit && sel && layer.current) {
-    const W = layer.current.clientWidth, H = layer.current.clientHeight, PW = Math.min(600, W - 24);
-    const below = sel.y + sel.h + 10, top = below + 110 > H ? Math.max(12, sel.y - 120) : below;
+  if (sel && layer.current) {
+    const W = layer.current.clientWidth, H = layer.current.clientHeight, PW = Math.min(edit ? 600 : 560, W - 24), PH = edit ? 110 : 104;
+    const below = sel.y + sel.h + 10, top = below + PH > H ? Math.max(12, Math.min(sel.y - PH - 10, H - PH - 12)) : below;
     pos = { top, left: Math.max(12, Math.min(sel.x, W - PW - 12)), width: PW };
   }
   return (
     <div className={`ask-layer sel-layer${edit ? ' is-edit' : ''}`} ref={layer} onPointerMove={move} onPointerLeave={() => setHover(null)} onClick={click}>
       {hover && (!sel || hover.x !== sel.x || hover.y !== sel.y) && <div className="sel-hover" style={{ left: hover.x, top: hover.y, width: hover.w, height: hover.h }} />}
       {sel && <div className="sel-box" style={{ left: sel.x, top: sel.y, width: sel.w, height: sel.h }} />}
-      {pos && <InlinePrompt style={pos} icon={KIND_ICON[sel.kind]} label={sel.kind} where={sel.kind === 'Page' ? null : sel.where} text={text} setText={setText} onSend={send} field={field}><FormatBar /></InlinePrompt>}
+      {pos && (edit
+        ? <InlinePrompt style={pos} icon={KIND_ICON[sel.kind]} label={sel.kind} where={sel.kind === 'Page' ? null : sel.where} text={text} setText={setText} onSend={send} field={field}><FormatBar /></InlinePrompt>
+        : <InlinePrompt stacked style={pos} icon={KIND_ICON[sel.kind]} label={sel.kind} where={sel.kind === 'Page' ? null : sel.where} text={text} setText={setText} onSend={send} field={field} />)}
     </div>
   );
 }
@@ -252,7 +255,16 @@ function AskLayer({ onExit }) {
     });
     setDone(true);
   };
-  const send = e => { e.preventDefault(); if (!text.trim()) return; setBox(null); setDone(false); setText(''); };
+  const send = e => { e.preventDefault(); if (!text.trim()) return; emit('chat:ask', { kind: 'Area', where, text: text.trim() }); setBox(null); setDone(false); setText(''); };
+  // the chip's thumbnail: the preview's image, scaled and offset so the 18px square shows just the dragged area
+  let thumb = null;
+  if (box && done && layer.current) {
+    const prev = layer.current.closest('.canvas')?.querySelector('.preview'), img = prev && getComputedStyle(prev).backgroundImage;
+    if (img && img !== 'none') {
+      const P = prev.getBoundingClientRect(), L = layer.current.getBoundingClientRect(), k = 18 / Math.max(box.w, box.h);
+      thumb = { backgroundImage: img, backgroundSize: `${P.width * k}px ${P.height * k}px`, backgroundPosition: `${-(box.x + L.left - P.left) * k}px ${-(box.y + L.top - P.top) * k}px` };
+    }
+  }
   // prompt sits under the box (or above it when there's no room), kept inside the canvas
   let pos = null;
   if (box && done && layer.current) {
@@ -262,11 +274,11 @@ function AskLayer({ onExit }) {
   }
   return (
     <div className="ask-layer" ref={layer} onPointerDown={down} onPointerMove={move} onPointerUp={up}>
-      {box && <div className="ask-box" style={{ left: box.x, top: box.y, width: box.w, height: box.h }} />}
+      {box && <div className={`ask-box${done ? ' set' : ''}`} style={{ left: box.x, top: box.y, width: box.w, height: box.h }} />}
       {pos && (
-        <InlinePrompt stacked style={pos} icon={SquareDashed} label="Area" where={where} text={text} setText={setText} onSend={send} field={field} />
+        <InlinePrompt stacked style={pos} icon={SquareDashed} thumb={thumb} label="Area" where={where} text={text} setText={setText} onSend={send} field={field} />
       )}
-      {!box && <div className="ask-hint">Drag over an area to ask Claude about it · Esc to finish</div>}
+      {!done && <div className="ask-hint">Drag over an area to ask Claude about it · <kbd>Esc</kbd> to finish</div>}
     </div>
   );
 }
@@ -283,7 +295,7 @@ function DeviceMenu({ device, setDevice }) {
 // Canvas bar "⋯": play / pause the page's animations, and version history (a second view inside the same menu).
 // ponytail: sample versions; Restore is visual only until versions are saved for real.
 const VERSIONS = [['Current', 'Just now', 'You'], ['Hero copy and button', '2 hours ago', 'Claude'], ['Work grid, 3 columns', 'Yesterday, 6:14 PM', 'Claude'], ['First draft', 'Nov 26, 11:02 AM', 'Claude']];
-function MoreMenu({ paused, onPause }) {
+function MoreMenu({ paused, onPause, code, onCode }) {   // ⋯ : View code / Back to preview · Pause animations · Version history
   const [open, setOpen] = useState(false), [view, setView] = useState('menu');
   const wrap = useRef(null);
   useEffect(() => {
@@ -298,6 +310,9 @@ function MoreMenu({ paused, onPause }) {
       <button className={`icon-btn${open ? ' on' : ''}`} aria-label="More" aria-haspopup="menu" aria-expanded={open} data-tip={open ? undefined : 'More'} onClick={() => setOpen(v => !v)}><Ellipsis /></button>
       {open && view === 'menu' && (
         <div className="pp-menu cb-more-menu" role="menu" data-surface="overlay">
+          <button role="menuitemcheckbox" aria-checked={code} className="pp-item" onClick={() => { onCode(!code); setOpen(false); }}>
+            {code ? <Eye /> : <CodeXml />}<span>{code ? 'Back to preview' : 'View code'}</span>{code ? <em className="cb-badge">Code</em> : <i />}
+          </button>
           <button role="menuitemcheckbox" aria-checked={paused} className="pp-item" onClick={e => { onPause(!paused, e.currentTarget); setOpen(false); }}>
             {paused ? <Play /> : <Pause />}<span>{paused ? 'Play animations' : 'Pause animations'}</span>{paused ? <em className="cb-badge">Paused</em> : <i />}
           </button>
@@ -348,8 +363,7 @@ export function CanvasBar({ pages = ['Home'], site = 'your-site.originkit.site' 
       <ModeKeys setMode={setMode} />   {/* the floating mode toolbar is gone (the chat's mode picker covers it); V / C / T still switch modes */}
       {code && <CodeView onClose={() => setCode(false)} />}
       <div className="right">
-        <button className={`cb-code${code ? ' on' : ''}`} aria-pressed={code} data-tip={code ? 'Back to preview' : 'View code'} onClick={() => setCode(v => !v)}><CodeXml />Code</button>
-        <MoreMenu paused={paused} onPause={(v, el) => { setPaused(v); el.closest('.canvas')?.classList.toggle('anim-paused', v); }} />
+        <MoreMenu code={code} onCode={setCode} paused={paused} onPause={(v, el) => { setPaused(v); el.closest('.canvas')?.classList.toggle('anim-paused', v); }} />
       </div>
     </div>
   );
@@ -383,7 +397,7 @@ function AddMenu({ onFiles }) {
 
 // Chat composer mode picker: the canvas modes (Select V · Ask C · Edit T) from the chat; mirrors the canvas toolbar both ways.
 let canvasMode = null;   // last mode the canvas reported (the chat picker may mount after the canvas announced it)
-function ModeMenu() {
+function ModeMenu({ only }) {   // only: mode ids to offer; with a single one the button just toggles it (no menu)
   const [mode, setMode] = useState(() => canvasMode), [open, setOpen] = useState(false);
   const wrap = useRef(null);
   useEffect(() => { setMode(canvasMode); return on('canvas:mode-now', setMode); }, []);
@@ -394,7 +408,8 @@ function ModeMenu() {
     addEventListener('pointerdown', away); addEventListener('keydown', esc);
     return () => { removeEventListener('pointerdown', away); removeEventListener('keydown', esc); };
   }, [open]);
-  const cur = MODES.find(m => m[0] === mode), Icon = cur ? cur[1] : MousePointer2;
+  const list = only ? MODES.filter(m => only.includes(m[0])) : MODES, single = list.length === 1 ? list[0] : null;
+  const cur = list.find(m => m[0] === mode), Icon = cur ? cur[1] : single ? single[1] : MousePointer2;
   return (
     <div className="cm-add cm-mode" ref={wrap}>
       {/* off: the pointer arrow opens the modes · on: a pill with the mode's icon and × (× turns it off, back to the arrow) */}
@@ -404,13 +419,15 @@ function ModeMenu() {
           <button aria-label={`Turn off ${cur[2]} mode`} onClick={() => emit('canvas:mode', null)}><X /></button>
         </span>
       ) : (
-        <button className={`cm-mode-btn${open ? ' on' : ''}`} aria-haspopup="menu" aria-expanded={open} aria-label="Canvas mode" data-tip={open ? undefined : 'Canvas mode'} data-tip-side="top" onClick={() => setOpen(v => !v)}>
+        <button className={`cm-mode-btn${open ? ' on' : ''}`} aria-haspopup={single ? undefined : 'menu'} aria-expanded={single ? undefined : open}
+          aria-label={single ? `${single[2]} mode` : 'Canvas mode'} data-tip={open ? undefined : single ? `${single[2]} · ${single[3]}` : 'Canvas mode'} data-tip-side="top"
+          onClick={() => (single ? emit('canvas:mode', single[0]) : setOpen(v => !v))}>
           <Icon />
         </button>
       )}
       {open && (
         <div className="cm-menu" role="menu" data-surface="overlay">
-          {MODES.map(([id, MIcon, label, k]) => (
+          {list.map(([id, MIcon, label, k]) => (
             <button key={id} role="menuitemradio" aria-checked={mode === id} className={mode === id ? 'on' : undefined}
               onClick={() => { emit('canvas:mode', mode === id ? null : id); setOpen(false); }}>
               <MIcon />{label}<kbd>{k}</kbd>
@@ -422,8 +439,10 @@ function ModeMenu() {
   );
 }
 
-export function ChatPanel({ tab, blank, children, placeholder, label, defaultValue, autoFocus }) {
+export function ChatPanel({ tab, blank, children, placeholder, label, defaultValue, autoFocus, modes = true }) {   // modes: true = Select / Ask / Edit · ['ask'] = just those · false = none
   const [files, setFiles] = useState([]);   // ponytail: names only; uploading comes with the agent connection
+  const [asks, setAsks] = useState([]);   // messages sent from the canvas (Select / Ask / Edit prompts) — ponytail: the agent's reply wires in later
+  useEffect(() => on('chat:ask', a => setAsks(l => [...l, a])), []);
   // Same composer as the home prompt: 52px writing area that grows (→ ~8 lines), empty = round Voice, typing = Voice + round Send.
   // Uncontrolled on purpose: chat suggestions (Analytics) write into the box directly, then focus it.
   const [typing, setTyping] = useState(!!defaultValue?.trim());
@@ -440,7 +459,15 @@ export function ChatPanel({ tab, blank, children, placeholder, label, defaultVal
         <button className="icon-btn" aria-label="Chat history"><History /></button>
       </div>
 
-      <div className={blank ? 'thread blank' : 'thread'}>{children}</div>
+      <div className={blank && !asks.length ? 'thread blank' : 'thread'}>
+        {children}
+        {asks.map((a, i) => (   // what you asked from the canvas: the element (or area) as a chip, then your message
+          <div className="ask-sent" key={i}>
+            <span className="ask-ref"><Crosshair />{a.where && a.kind !== 'Area' ? a.where : a.kind}{a.where && a.kind === 'Area' ? ` · ${a.where}` : ''}</span>
+            <div className="bubble">{a.text}</div>
+          </div>
+        ))}
+      </div>
 
       <div className="composer">
         {files.length > 0 && (
@@ -452,7 +479,7 @@ export function ChatPanel({ tab, blank, children, placeholder, label, defaultVal
         <div className="row">
           <AddMenu onFiles={names => setFiles(f => [...f, ...names])} />
           <button className="icon-btn" aria-label="Add a component" data-tip="Add a component" data-tip-side="top"><Grid2x2Plus /></button>
-          <ModeMenu />
+          {modes && <ModeMenu only={Array.isArray(modes) ? modes : undefined} />}
           <span className="spacer"></span>
           <ModelPicker />   {/* the same picker as the home prompt: real Claude / OpenAI marks, opens upward here */}
           {/* ponytail: Send and Voice are visual only until the agent connection exists */}

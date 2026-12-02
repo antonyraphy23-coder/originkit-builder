@@ -23,12 +23,13 @@
 .dt-fhead span { color: var(--text-3); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
 .dt-flist { display: grid; align-content: start; gap: 2px; padding: 8px; overflow-y: auto; }
 .dt-form { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border: 0; border-radius: var(--r-md); background: none;
-  color: var(--text-2); font-size: var(--fs-sm) !important; text-align: left; cursor: pointer; transition: background-color .12s, color .12s; }
+  color: var(--text-3); font-size: var(--fs-sm) !important; text-align: left; cursor: pointer; transition: background-color .12s, color .12s; }   /* unselected recede (like Pages) */
 .dt-form svg.lucide { color: var(--text-3); }
 .dt-form span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .dt-form em { font-style: normal; color: var(--text-3); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
 .dt-form:hover { background: var(--bg-4); color: var(--text-1); }   /* on the bg-2 card: hover bg-4, selected bg-5 (Layers rows) */
 .dt-form.on { background: var(--bg-5); color: var(--text-1); }
+.page-draft.is-data .dt-form:not(.on):not(:hover) { color: var(--text-3); }   /* beats the shared button colour */
 .dt-form.on svg.lucide { color: var(--text-1); }
 .dt-form:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .dt-conn { position: relative; display: flex; align-items: center; gap: 8px; padding: 0 16px; color: var(--text-2); font-size: var(--fs-xs); }

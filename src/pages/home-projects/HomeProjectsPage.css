@@ -72,8 +72,8 @@
   & .top-row .word { color: var(--text-1); }
   & .beta { background: var(--bg-2); border-color: var(--border-2); color: var(--text-2); }
   & .split .more svg.lucide { color: var(--btn-primary-fg); }
-  & .nav { color: var(--text-2); }
-  & .nav:hover { background: var(--bg-2); }
+  & .nav { color: var(--text-3); }   /* not the current page: quieter, like Pages */
+  & .nav:hover { background: var(--bg-2); color: var(--text-1); }
   & .nav.active { background: var(--bg-3); color: var(--text-1); }
   & .nav.active svg.lucide { color: var(--text-1); }
   & .label { color: var(--text-3); }
