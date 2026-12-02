@@ -162,7 +162,7 @@ export default function DraftCanvasPage() {
             <button className="btn btn-outline"><Upload />Export</button>
             <button className="btn btn-outline"><RefreshCw />Up to date</button>
             <button className="btn btn-outline"><img className="av" src="/assets/avatar.png" alt="" />Share</button>
-            <button className="btn primary"><span className="dot"></span>Publish</button>
+            <button className="btn primary">Publish</button>
           </div>
         }
       />
