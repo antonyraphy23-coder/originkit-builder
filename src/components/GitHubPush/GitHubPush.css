@@ -322,23 +322,23 @@
 .ghp-pop { top: calc(100% + 4px); }
 
 /* ===== Publish's final measurements (2026-12-02): 16 padding · 12 popover corners · #323232 edge · 16 rhythm ·
-   fields / cards / buttons 8px corners · 36px main buttons · inset hairline instead of the darker band ===== */
-.ghp-pop:not(.pb-pop) { padding: 16px; gap: var(--space-4); border-radius: var(--r-lg); border-color: #323232; }
-.ghp-pop:not(.pb-pop):has(> .ghp-band, > form > .ghp-band) { padding-bottom: 0; }
-.ghp-pop:not(.pb-pop) .ghp-form { gap: var(--space-4); }
-.ghp-pop:not(.pb-pop) .ghp-label { font-size: 13px; }
-.ghp-pop:not(.pb-pop) .ghp-field { border-radius: var(--r-sm); }
-.ghp-pop:not(.pb-pop) .ghp-btn { border-radius: var(--r-sm); }
-.ghp-pop:not(.pb-pop) .ghp-btn.wide, .ghp-pop:not(.pb-pop) .ghp-band .ghp-btn.ghp-go { height: 36px; }
-.ghp-pop:not(.pb-pop) :is(.ghp-repo, .ghp-card, .ghp-facts, .ghp-msg) { border-radius: var(--r-sm); }
-.ghp-pop:not(.pb-pop) .ghp-copy { border-radius: 5px; }   /* inside an 8px card */
-.ghp-pop:not(.pb-pop) .ghp-seg-ds { border-radius: var(--r-sm); }
-.ghp-pop:not(.pb-pop) .ghp-seg-ds button { border-radius: 4px; }   /* 8 − 1 − 3 */
-.ghp-pop:not(.pb-pop) .ghp-x { border-radius: var(--r-sm); }
+   fields / cards / buttons 8px corners · 36px main buttons · inset hairline instead of the darker band. Every popover on this shell; .pb-v2 (first publish, publishing) has its own layout ===== */
+.ghp-pop:not(.pb-v2) { padding: 16px; gap: var(--space-4); border-radius: var(--r-lg); border-color: #323232; }
+.ghp-pop:not(.pb-v2):has(> .ghp-band, > form > .ghp-band) { padding-bottom: 0; }
+.ghp-pop:not(.pb-v2) .ghp-form { gap: var(--space-4); }
+.ghp-pop:not(.pb-v2) .ghp-label { font-size: 13px; }
+.ghp-pop:not(.pb-v2) .ghp-field { border-radius: var(--r-sm); }
+.ghp-pop:not(.pb-v2) .ghp-btn { border-radius: var(--r-sm); }
+.ghp-pop:not(.pb-v2) .ghp-btn.wide, .ghp-pop:not(.pb-v2) .ghp-band .ghp-btn.ghp-go { height: 36px; }
+.ghp-pop:not(.pb-v2) :is(.ghp-repo, .ghp-card, .ghp-facts, .ghp-msg) { border-radius: var(--r-sm); }
+.ghp-pop:not(.pb-v2) .ghp-copy { border-radius: 5px; }   /* inside an 8px card */
+.ghp-pop:not(.pb-v2) .ghp-seg-ds { border-radius: var(--r-sm); }
+.ghp-pop:not(.pb-v2) .ghp-seg-ds button { border-radius: 4px; }   /* 8 − 1 − 3 */
+.ghp-pop:not(.pb-v2) .ghp-x { border-radius: var(--r-sm); }
 /* footer: no fill, a hairline inset 8px from the popover edges */
-.ghp-pop:not(.pb-pop) .ghp-band { position: relative; margin: 0 -16px; padding: var(--space-4) 16px var(--space-3); background: none; border-radius: 0; }
-.ghp-pop:not(.pb-pop) .ghp-band::before { content: ''; position: absolute; top: 0; left: var(--space-2); right: var(--space-2); height: 1px; background: var(--border-1); }
-.ghp-pop:not(.pb-pop) .ghp-band .ghp-leave { height: 32px; border-radius: var(--r-sm); }
+.ghp-pop:not(.pb-v2) .ghp-band { position: relative; margin: 0 -16px; padding: var(--space-4) 16px var(--space-3); background: none; border-radius: 0; }
+.ghp-pop:not(.pb-v2) .ghp-band::before { content: ''; position: absolute; top: 0; left: var(--space-2); right: var(--space-2); height: 1px; background: var(--border-1); }
+.ghp-pop:not(.pb-v2) .ghp-band .ghp-leave { height: 32px; border-radius: var(--r-sm); }
 
 /* main (white) button in every top-bar popover — the user's spec (2026-12-02) */
 .ghp-pop .ghp-btn.ghp-go {
@@ -352,4 +352,4 @@
 .ghp-pop .ghp-btn.ghp-go:focus-visible { outline: 2px solid #474747; outline-offset: 1px; }
 
 /* nested corners: never sharper than 6px */
-.ghp-pop:not(.pb-pop) .ghp-seg-ds button, .ghp-pop:not(.pb-pop) .ghp-copy { border-radius: 6px; }
+.ghp-pop:not(.pb-v2) .ghp-seg-ds button, .ghp-pop:not(.pb-v2) .ghp-copy { border-radius: 6px; }
