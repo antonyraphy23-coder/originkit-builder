@@ -8,11 +8,14 @@
 // ponytail: Code / Web page / Note / Group add placeholders; one sample board, frames live in page state (undo covers adding frames).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { Upload, RefreshCw, PanelLeft, Plus, Crop, Download, SquareDashed, BrushCleaning, LayoutDashboard, Focus, ImagePlus, Code, Globe, NotepadText, LayoutGrid, ChevronRight, Group, Monitor, Component, Image as ImageIcon } from 'lucide-react';
+import { Upload, PanelLeft, Plus, Crop, Download, SquareDashed, BrushCleaning, LayoutDashboard, Focus, ImagePlus, Code, Globe, NotepadText, LayoutGrid, ChevronRight, Group, Monitor, Component, Image as ImageIcon } from 'lucide-react';
 import TabBar from '../../components/TabBar/TabBar.jsx';
 import { SettingsHost } from '../../components/Settings/Settings.jsx';
 import { EditorRail, ChatPanel, InlinePrompt, FormatBar } from '../../components/Editor/Editor.jsx';
 import StatusBar from '../../components/StatusBar/StatusBar.jsx';
+import GitHubPush from '../../components/GitHubPush/GitHubPush.jsx';
+import SharePopover from '../../components/SharePopover/SharePopover.jsx';
+import PublishPopover from '../../components/PublishPopover/PublishPopover.jsx';
 import { PROJECTS } from '../../data/projects.js';
 import AddPanel from './AddPanels.jsx';
 import EmptyState from '../../components/EmptyState/EmptyState.jsx';
@@ -159,10 +162,10 @@ export default function DraftCanvasPage() {
         current={{ name: p.name, href: pathname + search, thumb: p.thumb, edited: `Edited ${p.edited}` }}
         actions={
           <div className="tb-actions">
+            <GitHubPush name={p.name} />
             <button className="btn btn-outline"><Upload />Export</button>
-            <button className="btn btn-outline"><RefreshCw />Up to date</button>
-            <button className="btn btn-outline"><img className="av" src="/assets/avatar.png" alt="" />Share</button>
-            <button className="btn primary">Publish</button>
+            <SharePopover />
+            <PublishPopover name={p.name} published={p.status === 'Published'} />
           </div>
         }
       />

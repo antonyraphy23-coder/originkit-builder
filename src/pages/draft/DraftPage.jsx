@@ -1,11 +1,14 @@
 // /draft — the editor with a thread and live preview. ?p=<project name> opens that sample project; ?assets opens the Assets popover.
 import { useEffect, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { Upload, RefreshCw } from 'lucide-react';
+import { Upload } from 'lucide-react';
 import TabBar from '../../components/TabBar/TabBar.jsx';
 import { SettingsHost } from '../../components/Settings/Settings.jsx';
 import { EditorRail, CanvasBar, ChatPanel } from '../../components/Editor/Editor.jsx';
 import StatusBar from '../../components/StatusBar/StatusBar.jsx';
+import GitHubPush from '../../components/GitHubPush/GitHubPush.jsx';
+import SharePopover from '../../components/SharePopover/SharePopover.jsx';
+import PublishPopover from '../../components/PublishPopover/PublishPopover.jsx';
 import LayersPanel from '../../components/Layers/Layers.jsx';
 import Assets from '../../components/Assets/Assets.jsx';
 import { PROJECTS } from '../../data/projects.js';
@@ -28,10 +31,10 @@ export default function DraftPage() {
         current={{ name: p.name, href: pathname + search, thumb: p.thumb, edited: `Edited ${p.edited}` }}
         actions={
           <div className="tb-actions">
+            <GitHubPush name={p.name} />
             <button className="btn btn-outline"><Upload />Export</button>
-            <button className="btn btn-outline"><RefreshCw />Up to date</button>
-            <button className="btn btn-outline"><img className="av" src="/assets/avatar.png" alt="" />Share</button>
-            <button className="btn primary">Publish</button>
+            <SharePopover />
+            <PublishPopover name={p.name} published={p.status === 'Published'} />
           </div>
         }
       />
