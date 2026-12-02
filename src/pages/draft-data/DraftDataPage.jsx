@@ -146,11 +146,10 @@ export default function DraftDataPage() {
       />
       <EditorRail view="data" />
 
-      <main className={`workspace dt${panel ? ' with-panel' : ''}`}>
-        <aside className="dt-forms" aria-label="Forms">
+      <main className={`workspace dt${panel ? ' with-panel' : ''}${data.length ? '' : ' is-empty'}`}>
+        {data.length > 0 && <aside className="dt-forms" aria-label="Forms">   {/* no forms yet: no list, the empty state takes the whole workspace */}
           <header className="dt-fhead"><b>Data</b><span>{data.length}</span></header>
           <nav className="dt-flist">
-            {!data.length && <p className="dt-fempty">No forms yet</p>}
             {data.map(f => (
               <button key={f.id} className={`dt-form${f.id === formId ? ' on' : ''}`} aria-current={f.id === formId ? 'page' : undefined} onClick={() => setFormId(f.id)}>
                 <Table2 /><span>{f.name}</span><em>{f.rows.length}</em>
@@ -158,7 +157,7 @@ export default function DraftDataPage() {
             ))}
           </nav>
           <footer className="dt-conn"><span className="dot" />Connected<code data-tip="Your site's data store" data-tip-side="top">site c348be78</code></footer>
-        </aside>
+        </aside>}
 
         {data.length ? (
         <section className={`dt-main${chips.length ? ' has-chips' : ''}`}>
