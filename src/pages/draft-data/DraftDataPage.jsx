@@ -6,9 +6,9 @@
 // with Edit / Delete / Close; ↑ ↓ step through entries while it's open.
 // ponytail: sample forms and entries kept in page state; Filters / Sort / Color / Group / Fields / Add notification / Import are visual only.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { withTheme } from '../../lib/theme.js';
-import { Upload, ListFilter, ArrowDownUp, Palette, Group, EyeOff, Search, Bell, PanelRight, Table2, RotateCw, FolderCode, X, ChevronDown, Maximize2, Pencil, Trash2, Database, Plus, Mail } from 'lucide-react';
+import { useLocation, useSearchParams } from 'react-router-dom';
+import { Upload, ListFilter, ArrowDownUp, Palette, Group, EyeOff, Search, Bell, PanelRight, Table2, RotateCw, FolderCode, X, ChevronDown, Maximize2, Pencil, Trash2, Database } from 'lucide-react';
+import EmptyState from '../../components/EmptyState/EmptyState.jsx';
 import TabBar from '../../components/TabBar/TabBar.jsx';
 import { SettingsHost } from '../../components/Settings/Settings.jsx';
 import { EditorRail } from '../../components/Editor/Editor.jsx';
@@ -253,21 +253,8 @@ export default function DraftDataPage() {
         </section>
         ) : (
           <section className="dt-main dt-none">
-            {/* a site with no forms: nothing to show yet, so explain what lands here and how to start */}
-            <div className="dt-none-box">
-              <span className="dt-eicon"><Database /></span>
-              <b>No data yet</b>
-              <p>When your site has a form — contact, newsletter, sign-up — every submission lands here as a row you can search, sort and export.</p>
-              <div className="dt-none-acts">
-                <Link className="dt-btn dt-raised" to={withTheme(`/draft?p=${encodeURIComponent(p.name)}&ask=${encodeURIComponent('Add a contact form to the Contact page')}`)}><Plus />Add a form in chat</Link>
-                <button className="dt-btn"><Upload />Import data</button>
-              </div>
-              <ul className="dt-none-ideas" aria-label="Ideas">
-                <li><Mail />Contact form on the Contact page</li>
-                <li><Bell />Newsletter sign-up in the footer</li>
-                <li><Table2 />Waitlist for a launch</li>
-              </ul>
-            </div>
+            {/* a site with no forms: nothing to show yet, so explain what lands here  (actions come back once adding a form works for any site) */}
+            <EmptyState icon={Database} title="No data yet" text="When your site has a form, like contact, newsletter or sign-up, every submission lands here as a row you can search, sort and export." />
           </section>
         )}
 

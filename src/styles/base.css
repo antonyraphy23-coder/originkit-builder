@@ -7,3 +7,9 @@ body { background: var(--bg-0); color: var(--text-2); font-family: var(--font-ui
 button, input, textarea, select { font: inherit; color: inherit; }
 img, svg { display: block; }
 
+
+/* No orphans: paragraphs never end on a lone word; headings balance their lines (user, 2026-12-02) */
+p, li, figcaption, blockquote { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+/* short centred blurbs (empty states) split into even lines */
+.es p { text-wrap: balance; }

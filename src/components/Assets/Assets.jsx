@@ -1,7 +1,7 @@
 // Assets popover: opens beside the rail's Assets button (anchor). Add images (drop or upload) and browse the project's images.
 // ponytail: images are the sample project posters plus anything uploaded this session (object URLs, not saved).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { X, Upload, Search, ImagePlus } from 'lucide-react';
+import { X, Search, ImagePlus } from 'lucide-react';
 import { PROJECTS } from '../../data/projects.js';
 import './Assets.css';
 
@@ -49,16 +49,12 @@ export default function Assets({ anchor, onClose }) {
         onDrop={e => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}>
         <header className="as-head">
           <b>Assets</b><span className="as-count">{images.length} images</span>
-          <button className="as-btn" onClick={() => input.current.click()}><Upload />Upload</button>
           <button className="as-x" aria-label="Close" onClick={onClose}><X /></button>
           <input ref={input} type="file" accept="image/*" multiple hidden onChange={e => { add(e.target.files); e.target.value = ''; }} />
         </header>
 
         <div className="as-tools"><label className="as-search"><Search /><input type="search" placeholder="Search images" value={q} onChange={e => setQ(e.target.value)} aria-label="Search images" /></label></div>
         <div className="as-body">
-          <button className={`as-drop${over ? ' over' : ''}`} onClick={() => input.current.click()}>
-            <ImagePlus /><span><b>Drop images</b> or click to upload</span>
-          </button>
           {shown.length ? (
             <ul className="as-grid">
               {shown.map((img, i) => (
@@ -70,6 +66,11 @@ export default function Assets({ anchor, onClose }) {
             </ul>
           ) : <p className="as-empty">No images match “{q}”.</p>}
         </div>
+        <footer className="as-foot">   {/* drop zone pinned under the scrolling list */}
+          <button className={`as-drop${over ? ' over' : ''}`} onClick={() => input.current.click()}>
+            <ImagePlus /><span><b>Drop images</b> or click to upload</span>
+          </button>
+        </footer>
       </div>
     </>
   );
