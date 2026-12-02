@@ -11,7 +11,7 @@ import { WORLD_GRID } from './worldgrid.js';
 import { RankedLegend, Board, HOURS, PAGES as TOP_PAGES } from '../analytics-colour/index.jsx';   // pieces from the colour version
 import { List, TECH } from './Gauges.jsx';
 import { FLAGS } from './Explore.jsx';
-import DateRangePicker, { presetName } from '../../../components/DateRangePicker/DateRangePicker.jsx';
+import DateRangePicker, { LAST30, presetName } from '../../../components/DateRangePicker/DateRangePicker.jsx';
 import { ArrowUpRight, ArrowDownRight, File, Info, Users, Eye, Timer, Activity, Globe, FileText, Monitor, Clock, ChevronDown, Calendar, Maximize2, Search } from 'lucide-react';
 
 // ── data ──────────────────────────────────────────────────────────────────────
@@ -470,7 +470,6 @@ function StatCard({ icon, title, value, delta, values }) {   // number + change 
     </Shell>
   );
 }
-const LAST30 = [new Date(2026, 10, 1), new Date(2026, 11, 1)];
 // the card's own date filter: the shell pill opens the shared date range picker
 const Range = ({ value, onChange }) => <DateRangePicker value={value} onChange={onChange} triggerClass="ex-shell-pill" renderTrigger={label => <><Calendar />{label}<ChevronDown /></>} />;
 const rangeWords = (label, n) => (/^(Today|Yesterday)$/.test(label) ? label.toLowerCase() : /^Last|Month/.test(label) ? `in the ${label.toLowerCase()}` : `over ${n} days`);
