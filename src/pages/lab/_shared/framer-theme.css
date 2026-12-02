@@ -1,0 +1,57 @@
+/* Lab · OriginKit re-skinned with Framer's design language (measured from framer.com + Framer's editor tokens):
+   near-black canvas, tight grey surface steps, white/#999 text, one blue (#0099FF) for focus & selection,
+   Inter with Framer's character alternates, pill buttons, 15–20px cards, hairline borders.
+   Only tokens and a few shapes change; layout and components are ours. Wrapper is display:contents. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Outfit:wght@500;600&display=swap');
+
+.fx {
+  display: contents;
+  /* surfaces: canvas → raised (Framer #000 / #090909 / #141414 / #1C1C1C …) */
+  --bg-0: #000000; --bg-1: #0B0B0B; --bg-2: #141414; --bg-3: #1C1C1C; --bg-4: #242424; --bg-5: #2B2B2B; --bg-6: #333333; --bg-inset: #000000;
+  --surface-shell: var(--bg-0); --surface-panel: var(--bg-1); --surface-overlay: var(--bg-2);
+  /* hairlines */
+  --border-1: #1A1A1A; --border-2: #222222; --border-3: #2E2E2E; --border-4: #3A3A3A;
+  /* text: white / #ccc / #999 / #666 */
+  --text-1: #FFFFFF; --text-2: #CCCCCC; --text-3: #999999; --text-4: #666666;
+  /* one chromatic accent */
+  --accent: #0099FF; --focus: #0099FF;
+  /* primary action = white pill */
+  --action-bg: #FFFFFF; --action-bg-hover: #E6E6E6; --action-fg: #000000;
+  --btn-primary-bg: #FFFFFF; --btn-primary-bg-hover: #E6E6E6; --btn-primary-border: transparent; --btn-primary-fg: #000000;
+  --btn-secondary-border: var(--border-3); --btn-secondary-fg: #FFFFFF; --btn-secondary-bg-hover: var(--bg-3);
+  --btn-disabled-fg: var(--text-4);
+  --row-hover: var(--bg-3);
+  /* shape: 10px controls, 15px panels, 20px cards, pills for buttons */
+  --r-sm: 6px; --r-md: 8px; --r-lg: 10px; --r-xl: 15px; --r-2xl: 20px;
+  /* type: Inter, Framer's alternates (cv01 cv05 cv09 cv11 ss03 ss07), slightly tight */
+  --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  /* home shell's own variables */
+  --side: #000000; --row: #1C1C1C; --line: #222222; --fg: #FFFFFF; --fg-2: #CCCCCC; --fg-3: #999999;
+}
+.fx .page { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-feature-settings: 'cv01', 'cv05', 'cv09', 'cv11', 'ss03', 'ss07'; letter-spacing: -0.01em; }
+.fx .page :where(button, input, textarea, select) { font-feature-settings: inherit; letter-spacing: inherit; }
+/* some of our styles name 'IBM Plex Sans' directly instead of the token; in this lab everything but display headings is Inter */
+.fx .page *:not(h1) { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif !important; }
+
+/* display face: Framer pairs Inter with GT Walsheim (paid) at 500, ~-4/-5% tracking.
+   Outfit is the closest free geometric match; only big headings use it, UI stays Inter. */
+.fx { --font-display: 'Outfit', 'Inter', ui-sans-serif, sans-serif; }
+.fx .page h1 { font-family: var(--font-display); font-weight: 500; font-feature-settings: normal; letter-spacing: -0.04em; line-height: 1.05; }
+
+/* buttons → pills; primary = white pill, black text */
+.fx .page .btn, .fx .page .tb-actions .btn { border-radius: 999px; }
+.fx .page .btn.primary { background: #FFFFFF; color: #000000; border-color: transparent; }
+.fx .page .btn.primary:hover { background: #E6E6E6; }
+.fx .page .btn.primary:disabled { background: var(--bg-4); color: var(--text-4); }
+.fx .page .btn.primary .dot { background: #22C55E; }
+.fx .page .btn-outline { border-color: var(--border-3); background: var(--bg-2); }
+
+/* focus + selection in Framer blue */
+.fx .page :focus-visible { outline: 2px solid #0099FF; outline-offset: 1px; }
+.fx .page ::selection { background: rgb(0 153 255 / .35); }
+.fx .page :where(input, textarea):focus { caret-color: #0099FF; }
+
+/* hero prompt: near-black card, hairline, soft float */
+.fx .page .main .prompt { border-radius: 20px; }
+/* New project keeps OriginKit's main button (raised dark fill, border, 6px corners, white disc + dark plus) in Framer's greys */
+.fx .page .split { --btn-primary-bg: var(--bg-3); --btn-primary-bg-hover: var(--bg-4); --btn-primary-border: var(--border-3); --btn-primary-divider: var(--border-3); --btn-primary-fg: #F2F2F2; border-radius: 6px; }

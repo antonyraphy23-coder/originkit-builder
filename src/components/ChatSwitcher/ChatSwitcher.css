@@ -1,0 +1,177 @@
+/* Chat switcher options (?chats=a|b|c). Bar sits in the chat column's 48px header; menus use the menu-over-content recipe. */
+.cs-bar { position: relative; display: flex; align-items: center; gap: 4px; height: 48px; padding: 0 8px 0 10px; border-bottom: 1px solid var(--border-1); min-width: 0; }
+.cs-bar button, .cs-pop button, .cs-panel button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.cs-bar svg.lucide, .cs-pop svg.lucide, .cs-panel svg.lucide { width: 15px; height: 15px; flex: none; }
+.cs-fill { flex: 1; }
+.cs-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; }
+.cs-dot.unread { background: var(--text-1); }
+.cs-dot.running { background: var(--success-fg); box-shadow: 0 0 0 3px var(--success-bg); animation: cs-pulse 1.6s ease-in-out infinite; }
+@keyframes cs-pulse { 50% { box-shadow: 0 0 0 5px transparent; } }
+@media (prefers-reduced-motion: reduce) { .cs-dot.running { animation: none; } }
+
+/* A · tabs */
+.cs-strip { flex: 1; min-width: 0; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.cs-tab { display: flex; align-items: center; gap: 6px; flex: none; max-width: 150px; height: 30px; padding: 0 4px 0 10px; border-radius: var(--r-md); border: 1px solid transparent;
+  color: var(--text-3); font-size: var(--fs-sm); cursor: pointer; transition: background-color .12s, color .12s; }
+.cs-tab span:not(.cs-dot) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cs-tab:hover { background: var(--bg-2); color: var(--text-1); }
+.cs-tab.on { background: var(--bg-3); border-color: var(--border-2); color: var(--text-1); }
+.cs-tab button { width: 20px; height: 20px; display: grid; place-items: center; border-radius: var(--r-sm); color: var(--text-4); opacity: 0; }
+.cs-tab:hover button, .cs-tab.on button { opacity: 1; }
+.cs-tab button:hover { background: var(--bg-5); color: var(--text-1); }
+.cs-tab button svg.lucide { width: 12px; height: 12px; }
+.cs-all { width: auto !important; gap: 4px; padding: 0 8px; display: inline-flex !important; }
+.cs-all b { font: 500 var(--fs-xs) var(--font-ui); font-variant-numeric: tabular-nums; }
+
+/* B · current chat as the switcher */
+.cs-current { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: calc(100% - 44px); height: 32px; padding: 0 8px 0 10px; border-radius: var(--r-md);
+  color: var(--text-1) !important; font-weight: 500 !important; transition: background-color .12s; }
+.cs-current span:not(.cs-dot) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cs-current svg.lucide { width: 14px; height: 14px; color: var(--text-3); transition: transform .15s; }
+.cs-current:hover, .cs-current.on { background: var(--bg-3); }
+.cs-current.on svg.lucide { transform: rotate(180deg); }
+
+/* list popover (A, B) */
+.cs-pop { position: absolute; top: calc(100% + 4px); right: 8px; z-index: 40; width: 300px; max-height: 460px; display: flex; flex-direction: column;
+  border-radius: var(--r-xl); background: var(--menu-bg); border: 1px solid var(--border-3); box-shadow: 0 0 0 1px rgb(0 0 0 / .35), 0 24px 60px rgb(0 0 0 / .65);
+  animation: cs-in .14s cubic-bezier(.16, 1, .3, 1); }
+.cs-pop.wide { left: 8px; right: 8px; width: auto; }
+@keyframes cs-in { from { opacity: 0; transform: translateY(-4px); } }
+.cs-search { display: flex; gap: 6px; padding: 10px 10px 6px; }
+.cs-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: var(--r-lg);
+  background: var(--field-bg); border: 1px solid var(--field-border); transition: border-color .12s; }
+.cs-field:focus-within { border-color: var(--field-border-focus); }
+.cs-field svg.lucide { width: 14px !important; height: 14px !important; color: var(--text-3); }
+.cs-field input { flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--text-1); font: var(--fs-sm) var(--font-ui); }
+.cs-field input::placeholder { color: var(--field-placeholder); }
+.cs-new { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: var(--r-lg); background: var(--bg-3) !important; border: 1px solid var(--border-3) !important; }
+.cs-new:hover { background: var(--bg-4) !important; }
+.cs-scroll { overflow-y: auto; padding: 0 6px 8px; scrollbar-width: thin; min-height: 0; }
+.cs-group h4 { display: flex; align-items: center; gap: 5px; margin: 10px 8px 4px; color: var(--text-3); font: 500 var(--fs-xs) var(--font-ui); }
+.cs-group h4 svg.lucide { width: 12px !important; height: 12px !important; }
+.cs-row { width: 100%; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: var(--r-md); color: var(--text-2) !important; text-align: left; transition: background-color .1s; }
+.cs-row + .cs-row { margin-top: 2px; }
+.cs-row .cs-title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-sm); }
+.cs-row em { color: var(--text-4); font-style: normal; font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.cs-row:hover { background: var(--bg-3); color: var(--text-1) !important; }
+.cs-row.on { background: var(--bg-4); color: var(--text-1) !important; }
+.cs-none { margin: 10px; color: var(--text-3); font-size: var(--fs-sm); }
+
+/* C · history panel over the thread */
+.cs-ctitle { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--text-1); font-weight: 500; font-size: var(--fs-sm); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cs-panel { position: absolute; inset: 48px 0 0; z-index: 20; display: flex; flex-direction: column; background: var(--bg-0); animation: cs-slide .18s cubic-bezier(.16, 1, .3, 1); }
+@keyframes cs-slide { from { opacity: 0; transform: translateX(-10px); } }
+@media (prefers-reduced-motion: reduce) { .cs-panel, .cs-pop { animation: none; } }
+.cs-panel header { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 10px 0 6px; border-bottom: 1px solid var(--border-1); }
+.cs-panel header b { color: var(--text-1); font-weight: 600; font-size: var(--fs-sm); }
+.cs-panel header em { color: var(--text-3); font-style: normal; font-size: var(--fs-xs); }
+.cs-panel .cs-search { padding: 10px; }
+.cs-row.tall { height: auto; flex-direction: column; align-items: stretch; gap: 3px; padding: 9px 10px; }
+.cs-top { display: flex; align-items: center; gap: 8px; }
+.cs-last { color: var(--text-3); font-size: var(--fs-xs); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cs-row.tall.on .cs-last { color: var(--text-2); }
+
+/* D · compact select */
+.cs-d { gap: 8px; padding: 0 10px; }
+.cs-select { flex: 1; min-width: 0; height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 12px; border-radius: var(--r-lg);
+  background: var(--bg-3) !important; border: 1px solid var(--border-2) !important; color: var(--text-1) !important; font-size: var(--fs-sm) !important; text-align: left; transition: background-color .12s, border-color .12s; }
+.cs-select span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cs-select svg.lucide { width: 14px; height: 14px; color: var(--text-3); transition: transform .15s; }
+.cs-select:hover { background: var(--bg-4) !important; }
+.cs-select.on { background: var(--bg-4) !important; border-color: var(--border-4) !important; }
+.cs-select.on svg.lucide { transform: rotate(180deg); }
+.cs-sq { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: var(--r-lg); background: var(--bg-3) !important; border: 1px solid var(--border-2) !important; color: var(--text-2) !important; transition: background-color .12s; }
+.cs-sq:hover { background: var(--bg-4) !important; color: var(--text-1) !important; }
+.cs-plain { left: 10px; right: 50px; width: auto; max-height: 300px; margin: 0; padding: 6px; list-style: none; overflow-y: auto; scrollbar-width: thin; display: block; }
+.cs-plain li { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 10px; border-radius: var(--r-md); color: var(--text-1); font-size: var(--fs-sm); cursor: pointer; transition: background-color .1s; }
+.cs-plain li + li { margin-top: 2px; }
+.cs-plain li span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cs-plain li em { color: var(--text-3); font-style: normal; font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.cs-plain li:hover { background: var(--bg-3); }
+.cs-plain li.on { background: var(--bg-4); }
+.cs-pop.cs-under { left: 10px; right: 10px; width: auto; max-height: 470px; }   /* D: drops under the field + button, full bar width */
+
+/* list hierarchy: search band · pinned block · labelled groups split by rules · current chat marked on its edge */
+.cs-pop .cs-search { padding: 10px; border-bottom: 1px solid var(--border-2); }
+.cs-pop .cs-scroll { padding: 4px 6px 8px; }
+.cs-group + .cs-group { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-2); }
+.cs-group h4 { display: flex; align-items: center; gap: 6px; margin: 6px 10px 4px; color: var(--text-4); font: 600 11px var(--font-ui); letter-spacing: .06em; text-transform: uppercase; }
+.cs-group h4 em { margin-left: auto; color: var(--text-4); font: 500 11px var(--font-ui); font-style: normal; letter-spacing: 0; text-transform: none; }
+.cs-group.pinned { margin: 4px 0 0; padding: 4px; border-radius: var(--r-lg); background: var(--bg-2); border: 1px solid var(--border-2); }
+.cs-group.pinned h4 { margin: 4px 6px 4px; color: var(--text-3); }
+.cs-group.pinned + .cs-group { border-top: 0; margin-top: 8px; padding-top: 0; }
+.cs-group.pinned .cs-row:hover { background: var(--bg-4); }
+.cs-row { position: relative; }
+.cs-row em { color: var(--text-4); }
+.cs-row.on { background: var(--bg-4); color: var(--text-1) !important; }
+.cs-row.on::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: var(--text-1); }
+.cs-row.on em { color: var(--text-3); }
+
+/* E · tabs inside a field */
+.cs-e { gap: 8px; padding: 0 10px; }
+.cs-tabfield { flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; gap: 2px; padding: 0 2px 0 3px; border-radius: var(--r-lg);
+  background: var(--bg-2); border: 1px solid var(--border-2); transition: border-color .12s; }
+.cs-tabfield.on { border-color: var(--border-4); }
+.cs-tabfield .cs-strip { gap: 2px; mask-image: linear-gradient(90deg, #000 78%, transparent); }
+.cs-tabfield .cs-tab { height: 26px; max-width: 132px; padding: 0 2px 0 9px; font-size: var(--fs-xs); }
+.cs-tabfield .cs-tab:hover { background: var(--bg-3); }
+.cs-tabfield .cs-tab.on { background: var(--bg-4); border-color: var(--border-3); }
+.cs-more { width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: var(--r-md); color: var(--text-3) !important; transition: background-color .12s, color .12s; }
+.cs-more:hover { background: var(--bg-3) !important; color: var(--text-1) !important; }
+.cs-more svg.lucide { width: 14px !important; height: 14px !important; transition: transform .15s; }
+.cs-more[aria-expanded="true"] svg.lucide { transform: rotate(180deg); }
+.cs-e .cs-sq { width: 34px; height: 34px; }
+
+/* ── colour pass: clear layers, no white indicator ──
+   card bg-1 + border-3 · search band bg-0 · pinned block bg-2 + border-3 · rows text-2, hover bg-3,
+   current bg-4 + border-4 ring · labels text-3 with count pills · E's tab field is a recessed bg-0 well */
+.cs-pop { background: var(--menu-bg); border-color: var(--border-3); }
+.cs-pop .cs-search { background: var(--bg-0); border-bottom: 1px solid var(--border-2); border-radius: var(--r-xl) var(--r-xl) 0 0; }
+.cs-pop .cs-field { background: var(--bg-1); border-color: var(--border-3); }
+.cs-pop .cs-field:focus-within { border-color: var(--border-4); }
+.cs-group h4 { color: var(--text-3); }
+.cs-group h4 em { min-width: 18px; height: 17px; padding: 0 5px; display: inline-grid; place-items: center; border-radius: var(--r-pill); background: var(--bg-3); color: var(--text-2); }
+.cs-group.pinned { background: var(--bg-2); border-color: var(--border-3); }
+.cs-group.pinned h4 em { background: var(--bg-4); }
+.cs-row { color: var(--text-2) !important; }
+.cs-row em { color: var(--text-4); }
+.cs-row:hover { background: var(--bg-3); color: var(--text-1) !important; }
+.cs-row:hover em { color: var(--text-3); }
+.cs-row.on { background: var(--bg-4); color: var(--text-1) !important; box-shadow: inset 0 0 0 1px var(--border-4); }
+.cs-row.on::before { display: none; }
+.cs-row.on em { color: var(--text-2); }
+.cs-group.pinned .cs-row:hover { background: var(--bg-4); }
+.cs-group.pinned .cs-row.on { background: var(--bg-5); }
+
+/* E · recessed tab field */
+.cs-tabfield { background: var(--bg-0); border-color: var(--border-3); }
+.cs-tabfield.on, .cs-tabfield:hover { border-color: var(--border-4); }
+.cs-tabfield .cs-tab { color: var(--text-3); }
+.cs-tabfield .cs-tab:hover { background: var(--bg-2); color: var(--text-1); }
+.cs-tabfield .cs-tab.on { background: var(--bg-4); border-color: var(--border-4); color: var(--text-1); }
+.cs-tabfield .cs-more:hover { background: var(--bg-2) !important; }
+/* D / E square + and D field: raised controls with a firm edge */
+.cs-sq { background: var(--bg-3) !important; border-color: var(--border-3) !important; }
+.cs-sq:hover { background: var(--bg-4) !important; border-color: var(--border-4) !important; }
+.cs-select { border-color: var(--border-3) !important; }
+
+/* ── colour pass 2: the chat column is bg-0, so the list floats two steps above it ──
+   card bg-2 + border-4 + deep shadow · search band bg-1 · pinned block bg-3 · rows hover bg-4 · current bg-5 + border-4 ring
+   E's tab field bg-1 (one step up from the column) with an active tab at bg-4 */
+.cs-pop { background: var(--bg-2); border-color: var(--border-4); box-shadow: 0 0 0 1px rgb(0 0 0 / .45), 0 28px 64px rgb(0 0 0 / .7); }
+.cs-pop .cs-search { background: var(--bg-1); border-bottom-color: var(--border-3); }
+.cs-pop .cs-field { background: var(--bg-inset); border-color: var(--border-3); }
+.cs-group + .cs-group { border-top-color: var(--border-3); }
+.cs-group h4 { color: var(--text-3); }
+.cs-group h4 em { background: var(--bg-4); color: var(--text-2); }
+.cs-group.pinned { background: var(--bg-3); border-color: var(--border-4); }
+.cs-group.pinned h4 em { background: var(--bg-5); }
+.cs-row em { color: var(--text-3); }
+.cs-row:hover { background: var(--bg-4); }
+.cs-row.on { background: var(--bg-5); box-shadow: inset 0 0 0 1px var(--border-4); }
+.cs-group.pinned .cs-row:hover { background: var(--bg-5); }
+.cs-group.pinned .cs-row.on { background: var(--bg-6); }
+.cs-tabfield { background: var(--bg-1); border-color: var(--border-3); }
+.cs-tabfield .cs-tab:hover { background: var(--bg-3); }
+.cs-tabfield .cs-tab.on { background: var(--bg-4); border-color: var(--border-4); }
+.cs-tabfield .cs-more:hover { background: var(--bg-3) !important; }

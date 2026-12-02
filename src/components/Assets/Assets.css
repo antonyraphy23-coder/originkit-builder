@@ -44,3 +44,6 @@
 .as-new { position: absolute; top: 5px; left: 5px; height: 18px; padding: 0 6px; display: inline-flex; align-items: center; border-radius: var(--r-pill);
   background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-fg); font-size: 10.5px; }
 .as-empty { margin-top: 20px; text-align: center; color: var(--text-3); }
+
+/* no assets yet */
+.as-none { display: grid; place-items: center; padding: 28px 12px 20px; }

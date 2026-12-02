@@ -68,7 +68,7 @@
 .am-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
 .am-chips:empty { display: none; }
 .am-chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 4px 0 8px; border-radius: var(--r-pill);
-  background: #F4EEE6; border: 1px solid #EADFD0; color: #3A3A3A; font: 13px var(--font-ui); }
+  background: #F4EEE6; border: 1px solid #EADFD0; color: #3A3A3C; font: 13px var(--font-ui); }
 .am-chip svg { width: 13px; height: 13px; flex: none; }
 .am-chip button { width: 18px; height: 18px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; padding: 0; }
 .am-chip button:hover { background: rgb(0 0 0 / .08); }
@@ -77,3 +77,6 @@
 
 /* Let the menu float above the projects sheet */
 .hero:has(.am) { z-index: 2; }
+
+/* rows never touch */
+.am-item + .am-item, .am-opt + .am-opt { margin-top: 2px; }

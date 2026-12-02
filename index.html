@@ -6,8 +6,12 @@
     <link rel="icon" href="/assets/logo.svg" />
     <title>OriginKit</title>
     <script>
-      // Dark by default; ?theme=light for light. Set before paint so there's no flash.
-      if (new URLSearchParams(location.search).get('theme') !== 'light') document.documentElement.dataset.theme = 'dark';
+      // Dark by default; ?theme=light for light; ?theme=framer / ?theme=inflight are dark with that app's colours and type. Set before paint so there's no flash.
+      // An explicit ?theme= wins; otherwise the theme picked in Settings → Appearance (saved in localStorage).
+      var t = new URLSearchParams(location.search).get('theme');
+      if (!t) { try { t = localStorage.getItem('ok-theme'); } catch (e) {} }
+      if (t !== 'light') document.documentElement.dataset.theme = 'dark';
+      if (t === 'framer' || t === 'inflight') document.documentElement.dataset.palette = t;
     </script>
   </head>
   <body>

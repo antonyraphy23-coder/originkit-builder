@@ -3,7 +3,7 @@
 // <AttachChips attached onRemove /> — chips for what's attached, rendered by the prompt above its .bar.
 // On/off toggles live on the full Plugins & skills page (sidebar). on('attach:skills') opens the menu at Skills.
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronRight, File, Plug, Plus, Search, Shapes, Upload, X } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, File, Paperclip, Plug, Search, Shapes, Upload, X } from 'lucide-react';
 import { on } from '../../lib/bus.js';
 import { PLUGINS, SKILLS, manage, useExt } from '../PluginsSkills/store.js';
 import BrandMark from '../PluginsSkills/BrandMark.jsx';
@@ -85,7 +85,7 @@ export default function AttachMenu({ attached, onAdd }) {
   return (
     <>
       <button ref={plus} className="btn icon" aria-label="Attach" title="Add files, skills and plugins" aria-haspopup="menu" aria-expanded={open}
-        onClick={() => show(!open)}><Plus /></button>
+        onClick={() => show(!open)}><Paperclip /></button>
       {open && (
         <div ref={menu} className="am" role="menu" aria-label="Add to message" tabIndex={-1} onKeyDown={arrows}>
           <div className="am-group">Attach</div>

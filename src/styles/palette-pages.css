@@ -1,0 +1,16 @@
+/* Log in, Log in — split and Splash set their dark greys directly (theme-dark.css / page CSS). Under a colour variant
+   (?theme=framer | inflight) map them onto that variant's token steps so every screen follows the chosen theme. */
+html:is([data-palette="framer"], [data-palette="inflight"]) .page.page-login { background: var(--bg-0); }
+html:is([data-palette="framer"], [data-palette="inflight"]) .page-login .panel { background: var(--bg-1); box-shadow: 0 0 0 1px var(--border-2); }
+html:is([data-palette="framer"], [data-palette="inflight"]) .page-login .panel .btn.secondary { background: var(--bg-3); box-shadow: inset 0 0 0 1px var(--border-3); }
+html:is([data-palette="framer"], [data-palette="inflight"]) .page-login .panel .btn.secondary:hover { background: var(--bg-4); }
+
+html:is([data-palette="framer"], [data-palette="inflight"]) .page.page-login-split {
+  --shell: var(--bg-0); --raised: var(--bg-2); --control: var(--bg-3); --line: var(--border-3); --line-soft: var(--border-2);
+  --fg: var(--text-1); --fg-2: var(--text-2); --fg-3: var(--text-3);
+}
+html:is([data-palette="framer"], [data-palette="inflight"]) .page-login-split .input { background: var(--bg-2); }
+html:is([data-palette="framer"], [data-palette="inflight"]) .page-login-split .btn.secondary:hover { background: var(--bg-4); }
+html:is([data-palette="framer"], [data-palette="inflight"]) .page-login-split .fire { background: var(--bg-1); border-color: var(--border-2); }
+
+html:is([data-palette="framer"], [data-palette="inflight"]) .page.page-splash { background: var(--bg-1); }

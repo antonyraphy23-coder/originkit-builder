@@ -1,13 +1,13 @@
-// Settings window (Account · Usage) + agent usage:
-//   <SettingsHost />  render once per page; opens on emit('settings:open', 'account'|'usage') or ?settings=usage|account
+// Settings window (Account · Usage · Appearance) + agent usage:
+//   <SettingsHost />  render once per page; opens on emit('settings:open', 'account'|'usage'|'appearance') or ?settings=<section>
 //   <HelpButton />    the ? icon button with the Help & feedback menu (sits in the account row .me-row)
 //   <UsageChip />     near-limit chip above the prompt when a session is ≥ WARN % used (?usage=85 forces it)
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { X, User, Gauge, ArrowUpRight, CircleHelp, BookOpenText, Sparkles, Keyboard, Bug, MessageCircle } from 'lucide-react';
+import { X, User, Gauge, Palette, ArrowUpRight, CircleHelp, BookOpenText, Sparkles, Keyboard, Bug, MessageCircle } from 'lucide-react';
 import { on, emit } from '../../lib/bus.js';
-import { withTheme } from '../../lib/theme.js';
+import { withTheme, theme } from '../../lib/theme.js';
 import { AGENTS, WARN } from '../../data/agents.js';
 import { LOGOS } from '../../data/logos.js';
 import './Settings.css';
@@ -17,7 +17,7 @@ const Mark = ({ id }) => LOGOS[id]
 const Bar = ({ pct }) => (
   <span className={`su-bar${pct >= WARN ? ' warn' : ''}`} role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={pct}><span style={{ width: `${pct}%` }} /></span>
 );
-const SECTIONS = [['account', User, 'Account'], ['usage', Gauge, 'Usage']];
+const SECTIONS = [['account', User, 'Account'], ['usage', Gauge, 'Usage'], ['appearance', Palette, 'Appearance']];
 
 const SHADES = ['var(--text-1)', 'var(--text-3)', 'var(--bg-6)'];   // per-model segments, brightest first
 
@@ -40,8 +40,46 @@ function Usage() {
   </>;
 }
 
+// Theme variants of the dark UI. Each card previews its own colours; picking one saves it (localStorage 'ok-theme')
+// and reloads, so it's set on <html> before paint and remembered across visits. An explicit ?theme= still wins. ponytail: Framer and Inflight are experiments until the user decides.
+const THEMES = [
+  { id: 'originkit', name: 'OriginKit', bg: '#131314', panel: '#1E1E1F', block: '#29292B', line: '#303032', accent: '#FD3801' },
+  { id: 'framer', font: 'Inter', name: 'Framer', bg: '#000000', panel: '#0B0B0B', block: '#1C1C1C', line: '#222222', accent: '#0099FF' },
+  { id: 'inflight', font: 'Inter', name: 'Inflight', bg: '#1D1D1F', panel: '#060708', block: '#1E1E1E', line: '#1C1C1E', accent: '#5B9BF7' },
+];
+function Appearance() {
+  const q = theme();
+  const current = THEMES.some(t => t.id === q) ? q : 'originkit';
+  const pick = id => {
+    if (id === current) return;
+    try { id === 'originkit' ? localStorage.removeItem('ok-theme') : localStorage.setItem('ok-theme', id); } catch {}   // remembered across visits
+    const u = new URL(location.href);
+    u.searchParams.delete('theme');   // the saved choice applies everywhere; no need to carry it in the address
+    u.searchParams.set('settings', 'appearance');   // reopen here after the reload
+    location.assign(u.pathname + u.search + u.hash);
+  };
+  return <>
+    <div className="su-k">Theme</div>
+    <div className="su-themes" role="radiogroup" aria-label="Theme">
+      {THEMES.map(t => (
+        <button key={t.id} role="radio" aria-checked={t.id === current} className="su-tcard" onClick={() => pick(t.id)}>
+          <span className="su-tprev" style={{ background: t.bg, borderColor: t.line }} aria-hidden="true">
+            <span className="su-tside"><i /><i style={{ '--dot': t.accent }} /><i /><i /></span>
+            <span className="su-tpanel" style={{ background: t.panel, borderColor: t.line }}>
+              <b style={{ fontFamily: t.font ? `'${t.font}', sans-serif` : undefined }}>Aa</b><span className="su-tblocks"><i style={{ background: t.block }} /><i style={{ background: t.block }} /></span>
+              <span className="su-tbar" style={{ background: t.block }}><i style={{ background: t.accent }} /></span>
+            </span>
+          </span>
+          <span className="su-tname">{t.name}</span>
+        </button>
+      ))}
+    </div>
+  </>;
+}
+
 function Body({ section }) {
   if (section === 'usage') return <Usage />;
+  if (section === 'appearance') return <Appearance />;
   return <>
     <div className="su-row"><img className="su-av" src="/assets/avatar.png" alt="" /><div><b>My account</b><span>Signed in</span></div><Link className="su-btn" to={withTheme('/login')}>Log out</Link></div>
     <div className="su-k">Connected agents</div>

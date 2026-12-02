@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, ArrowDownUp, ChevronDown, LayoutGrid, List } from 'lucide-react';
 import TabBar from '../../components/TabBar/TabBar.jsx';
-import Sidebar, { PromptTray, callPrompt, isMac } from '../../components/Sidebar/Sidebar.jsx';
+import Sidebar, { PromptTray, callPrompt, isMac, useSidebar } from '../../components/Sidebar/Sidebar.jsx';
 import FlameBackground from '../../components/FlameBackground/FlameBackground.jsx';
 import ProjectCard from '../../components/ProjectCard/ProjectCard.jsx';
 import { SettingsHost, UsageChip } from '../../components/Settings/Settings.jsx';
@@ -20,6 +20,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const flow = new URLSearchParams(location.search).get('scroll') === 'flow';
 
 export default function HomeProjectsPage() {
+  const sb = useSidebar();   // collapsible sidebar (⌘.)
   const navigate = useNavigate();
   const main = useRef(null), hero = useRef(null), grid = useRef(null), search = useRef(null);
   const [parked, setParked] = useState(false);
@@ -94,9 +95,9 @@ export default function HomeProjectsPage() {
   };
 
   return (
-    <div className="page page-home-projects has-tabs" data-ext-variant="page" data-scroll={flow ? 'flow' : undefined}>
-      <TabBar />
-      <Sidebar onNewProject={newProject} onSearch={goToSearch} onViewAll={viewAll} viewAllActive={parked} />
+    <div className={`page page-home-projects has-tabs${sb.cls}`} data-ext-variant="page" data-scroll={flow ? 'flow' : undefined}>
+      <TabBar sidebar={sb} />
+      <Sidebar collapsed={sb.collapsed} onNewProject={newProject} onSearch={goToSearch} onViewAll={viewAll} viewAllActive={parked} />
       <main className="main" ref={main}>
         <section className="hero" ref={hero}>
           <FlameBackground />

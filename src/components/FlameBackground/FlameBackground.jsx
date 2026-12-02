@@ -28,7 +28,7 @@ const FLARE_MS = 1600;
 const FLARE = 0.22;   // how far the flames surge on send
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + 0.5) / 16);
 const rgb = hexes => hexes.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
-const PALETTE_DARK = rgb(['#0A0A0A', '#8A1A04', '#E8440C', '#FF8E1A', '#FFCF55']);
+const PALETTE_DARK = rgb(['#0A0A0B', '#8A1A04', '#E8440C', '#FF8E1A', '#FFCF55']);
 const PALETTE_LIGHT = rgb(['#F7F0E6', '#FFB52E', '#FF7A0A', '#E8330A', '#6A0A02']);
 
 // Flame bodies in container-relative units: x, y, radius x, radius y, strength
@@ -139,7 +139,7 @@ export default function FlameBackground({ className = '' }) {
 
     const fire = () => { flareAt = performance.now(); start(); };
     const box = canvas.parentElement;
-    const onClick = e => { if (e.target.closest('.btn.send')) fire(); };
+    const onClick = e => { if (e.target.closest('.btn.send:not(.is-voice)')) fire(); };   // the round Voice button (empty prompt) doesn't flare
     const onKey = e => { if (e.key === 'Enter' && !e.shiftKey && e.target.matches('.prompt textarea')) fire(); };
     box.addEventListener('click', onClick);
     box.addEventListener('keydown', onKey);

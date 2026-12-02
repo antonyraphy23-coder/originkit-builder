@@ -3,13 +3,13 @@
    Surface values sampled from Replit's dark UI (cool, slightly blue-grey).
    Rule of thumb (from Replit): each layer sits exactly one step above what it's on;
    borders separate, text tiers carry hierarchy, color only means something. */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap');
 
 :root {
   /* Surfaces — back to front */
   --bg-0: #131314;      /* shell: sidebar, tab bar */
   --bg-1: #1E1E1F;      /* main panels: projects sheet */
-  --bg-2: #242525;      /* raised: project cards, prompt, banners */
+  --bg-2: #242426;      /* raised: project cards, prompt, banners, layers card, popovers (same cool hue as the other steps) */
   --bg-3: #29292B;      /* interactive: buttons, sidebar cards, selected nav, active tab */
   --bg-4: #2F2F31;      /* hover on interactive items; controls on overlays */
   --bg-5: #363638;      /* controls sitting on an overlay (buttons, tiles in menus) */
@@ -65,16 +65,70 @@
   --danger-fg:  #F0716B;  --danger-bg:  rgb(240 113 107 / .14); --danger-border:  rgb(240 113 107 / .28);
   --neutral-fg: var(--text-2); --neutral-bg: var(--bg-3); --neutral-border: var(--border-2);
 
+  /* Fields — inputs, selects, search boxes and joined condition rows. A field is RECESSED into the deepest well
+     (bg-inset) whatever it sits on — cards, menus, popovers, side panels, toolbars — never a button grey. Its edge does
+     the work: border-2 at rest → border-3 on hover → border-4 on focus. Segments inside one field split with --field-border.
+     Buttons are not fields: they keep the control steps (bg-3 on panels, bg-5 on overlays). */
+  --field-bg: var(--bg-inset);
+  --field-bg-panel: var(--bg-inset);
+  --field-border: var(--border-2);
+  --field-border-hover: var(--border-3);
+  --field-border-focus: var(--border-4);
+  --field-placeholder: var(--text-3);
+
+  /* Menus, selects and lists — three layers that must read apart (dark card → raised trigger → floating list):
+       menu card (toolbar menus over content)  → --menu-bg (bg-1), border-3, deep shadow; rows hover bg-3, selected bg-4
+       select trigger (opens a list)           → --select-bg (bg-4) + border-3, hover bg-5 — it's a control, not a text field
+       opened list (dropdown of a select)      → --list-bg (bg-3) + border-4 + shadow; rows hover bg-5, selected bg-6 */
+  --menu-bg: var(--bg-1);
+  --select-bg: var(--bg-4); --select-bg-hover: var(--bg-5); --select-border: var(--border-3);
+  --list-bg: var(--bg-3); --list-border: var(--border-4); --list-row-hover: var(--bg-5); --list-row-selected: var(--bg-6);
+
+  /* Code — syntax colours for the Code view: soft, low-saturation, so code reads as text first and colour only hints at kind. */
+  --code-text: var(--text-2);
+  --code-kw: #B4A2EE;     /* keywords, JSON keys, CSS variables */
+  --code-str: #A3C995;    /* strings */
+  --code-tag: #8DB4E8;    /* JSX / HTML tags */
+  --code-num: #DDB06E;    /* numbers, colours, units */
+  --code-cm: var(--text-4);   /* comments */
+  --code-line: var(--text-4); /* line numbers */
+
+  /* Data viz — charts are greyscale: one ink ramp from white to near-black, same cool hue as the surfaces.
+     Brightest = most / selected, darkest = least / empty. Status colours only on up/down badges.
+       ink 1 → 6: lines and top values → strongest fills → mid → low → faint → empty cells and base dots
+     Bands, grid and area sit just above the panel so they read as structure, not data. */
+  --viz-1: #F2F2F3;     /* line, selected bar, top value, nodes */
+  --viz-2: #C6C6C9;     /* high */
+  --viz-3: #9A9B9F;     /* mid-high */
+  --viz-4: #6E6F73;     /* mid; trend lines */
+  --viz-5: #4B4B4F;     /* low */
+  --viz-6: #333336;     /* empty cells, base map dots, tracks */
+  --viz-grid: var(--border-1);              /* gridlines */
+  --viz-band: #222224;                      /* weekend / range bands on a bg-1 panel */
+  --viz-area: rgb(242 242 243 / .12);       /* fill under a line (fades to 0) */
+  --viz-well: var(--bg-inset);              /* recessed chart backdrop (map) */
+  --viz-up: var(--success-fg);  --viz-up-bg: var(--success-bg);
+  --viz-down: var(--danger-fg); --viz-down-bg: var(--danger-bg);
+
+  /* Motion — panels (sidebar, layers) glide open and closed: width animates, neighbours slide along, labels fade.
+     One curve for every panel so they all feel the same: fast start, long soft landing. */
+  --ease-panel: cubic-bezier(.32, .72, 0, 1);
+  --dur-panel: 320ms;
+
   /* Spacing — 4px scale. Gaps and padding use these steps */
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px;  --space-4: 16px;  --space-5: 20px;
   --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
 
   /* Shape */
-  --r-sm: 4px;  --r-md: 6px;  --r-lg: 8px;  --r-xl: 12px;  --r-2xl: 14px;  --r-pill: 999px;
+  /* soft corners across the product (2026-11-30): chips 8 · controls 10 · fields / rows 12 · cards / menus 16 · dialogs 18 */
+  --r-sm: 8px;  --r-md: 10px;  --r-lg: 12px;  --r-xl: 16px;  --r-2xl: 18px;  --r-pill: 999px;
 
   /* Type */
-  --font-ui: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-ui);   /* one family everywhere: headings use Plex at 600 */
+  /* Inter everywhere (default since 2026-12-01, was IBM Plex Sans), with Framer's character alternates and slightly tight tracking — see base.css body */
+  --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-ui);   /* one family everywhere: headings use Inter at 600 */
+  --font-features: 'cv01', 'cv05', 'cv09', 'cv11', 'ss03', 'ss07';
+  --tracking-ui: -0.01em;
   --fs-xs: 12px;  --fs-sm: 13.5px;  --fs-md: 15px;  --fs-lg: 16px;  --fs-xl: 22px;  --fs-2xl: 34px;
 }
 
@@ -92,3 +146,6 @@
   --btn-secondary-bg-hover: var(--bg-4);
   --row-hover: var(--bg-4);   /* two steps above the overlay, never one */
 }
+
+/* Reduced motion: panels snap instead of gliding */
+@media (prefers-reduced-motion: reduce) { :root { --dur-panel: 0ms; } }

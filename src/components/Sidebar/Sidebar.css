@@ -4,12 +4,12 @@
    body → & (the .page root). Only what differs per home lives in the page's own CSS. */
 :where(.page-home, .page-home-projects) {
   --side: var(--bg-0);
-  --row: #262626;
+  --row: #262628;
   --line: var(--border-2);
   --fg: #F4F4F4;
   --fg-2: #BDBDBD;
   --fg-3: #8A8A8A;
-  --ink: #1D1D1D;
+  --ink: #1D1D1F;
   --blue: #4F7CF0;
   --pink: #EE7BE0;
   --flame-1: #FD3801;
@@ -30,26 +30,26 @@
   & :where(button, a) { cursor: pointer; }
   & svg.lucide { width: 16px; height: 16px; stroke-width: 1.75; flex: none; }
 
-  /* Sidebar — Replit-style: near-black shell, IBM Plex Sans, pill controls, inset main panel */
+  /* Sidebar — Replit-style: near-black shell, Inter, pill controls, inset main panel */
   & .side {
     display: flex; flex-direction: column; gap: 2px; padding: 12px 6px 8px; overflow-y: auto;
-    font: 15px/1.3 'IBM Plex Sans', var(--font); color: var(--text-2);
+    font: 15px/1.3 var(--font); color: var(--text-2);
   }
   & .side svg.lucide { width: 17px; height: 17px; stroke-width: 1.6; color: var(--text-2); }
   & .top-row { display: flex; align-items: center; gap: 8px; padding: 0 4px 0 8px; margin-bottom: 10px; }
   & .top-row > img { width: 18px; height: 18px; }
   & .av { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none;
     font: 600 11px var(--font); color: #fff; background: linear-gradient(135deg, var(--flame-1), var(--flame-2)); }
-  & .icon-btn { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; }
+  & .icon-btn { width: 32px; height: 32px; border-radius: var(--r-md); display: grid; place-items: center; }
   & .icon-btn:hover { background: var(--bg-4); }
-  & .split { display: flex; height: 34px; border-radius: 6px; background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-border); margin-bottom: 10px; }   /* no overflow: hidden, the New project menu drops out below */
+  & .split { display: flex; height: 34px; border-radius: var(--r-md); background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-border); margin-bottom: 10px; }   /* no overflow: hidden, the New project menu drops out below */
   & .split button { display: flex; align-items: center; gap: 8px; color: var(--btn-primary-fg); font-size: 15px; }
   & .split button:hover { background: var(--btn-primary-bg-hover); }
   & .split .main-act { flex: 1; padding: 0 10px; }
   & .split .main-act svg.lucide { fill: var(--btn-primary-fg); color: var(--btn-primary-bg); stroke-width: 2; }
   & .split .more { width: 40px; justify-content: center; border-left: 1px solid var(--btn-primary-divider); }
-  & .nav { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 12px; border-radius: 6px; color: var(--text-2); }
-  & .nav:hover { background: var(--bg-2); }
+  & .nav { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 12px; border-radius: var(--r-md); color: var(--text-3); transition: background-color .12s, color .12s; }   /* not the current page: quieter, like Pages */
+  & .nav:hover { background: var(--bg-2); color: var(--text-1); }
   & .nav.active { background: var(--bg-3); color: var(--text-1); }
   & .me-row { display: flex; align-items: center; gap: 8px; height: 38px; margin-top: 8px; padding: 0 4px 0 6px; border-radius: 999px; background: var(--bg-3); border: 1px solid transparent; }
   & .me-row .icon-btn { margin-left: auto; width: 28px; height: 28px; border-radius: 999px; }
@@ -66,27 +66,27 @@
   & h1 { margin-top: 220px; font-size: 30px; font-weight: 600; letter-spacing: -1.5px; }
 
   & .prompt {
-    width: min(660px, calc(100% - 48px)); margin-top: 28px; padding: 18px 16px 12px 20px;
-    background: #222; border: 1px solid #3A3A3A; border-radius: 22px;
+    width: min(660px, calc(100% - 48px)); margin-top: 28px; padding: 14px;   /* even inset (see Prompt.css) */
+    background: #222224; border: 1px solid #3A3A3C; border-radius: 22px;
     box-shadow: 0 20px 50px rgb(0 0 0 / .35);
   }
-  & .prompt textarea { width: 100%; height: 32px; resize: none; outline: none; font-size: 15px; }
+  & .prompt textarea { width: 100%; height: 52px; padding: 4px 8px 0; resize: none; outline: none; font-size: 15px; }
   & .prompt textarea::placeholder { color: var(--fg-3); }
-  & .bar { display: flex; align-items: center; gap: 6px; }
+  & .bar { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
   & .bar .spacer { flex: 1; }
   & .btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 999px; color: var(--fg); }
-  & .btn:hover { background: #2E2E2E; }
+  & .btn:hover { background: #2E2E30; }
   & .btn.icon { width: 32px; padding: 0; justify-content: center; }
   & .btn.send { background: var(--fg); color: var(--ink); }
   & .btn.send:hover { background: #fff; }
   & .btn svg.lucide.sm { width: 14px; height: 14px; }
 
   /* Light-surface controls on the cream canvas */
-  & h1 { color: #141414; font-size: 34px; }
+  & h1 { color: #141415; font-size: 34px; }
   & .prompt { background: #fff; border-color: #EADFD0; color: var(--ink); box-shadow: 0 20px 50px rgb(120 50 10 / .12); }
-  & .prompt .btn { color: #3A3A3A; }
+  & .prompt .btn { color: #3A3A3C; }
   & .prompt .btn:hover { background: #F4EEE6; }
-  & .prompt .btn.send { background: #141414; color: #fff; }
+  & .prompt .btn.send { background: #141415; color: #fff; }
 
   /* pin layout so elements injected by browser extensions cannot shift the grid */
   &.page { grid-template-rows: 100%; }
@@ -96,13 +96,13 @@
   /* Replit-style shell: main sits as a rounded panel inset from the sidebar */
   &.page > .main { margin: 8px 8px 8px 0; border-radius: 12px; border: 1px solid var(--border-2); }
 
-  & img.av { object-fit: cover; object-position: 62% 38%; background: #333; }
+  & img.av { object-fit: cover; object-position: 62% 38%; background: #333335; }
 
   /* Onlook structure in Replit styling */
   & .top-row { padding: 2px 8px; margin-bottom: 14px; }
-  & .top-row .word { font: 500 16px 'IBM Plex Sans', var(--font); color: #F2F2F2; letter-spacing: -0.01em; }
+  & .top-row .word { font: 500 16px var(--font); color: #F2F2F2; letter-spacing: -0.01em; }
   & .beta { margin-left: auto; height: 22px; padding: 0 9px; border-radius: 999px; display: grid; place-items: center;
-    font-size: 12px; color: #CFCFCF; background: #1F1F1F; border: 1px solid #2E2E2E; }
+    font-size: 12px; color: #CFCFCF; background: #1F1F21; border: 1px solid #2E2E30; }
   & button.nav { font: inherit; width: 100%; text-align: left; background: none; }
   & .group { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; }
   & .label { font-size: 13px; color: #8F8F8F; padding: 4px 12px 6px; }
@@ -126,26 +126,26 @@
   &.page > .main { grid-area: 2 / 2; margin-top: 0; margin-bottom: 0; }   /* the status bar sits right under the panel, as in the draft */
   &.page > .statusbar.statusbar { grid-area: 3 / 2 / 4 / 3; padding: 0 8px 0 0; }   /* lines up with the main panel edges */
   & .tabbar { display: flex; padding: 0 12px 0 17px; background: var(--side);   /* alignment + gap come from TabBar.css (stretch, 0) */
-    font: 15px 'IBM Plex Sans', var(--font); color: #8A8A8A; }
-  & .tb-btn { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; color: var(--text-4); }
+    font: 15px var(--font); color: #8A8A8A; }
+  & .tb-btn { width: 26px; height: 26px; border-radius: var(--r-md); display: grid; place-items: center; color: var(--text-4); }
   & .tb-btn:hover { background: var(--bg-2); color: var(--text-2); }
   & .tb-btn svg.lucide { width: 15px; height: 15px; stroke-width: 1.6; }
   & .tb-btn:last-child svg.lucide { width: 17px; height: 17px; }
-  & .tab { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 6px; color: var(--text-2); }
+  & .tab { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: var(--r-md); color: var(--text-2); }
   & .tab.active { background: var(--bg-3); color: var(--text-1); }
   & .tab:hover { color: var(--text-2); }
   & .tab .dot { width: 6px; height: 6px; border-radius: 50%; background: #3F7D4A; }
 
   /* Letter tiles for projects */
   & .tile { width: 18px; height: 18px; flex: none; display: grid; place-items: center; border-radius: 4px;
-    font: 500 10.5px 'IBM Plex Sans', var(--font); color: #BDBDBD; background: #262626; border: 1px solid #333; }
-  & .nav:hover .tile { color: #F2F2F2; border-color: #3C3C3C; }
+    font: 500 10.5px var(--font); color: #BDBDBD; background: #262628; border: 1px solid #333335; }
+  & .nav:hover .tile { color: #F2F2F2; border-color: #3C3C3E; }
 
   /* "New project" hands focus to the prompt with a short glow */
   & .prompt.called { animation: prompt-call .9s ease-out; }
   @media (prefers-reduced-motion: reduce) { & .prompt.called { animation: none; } }
 
-  & a.nav { text-decoration: none; color: inherit; }
+  & a.nav { text-decoration: none; }
 
   /* Replit split New button, on the Onlook spacing rhythm */
   & .split { height: 34px; margin-bottom: 4px; }
@@ -159,7 +159,7 @@
 
   /* Audit fixes (elevation rule): every hover steps clearly above what it sits on */
   & .me-row .icon-btn:hover { background: var(--bg-5); }       /* gear on the bg-3 account row */
-  & .prompt .btn.send:hover { background: #2A2A2A; }           /* light hero: stay dark so the white arrow stays visible */
+  & .prompt .btn.send:hover { background: #2A2A2C; }           /* light hero: stay dark so the white arrow stays visible */
   [data-theme="dark"] & .main .prompt .btn.send:hover { background: var(--action-bg-hover); }
 
   /* Keep the layout safe from elements a browser or extension injects into the page root:
@@ -176,6 +176,29 @@
   & .me-row .icon-btn + .icon-btn { margin-left: 0; }
 
   & .side button.nav:hover { background: var(--bg-2); color: var(--text-1); }   /* buttons in the nav get the same hover as links */
+
+  /* Collapsible sidebar (useSidebar in Sidebar.jsx): the grid column glides 284 ↔ 64px, the main panel and tab bar slide along.
+     Rows keep their open width and are clipped, so nothing re-wraps mid-glide; labels fade, icons land centred on x = 32px. */
+  &.page { transition: grid-template-columns var(--dur-panel) var(--ease-panel); }
+  &.page.side-collapsed { grid-template-columns: 64px 1fr; }
+  & .side { overflow-x: hidden; transition: padding var(--dur-panel) var(--ease-panel); }
+  & .side > :where(.top-row, .group, .gs, .version) { min-width: 236px; }
+  & .side .nav { white-space: nowrap; overflow: hidden; transition: color .18s ease, background-color .15s; }
+  & .side :where(.top-row .word, .top-row .beta, .label, .version, .gs) { transition: opacity .18s ease, visibility 0s; }
+  & .split, & .me-row { transition: width var(--dur-panel) var(--ease-panel), padding var(--dur-panel) var(--ease-panel); }
+  & .top-row { transition: padding var(--dur-panel) var(--ease-panel); }
+  &.side-collapsed .side { padding-left: 14px; padding-right: 14px; }
+  &.side-collapsed .top-row { padding-left: 9px; }
+  &.side-collapsed .side .nav { color: transparent; }   /* icons keep their own colour (svg + tile set it) */
+  &.side-collapsed .side .nav:hover { color: transparent; }
+  &.side-collapsed .side .nav kbd { visibility: hidden; }
+  &.side-collapsed .side :where(.top-row .word, .top-row .beta, .label, .version, .gs) { opacity: 0; visibility: hidden; transition: opacity .12s ease, visibility 0s .12s; }
+  &.side-collapsed .split { width: 36px; overflow: hidden; }
+  &.side-collapsed .split .main-act { padding-left: 8px; color: transparent; white-space: nowrap; }
+  &.side-collapsed .split .more { visibility: hidden; }
+  &.side-collapsed .me-row { width: 36px; padding-left: 5px; overflow: hidden; white-space: nowrap; color: transparent; }
+  &.side-collapsed .me-row .icon-btn { visibility: hidden; }
+  & .tb-side[aria-expanded="false"] { color: var(--text-2); }
 }
 
 @keyframes prompt-call {
@@ -185,17 +208,22 @@
 
 /* ---- Prompt tray (port of components/prompt-tray.css; dark colours in src/styles/theme-dark.css) ---- */
 /* Prompt tray: a frosted glass tray holds the prompt, quick-start buttons sit underneath as quiet text buttons */
-.prompt-tray { width: min(700px, calc(100% - 48px)); margin-top: 28px; padding: 10px; border-radius: 30px;
+.prompt-tray { width: min(700px, calc(100% - 48px)); margin-top: 28px; padding: 6px; border-radius: 26px;   /* tight, even margin round the prompt */
   background: rgb(255 255 255 / .32); border: 1px solid rgb(255 255 255 / .7); backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 18px 50px rgb(120 50 10 / .16); }
 .prompt-tray .prompt { width: 100%; margin-top: 0; box-shadow: 0 2px 8px rgb(120 50 10 / .08); }
-.quick { display: flex; justify-content: flex-start; gap: 2px; margin-top: 8px; padding: 0 2px 2px; }
+.quick { display: flex; justify-content: center; gap: 2px; margin-top: 4px; padding: 0 2px; }   /* quick buttons sit close under the prompt, same margin to the tray edge */
 .quick-btn { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border: 0; border-radius: 10px; cursor: pointer;
   background: none; color: #4A3F33; font: 500 13.5px/1 var(--font-ui); text-decoration: none; white-space: nowrap; transition: background .15s, color .15s; }
-.quick-btn:hover { background: rgb(20 20 20 / .06); color: #141414; }
+.quick-btn:hover { background: rgb(20 20 20 / .06); color: #141415; }
 .quick-btn svg, .quick-btn svg.lucide { width: 16px; height: 16px; flex: none; color: #8A7A66; }
 .quick-btn svg:not(.lucide) { fill: currentColor; }
-.quick-btn:hover svg { color: #141414; }
+.quick-btn:hover svg { color: #141415; }
 
 /* The prompt's menus (model picker, + menu) must sit above everything that follows the prompt */
 .prompt-tray .prompt { position: relative; z-index: 2; }
 .prompt-tray .am, .prompt-tray .am-sub, .prompt-tray .picker { box-shadow: 0 24px 60px rgb(0 0 0 / .45), 0 2px 8px rgb(0 0 0 / .25); }
+
+/* rows never touch: 2px between nav rows so hover and the active row read as separate fills */
+:where(.page-home, .page-home-projects) .group .nav + .nav,
+:where(.page-home, .page-home-projects) .side > .nav + .nav,
+:where(.page-home, .page-home-projects) .split + .nav { margin-top: 2px; }

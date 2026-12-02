@@ -1,14 +1,16 @@
 // Tab bar: Back / Forward, Home, open tabs (close ×, rename on double-click / F2, hover preview), the "+" menu
 // (Reopen last project ⇧⌘T · New blank draft ⌘T · Open a project… ⌘O) and the page's actions on the right.
 // <TabBar current={{ name, href, thumb?, edited? }} actions={…} /> — current is omitted on the homes.
+// Each tab shows its agent's state before the name (PixelStatus): working · needs approval · done · failed (tabs.setStatus).
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, House, Plus, X, History, SquarePen, FolderOpen } from 'lucide-react';
+import { ChevronLeft, ChevronRight, House, Plus, X, History, SquarePen, FolderOpen, PanelLeft } from 'lucide-react';
 import { tabs, useOpenTabs } from '../../lib/tabs.js';
 import { withTheme } from '../../lib/theme.js';
 import { emit } from '../../lib/bus.js';
 import { PROJECTS, isNewUser } from '../../data/projects.js';
 import ProjectSwitcher from '../ProjectSwitcher/ProjectSwitcher.jsx';
+import PixelStatus, { STATUS_TEXT } from '../PixelStatus/PixelStatus.jsx';
 import './TabBar.css';
 
 const mac = /Mac|iPhone|iPad/.test(navigator.platform), mod = mac ? '⌘' : 'Ctrl+', shift = mac ? '⇧' : 'Shift+';
@@ -21,7 +23,7 @@ function normalize(path) {
 const cssThumb = t => !t ? '' : t.startsWith('url(') ? t : `url("${t}")`;
 const editedText = e => !e ? 'Edited just now' : /^Edited/.test(e) ? e : `Edited ${e}`;
 
-export default function TabBar({ current, actions }) {
+export default function TabBar({ current, actions, sidebar }) {   // sidebar: useSidebar() from the homes → adds the Sidebar toggle
   const loc = useLocation(), navigate = useNavigate();
   const params = new URLSearchParams(loc.search);
   const newUser = isNewUser() || loc.pathname === '/';   // the new-user home, or any page opened with ?new
@@ -137,16 +139,18 @@ export default function TabBar({ current, actions }) {
 
   return (
     <header className="tabbar" onMouseOver={onOver} onMouseOut={onOut}>
+      {sidebar && <button className="tb-btn tb-side" aria-label="Sidebar" aria-expanded={!sidebar.collapsed} title={`${sidebar.collapsed ? 'Show' : 'Hide'} sidebar  ${mod}.`} onClick={sidebar.toggle}><PanelLeft /></button>}
       <button className="tb-btn" aria-label="Back" disabled={nav.back} onClick={() => history.back()}><ChevronLeft /></button>
       <button className="tb-btn" aria-label="Forward" disabled={nav.fwd} onClick={() => history.forward()}><ChevronRight /></button>
       <Link className="tb-btn tb-home" to={homeHref} data-home="" aria-label="Home" aria-current={current ? undefined : 'page'}><House /></Link>
       {shown.map(t => {
         const active = normalize(t.href) === activeHref, ed = editing === t.href;
         return (
-          <div key={t.href} className={`tab${active ? ' active' : ''}${t.busy ? ' is-busy' : ''}`} role="tab" tabIndex={0} data-href={t.href}
-            aria-selected={active} aria-busy={t.busy || undefined}
+          <div key={t.href} className={`tab${active ? ' active' : ''}${t.busy ? ' is-busy' : ''}${t.status ? ` has-status st-${t.status}` : ''}`} role="tab" tabIndex={0} data-href={t.href}
+            aria-selected={active} aria-busy={t.busy || t.status === 'working' || undefined}
             onClick={e => {
               if (e.target.closest('.tab-x')) { e.preventDefault(); return close(t); }
+              if (t.status === 'done') tabs.setStatus(t.href, null);   // seen it: the green check goes away
               if (ed || active) return;
               if (isCurrent(t)) activate(t); else navigate(withTheme(t.href));   // another page's tab
             }}
@@ -156,6 +160,7 @@ export default function TabBar({ current, actions }) {
               if (e.key === 'F2') { e.preventDefault(); rename(t); }
               if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); close(t); }
             }}>
+            <PixelStatus status={t.status} />
             <span key={ed ? 'edit' : 'view'} className="tab-label" ref={ed ? labelRef : null} contentEditable={ed ? 'plaintext-only' : undefined}
               suppressContentEditableWarning spellCheck={ed ? false : undefined}
               onKeyDown={ed ? e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } else if (e.key === 'Escape') { e.preventDefault(); done(false); } } : undefined}
@@ -183,6 +188,7 @@ export default function TabBar({ current, actions }) {
             : <div className="tc-thumb empty"><span /><span /><span /></div>}
           <div className="tc-name">{cardTab.name}</div>
           <div className="tc-meta">{editedText(cardTab.edited)}</div>
+          {cardTab.status && <div className={`tc-status st-${cardTab.status}`}><PixelStatus status={cardTab.status} mark={params.get('mark') === 'pill' ? 'icon' : params.get('mark')} />{STATUS_TEXT[cardTab.status]}{cardTab.status === 'attention' ? ' · open the tab to approve' : cardTab.status === 'failed' ? ' · open the tab to see why' : ''}</div>}
         </div>
       )}
       <ProjectSwitcher projects={projects} onOpenInTab={openProject} onNewDraft={act.draft} />

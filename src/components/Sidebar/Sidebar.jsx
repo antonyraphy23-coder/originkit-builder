@@ -3,6 +3,7 @@
 // <Sidebar onNewProject={fn} onSearch={fn} onViewAll={fn} viewAllActive />  home with projects: adds Search ⌘K and the Projects group
 // <PromptTray newUser /> — the prompt in its frosted tray with the quick-start buttons, for the home hero.
 // Also brings the shared home shell CSS (page grid, main panel, prompt) — see Sidebar.css.
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SquarePen, BookOpen, Search, Settings, FolderUp } from 'lucide-react';
 import { emit } from '../../lib/bus.js';
@@ -13,14 +14,31 @@ import Prompt from '../Prompt/Prompt.jsx';
 import GettingStarted from '../GettingStarted/GettingStarted.jsx';
 import PluginsSkillsNav from '../PluginsSkills/PluginsSkillsNav.jsx';
 import { HelpButton } from '../Settings/Settings.jsx';
+import { useMoving } from '../../lib/motion.js';
 import './Sidebar.css';
 
 export const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
 // ponytail: the sidebar's recent projects; the real list comes from the projects API
 const RECENT = ['Single Glass Keyboard', 'Crumb & Co', 'Glimmer Vale', 'Foil Balloons', 'Liquid Glass Carousel', 'Hero section'];
 
-export default function Sidebar({ onNewProject, onSearch, onViewAll, viewAllActive = false, newUser = false }) {
+// Collapse to an icon rail: the tab bar's Sidebar button or ⌘. (Ctrl+.). The page grid's sidebar column glides (Sidebar.css);
+// labels fade, icons stay put. Not remembered across visits (every canvas frame shares storage); ?side=closed opens it collapsed.
+// const sb = useSidebar();  <div className={`page …${sb.cls}`}>  <TabBar sidebar={sb} />  <Sidebar collapsed={sb.collapsed} />
+export function useSidebar() {
+  const [collapsed, setCollapsed] = useState(() => new URLSearchParams(location.search).get('side') === 'closed');
+  const moving = useMoving(collapsed);
+  const toggle = () => setCollapsed(c => !c);
+  useEffect(() => {
+    const key = e => { if ((e.metaKey || e.ctrlKey) && e.key === '.') { e.preventDefault(); setCollapsed(c => !c); } };
+    addEventListener('keydown', key);
+    return () => removeEventListener('keydown', key);
+  }, []);
+  return { collapsed, toggle, cls: `${collapsed ? ' side-collapsed' : ''}${moving ? ' side-moving' : ''}` };
+}
+
+export default function Sidebar({ onNewProject, onSearch, onViewAll, viewAllActive = false, newUser = false, collapsed = false }) {
   const projects = !!onSearch;
+  const tip = t => (collapsed ? t : undefined);   // names the icons once the labels are hidden
   return (
     <aside className="side">
       <div className="top-row">
@@ -30,18 +48,18 @@ export default function Sidebar({ onNewProject, onSearch, onViewAll, viewAllActi
       </div>
 
       <NewProjectMenu onPrompt={onNewProject} />
-      <Link className="nav" id="new-draft" to={withTheme(newUser ? '/draft/new?new' : '/draft/new')}><SquarePen />Blank draft</Link>
+      <Link className="nav" id="new-draft" title={tip('Blank draft')} to={withTheme(newUser ? '/draft/new?new' : '/draft/new')}><SquarePen />Blank draft</Link>
 
       <div className="group">
-        {projects ? <button className="nav" id="search-projects" type="button" onClick={onSearch}><Search />Search<kbd>{isMac ? '⌘K' : 'Ctrl K'}</kbd></button> : null}
-        <a className="nav"><BookOpen />Components</a>
+        {projects ? <button className="nav" id="search-projects" type="button" title={tip(`Search ${isMac ? '⌘K' : 'Ctrl K'}`)} onClick={onSearch}><Search />Search<kbd>{isMac ? '⌘K' : 'Ctrl K'}</kbd></button> : null}
+        <a className="nav" title={tip('Components')}><BookOpen />Components</a>
         <PluginsSkillsNav />
       </div>
 
       {projects ? (
         <div className="group">
           <div className="label">Projects<a className={`label-link${viewAllActive ? ' active' : ''}`} id="recent-projects" href="#projects" onClick={e => { e.preventDefault(); onViewAll?.(); }}>View all</a></div>
-          {RECENT.map(name => <a className="nav" key={name}><span className="tile">{name[0]}</span>{name}</a>)}
+          {RECENT.map(name => <a className="nav" key={name} title={tip(name)}><span className="tile">{name[0]}</span>{name}</a>)}
         </div>
       ) : null}
 

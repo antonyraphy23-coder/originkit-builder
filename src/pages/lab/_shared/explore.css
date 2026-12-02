@@ -1,0 +1,583 @@
+/* Analytics "Explore" labs. Charts are greyscale on the --viz-* ramp (tokens.css): ink 1 = line / most, ink 6 = empty.
+   Cards: bg-1 + border-2 on the bg-0 pane, wells on --viz-well. Green / red only on up/down badges and the live dot. */
+.ex-body { padding: 20px; }
+.ex { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.ex-card { min-width: 0; border-radius: var(--r-xl); background: var(--bg-1); border: 1px solid var(--border-2); }
+.ex-card > header { display: flex; align-items: center; gap: 12px; min-height: 28px; }
+.ex-card > header b { color: var(--text-1); font-weight: 500; font-size: var(--fs-sm); white-space: nowrap; }
+.ex-unit { margin-left: auto; color: var(--text-3); font-size: var(--fs-xs); white-space: nowrap; }
+.an-head .ex-unit { margin-left: 0; }
+.ex-read { color: var(--text-3); font-size: var(--fs-xs); white-space: nowrap; }
+.ex-read strong { color: var(--text-1); font-weight: 600; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.ex-live .dot { background: var(--viz-up) !important; box-shadow: 0 0 0 3px var(--viz-up-bg); }
+.ex svg { display: block; }
+.ex svg text { font-family: var(--font-ui); }
+
+/* shared marks */
+.ex-line { fill: none; stroke: var(--viz-1); stroke-width: 1.75; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.ex-area { fill: var(--viz-area); }
+.ex-grid { stroke: var(--viz-grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ex-band { fill: var(--viz-band); }
+.ex-trend { stroke: var(--viz-4); stroke-width: 1.25; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
+.ex-mark { stroke: var(--viz-3); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.ex-cross { stroke: var(--viz-4); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+.ex-dot { fill: var(--viz-1); stroke: var(--bg-1); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.ex-axis { position: relative; height: 18px; margin-top: 6px; color: var(--text-3); font-size: 11px; }
+.ex-axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ex-axis .first { transform: none; }
+.ex-axis .last { transform: translateX(-100%); }
+.ex-delta { flex: none; display: inline-block; height: 20px; padding: 0 7px 0 5px; border-radius: var(--r-pill); font: 500 11px/20px var(--font-ui); font-style: normal; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ex-delta svg.lucide { display: inline-block; width: 12px; height: 12px; margin-right: 2px; vertical-align: -2px; }
+.ex-delta.up { background: var(--viz-up-bg); color: var(--viz-up); }
+.ex-delta.down { background: var(--viz-down-bg); color: var(--viz-down); }
+.ex-when { color: var(--text-3); font-size: var(--fs-xs); }
+.ex-pill { height: 26px; padding: 0 10px; border-radius: var(--r-pill); border: 1px solid var(--border-3); background: none; color: var(--text-2); font: var(--fs-xs) var(--font-ui); cursor: pointer; transition: background-color .12s, color .12s; }
+.ex-pill:hover { background: var(--bg-3); color: var(--text-1); }
+.ex-pill[aria-pressed="true"] { background: var(--bg-3); color: var(--text-1); }
+.ex-pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* stat card with a scrubbable sparkline */
+.ex-scrub { display: grid; gap: 2px; padding: 16px 18px 0; overflow: hidden; }
+.ex-scrub header { justify-content: space-between; color: var(--text-2); font-size: var(--fs-sm); }
+.ex-scrub strong { margin-top: 4px; color: var(--text-1); font: 600 28px/1.1 var(--font-ui); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ex-scrub svg { width: calc(100% + 36px); margin: 10px -18px 0; cursor: crosshair; }
+
+/* timeline */
+.ex-time { padding: 16px 20px 10px; }
+.ex-time svg { width: 100%; margin-top: 12px; cursor: crosshair; }
+.ex-legend { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--text-3); font-size: var(--fs-xs); white-space: nowrap; }
+.ex-legend i { display: inline-block; margin-left: 10px; }
+.ex-legend i:first-child { margin-left: 0; }
+.lg-band { width: 12px; height: 12px; border-radius: 3px; background: var(--viz-band); box-shadow: inset 0 0 0 1px var(--border-2); }
+.lg-trend { width: 14px; border-top: 1.5px dashed var(--viz-4); }
+.lg-mark { width: 1.5px; height: 12px; background: var(--viz-3); }
+.ex-bar { fill: var(--viz-5); transition: fill .12s; }
+.ex-bar.pub { fill: var(--viz-3); }
+.ex-bar.on { fill: var(--viz-1); }
+
+/* map */
+.ex-map { padding: 16px 20px; }
+.ex-mapbody { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 16px; align-items: stretch; margin-top: 12px; }
+.ex-well { display: grid; place-items: center; padding: 16px; border-radius: var(--r-lg); background: var(--viz-well); border: 1px solid var(--border-1); }
+.ex-well svg { width: 100%; height: auto; cursor: default; }
+.ex-well circle { fill: var(--viz-6); transition: fill .2s; }
+.ex-well svg.has-hot circle.lit { fill: var(--viz-5) !important; }
+.ex-ping { fill: none !important; stroke: var(--viz-2); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: ex-ping 2.4s ease-out infinite; }
+@keyframes ex-ping { from { opacity: .8; transform: scale(.6); } to { opacity: 0; transform: scale(2.4); } }
+@media (prefers-reduced-motion: reduce) { .ex-ping { animation: none; opacity: .5; } }
+.ex-city circle { fill: var(--viz-1) !important; stroke: var(--viz-well); stroke-width: 2; animation: ex-pop .18s ease-out; transform-box: fill-box; transform-origin: center; }
+.ex-city text { fill: var(--text-1); font-size: 11.5px; font-weight: 500; paint-order: stroke; stroke: var(--viz-well); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.ex-city tspan { fill: var(--text-3); font-weight: 400; }
+@keyframes ex-pop { from { transform: scale(0); } }
+.ex-places { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; align-content: start; }
+.ex-places > li { border-radius: var(--r-md); transition: opacity .15s, background-color .15s; }
+.ex-places > li.dim { opacity: .5; }
+.ex-places > li.on { background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--border-2); }
+.ex-prow { position: relative; display: flex; align-items: center; height: 32px; padding: 0 10px; border-radius: var(--r-md); overflow: hidden; color: var(--text-1); font-size: var(--fs-sm); }
+.ex-prow::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--bg-3); border-radius: inherit; transition: width .2s; }
+.ex-prow > * { position: relative; }
+.ex-prow span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ex-places em, .ex-cities em { margin-left: auto; padding-left: 8px; font-style: normal; font-variant-numeric: tabular-nums; }
+.ex-cities { list-style: none; margin: 0; padding: 2px 10px 8px 20px; display: grid; gap: 0; }
+.ex-cities li { display: flex; align-items: center; height: 24px; color: var(--text-2); font-size: var(--fs-xs); }
+.ex-cities li::before { content: ''; flex: none; width: 5px; height: 5px; margin-right: 8px; border-radius: 50%; background: var(--viz-1); }
+.ex-date { display: flex; align-items: center; gap: 12px; margin-top: 14px; color: var(--text-3); font-size: var(--fs-xs); }
+.ex-date input { flex: 1; height: 16px; margin: 0; appearance: none; background: none; cursor: pointer; }
+.ex-date input::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: var(--viz-6); }
+.ex-date input::-moz-range-track { height: 4px; border-radius: 999px; background: var(--viz-6); }
+.ex-date input::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--viz-1); box-shadow: 0 0 0 3px var(--bg-1); }
+.ex-date input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--viz-1); box-shadow: 0 0 0 3px var(--bg-1); }
+.ex-date input:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 999px; }
+
+/* flow */
+.ex-flow { padding: 16px 20px 18px; }
+.ex-flow svg { width: 100%; height: auto; margin-top: 14px; overflow: visible; }
+.ex-link { fill: none; stroke-opacity: .22; transition: stroke-opacity .15s; }
+.ex-link.on { stroke-opacity: .5; }
+.ex-link.dim { stroke-opacity: .07; }
+.ex-node rect { fill: var(--viz-1); }
+.ex-node .ex-hit { fill: transparent; }
+.ex-node text { fill: var(--text-1); font-size: 12px; font-weight: 500; paint-order: stroke; stroke: var(--bg-1); stroke-width: 4px; stroke-linejoin: round; }
+.ex-node tspan { fill: var(--text-3); font-weight: 400; }
+
+/* heatmap */
+.ex-heat { padding: 16px 20px 16px; display: flex; flex-direction: column; }
+.ex-hgrid { display: grid; grid-template-columns: 30px repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 14px; }
+.ex-hgrid i { height: 22px; border-radius: 4px; outline: 1px solid transparent; outline-offset: 1px; transition: outline-color .1s; }
+.ex-hgrid i:hover { outline-color: var(--text-2); }
+.ex-hx, .ex-hy { color: var(--text-3); font-size: 11px; }
+.ex-hx { text-align: center; }
+.ex-hy { align-self: center; }
+.ex-scale { display: flex; align-items: center; gap: 3px; margin-top: auto; padding-top: 12px; color: var(--text-3); font-size: 11px; }
+.ex-scale i { width: 14px; height: 8px; border-radius: 2px; }
+.ex-scale span:first-child { margin-right: 4px; }
+.ex-scale span:last-child { margin-left: 4px; }
+
+/* top pages */
+.ex-pages { padding: 16px 12px 10px; }
+.ex-pages > header { padding: 0 8px; }
+.ex-pages ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+.ex-pages li { display: grid; grid-template-columns: 16px minmax(0, 1fr) 72px 28px; align-items: center; gap: 10px; height: 44px; padding: 0 8px; border-radius: var(--r-md); }
+.ex-pages li:hover { background: var(--bg-2); }
+.ex-pages li > svg.lucide { width: 15px; height: 15px; color: var(--text-3); }
+.ex-pages li span { display: grid; min-width: 0; }
+.ex-pages li b { color: var(--text-1); font-weight: 500; font-size: var(--fs-sm); }
+.ex-pages li em { color: var(--text-3); font-style: normal; font-size: 11px; }
+.ex-pages li svg:not(.lucide) { width: 72px; height: 24px; }
+.ex-pages li strong { justify-self: end; color: var(--text-1); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* layouts */
+.ex-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ex-two { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; }
+
+/* map-first: stats strip on top, map hero, bar scrubber under it */
+.ex-strip { display: flex; align-items: stretch; padding: 4px; }
+.ex-strip > div { flex: 1; display: grid; gap: 4px; padding: 12px 16px; }
+.ex-strip > div + div { border-left: 1px solid var(--border-2); }
+.ex-strip > div span { display: flex; align-items: center; gap: 8px; color: var(--text-3); font-size: var(--fs-xs); }
+.ex-strip strong { color: var(--text-1); font: 600 24px/1.1 var(--font-ui); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.ex-strip > .ex-when { align-self: center; padding: 0 16px; white-space: nowrap; }
+.ex-v-map .ex-map.hero .ex-mapbody { grid-template-columns: minmax(0, 1fr) 240px; }
+.ex-v-map .ex-map.hero .ex-well { padding: 24px; }
+
+/* bento: one screen, no scrolling */
+.ex-bento { padding: 16px; overflow: hidden; }
+.ex-v-bento { height: 100%; gap: 12px; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto auto; }
+.ex-v-bento > div { min-width: 0; display: grid; }
+.ex-v-bento > div > .ex-card { height: 100%; }
+.b-time { grid-column: span 8; }
+.b-stats { grid-column: span 4; gap: 12px; grid-template-rows: 1fr 1fr; }
+.b-stats .ex-scrub { padding-top: 12px; }
+.b-stats .ex-scrub strong { font-size: 22px; }
+.b-stats .ex-scrub svg { height: 36px !important; margin-top: 6px; }
+.b-map { grid-column: span 7; }
+.b-flow { grid-column: span 5; }
+.b-heat { grid-column: span 6; }
+.b-pages { grid-column: span 6; }
+.ex-v-bento .ex-time { padding: 14px 16px 8px; }
+.ex-v-bento .ex-time .ex-legend { display: none; }
+.ex-v-bento .ex-map { padding: 14px 16px; }
+.ex-v-bento .ex-map.tile .ex-mapbody { grid-template-columns: minmax(0, 1fr) 170px; gap: 12px; margin-top: 10px; }
+.ex-v-bento .ex-map.tile .ex-well { padding: 10px; }
+.ex-v-bento .ex-flow, .ex-v-bento .ex-heat { padding: 14px 16px; }
+.ex-v-bento .ex-flow svg { margin-top: 10px; }
+.ex-v-bento .ex-flow .ex-unit { display: none; }
+.ex-v-bento .ex-hgrid { margin-top: 10px; }
+.ex-v-bento .ex-hgrid i { height: 16px; }
+.ex-v-bento .ex-scale { padding-top: 8px; }
+.ex-v-bento .ex-pages { padding: 14px 8px 8px; }
+.ex-v-bento .ex-pages li { height: 38px; }
+
+/* real-shape dot map (from the colour version): smaller dots on a denser grid; hover keeps the hovered country bright */
+.ex-well svg circle:not(.lit) { fill: var(--bg-5); }
+.ex-well svg.has-hot circle.lit.on { fill: var(--viz-1) !important; }
+
+/* overview: pieces from the colour version (wrapped in .hp for its tokens) */
+.ex-v-overview .hp { min-height: 0; gap: 0; }
+.ex-v-overview .ex-hp-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.ex-v-overview .ex-hp-one { display: grid; }
+.ex-v-overview .hp-card { background: var(--bg-1); border-color: var(--border-2); box-shadow: none; }
+.ex-ranked { display: grid; align-content: start; gap: 8px; }
+.ex-ranked .hp-legend li { height: 36px; background: var(--bg-2); }
+.ex-ranked .hp-legend li.on { background: var(--bg-4); }
+.ex-cities-r { margin: 0; padding: 4px 12px 0 40px; }
+.ex-v-overview .ex-hp-one .hp-hours svg { height: 180px; }
+.ex-v-overview .ex-hp-one .hp-legend { max-width: 520px; }
+
+/* ── chart style after the references (2026-12-01): gradients that fade into the card, light overlays on hover ── */
+/* cards: a faint top light so they read as raised panels */
+.ex-v-overview .ex-card, .ex-v-overview .hp-card { background: linear-gradient(180deg, rgb(255 255 255 / .025), transparent 140px), var(--bg-1); box-shadow: inset 0 1px 0 rgb(255 255 255 / .04); }
+/* change chips: coloured circle with an arrow + coloured number, no pill */
+.ex-delta { display: inline-flex !important; align-items: center; gap: 5px; height: auto; padding: 0; background: none !important; font: 500 12px/1 var(--font-ui); }
+.ex-delta i { width: 14px; height: 14px; display: grid; place-items: center; border-radius: 50%; }
+.ex-delta.up i { background: var(--viz-up); } .ex-delta.down i { background: var(--viz-down); }
+.ex-delta i svg.lucide { width: 10px; height: 10px; margin: 0; color: var(--bg-0); stroke-width: 3; }
+/* sparklines: tinted line */
+.ex-spark { stroke-width: 1.75; }
+/* timeline: dashed grid, solid thin guide, ringed dot, tooltip card, white date pill */
+.ex-time { position: relative; }
+.ex-v-overview .ex-grid, .ex-v-map .ex-grid { stroke: var(--border-2); stroke-dasharray: 3 5; }
+.ex-guide { stroke: rgb(255 255 255 / .55); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ex-dot.ring { fill: var(--viz-1); stroke: var(--bg-1); stroke-width: 3; filter: drop-shadow(0 0 6px rgb(255 255 255 / .35)); }
+.ex-tip { position: absolute; z-index: 2; margin: -48px 0 0 14px; display: grid; gap: 6px; min-width: 150px; padding: 9px 12px; border-radius: var(--r-lg); pointer-events: none;
+  background: var(--bg-2); border: 1px solid var(--border-3); box-shadow: 0 12px 30px rgb(0 0 0 / .5); font-size: var(--fs-xs); }
+.ex-tip.left { margin-left: -14px; transform: translateX(-100%); }
+.ex-tip b { color: var(--text-2); font-weight: 500; }
+.ex-tip span { display: flex; align-items: center; gap: 8px; color: var(--text-1); font-size: var(--fs-sm); }
+.ex-tip span i { width: 8px; height: 8px; border-radius: 50%; background: var(--viz-1); }
+.ex-tip span em { margin-left: auto; padding-left: 14px; font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ex-axis .ex-pill { top: -3px; padding: 3px 10px; border-radius: var(--r-pill); background: var(--action-bg); color: var(--action-fg); font-weight: 500; }
+
+/* when they visit: reference-style bars */
+.ex-hours { padding: 18px 20px 14px; }
+.ex-hours > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ex-ht { display: grid; gap: 4px; }
+.ex-hseg { display: flex; gap: 2px; padding: 3px; border-radius: var(--r-md); background: var(--bg-inset); border: 1px solid var(--border-2); }
+.ex-hseg button { width: auto; flex: none; white-space: nowrap; height: 26px; padding: 0 10px; border: 0; border-radius: 7px; background: none; color: var(--text-3); font: inherit; font-size: var(--fs-xs); cursor: pointer; }
+.ex-hseg button.on { background: var(--bg-4); color: var(--text-1); }
+.ex-hchart { display: grid; grid-template-columns: minmax(0, 1fr) 40px; grid-template-rows: auto auto; column-gap: 12px; margin-top: 18px; }
+.ex-hplot { position: relative; display: grid; grid-template-columns: repeat(24, 1fr); gap: 6px; align-items: end; }
+.ex-hgridline { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed var(--border-2); pointer-events: none; }
+.ex-hcol { position: relative; height: 100%; display: flex; align-items: flex-end; cursor: default; }
+.ex-hcol i { width: 100%; border-radius: 7px 7px 2px 2px; transition: height .35s cubic-bezier(.2, .8, .2, 1);
+  background: linear-gradient(180deg, #2A2A2C 0%, #1E1E20 55%, rgb(30 30 32 / 0) 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .07), inset 1px 0 0 rgb(255 255 255 / .03), inset -1px 0 0 rgb(255 255 255 / .03); }
+.ex-hcol:hover i { background: linear-gradient(180deg, #3A3A3D 0%, #252527 60%, rgb(37 37 39 / 0) 100%); }
+.ex-hcol.on i { background: linear-gradient(180deg, #F2F2F3 0%, #B9B9BD 45%, rgb(110 111 115 / .55) 100%); box-shadow: 0 0 24px rgb(255 255 255 / .12); }
+.ex-hguide { position: absolute; z-index: 1; right: 0; height: 0; border-top: 1px dashed rgb(255 255 255 / .45); pointer-events: none; transition: bottom .3s ease, left .2s ease; }
+.ex-hguide::before { content: ''; position: absolute; left: -3px; top: -3.5px; width: 6px; height: 6px; border-radius: 50%; background: var(--viz-1); }
+.ex-hguide em { position: absolute; right: calc(100% + 10px); top: -13px; padding: 3px 9px; border-radius: var(--r-md); white-space: nowrap;
+  background: var(--bg-2); border: 1px solid var(--border-3); color: var(--text-1); font: 500 var(--fs-xs) var(--font-ui); font-style: normal; font-variant-numeric: tabular-nums; }
+.ex-hy { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; color: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+.ex-hx { grid-column: 1; position: relative; height: 18px; margin-top: 10px; color: var(--text-3); font-size: 11px; }
+.ex-hx span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+
+/* lists + leaderboard bars: soft grey→white gradient instead of a flat fill */
+.ex-v-overview .hp-board .bar i { background: linear-gradient(90deg, var(--viz-5), var(--viz-2)) !important; }
+.ex-v-overview .gy-ltrack i { background: linear-gradient(90deg, var(--viz-5), var(--viz-2)) !important; }
+.ex-v-overview .gy-list li:hover .gy-ltrack i, .ex-v-overview .hp-board tr:hover .bar i { background: linear-gradient(90deg, var(--viz-3), var(--viz-1)) !important; }
+
+/* backgrounds after the reference (2026-12-01): a near-black page, borderless cards one step lighter, insides a step apart */
+.an-body:has(> .ex-v-overview) { background: var(--bg-0); }
+.ex-v-overview .ex-card, .ex-v-overview .hp-card { border: 0 !important; border-radius: var(--r-xl); background: var(--bg-1);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .035), 0 1px 2px rgb(0 0 0 / .25); }
+.ex-v-overview .ex-well { background: var(--bg-inset); border: 0; }
+.ex-v-overview .ex-ranked .hp-legend li { background: var(--bg-2); }
+.ex-v-overview .ex-ranked .hp-legend li.on { background: var(--bg-4); }
+.ex-v-overview .hp-board th { border-bottom-color: var(--border-1); }
+.ex-v-overview .hp-board td { border-bottom-color: rgb(255 255 255 / .04); }
+.ex-v-overview .hp-board tbody tr:hover { background: var(--bg-2); }
+.ex-v-overview .gy-seg button.on, .ex-v-overview .ex-hseg button.on { background: var(--bg-3) !important; }
+.ex-v-overview .ex-hseg { background: var(--bg-0); border-color: transparent; }
+.ex-v-overview .ex-tip, .ex-v-overview .ex-hguide em { background: var(--bg-2); border-color: var(--border-2); }
+
+/* line timeline (overview) — after the reference */
+.ex-line-card { padding: 22px 24px 18px; }
+.ex-lhead { display: flex; align-items: flex-start; gap: 6px; }
+.ex-lhead > div { display: grid; gap: 6px; margin-right: auto; }
+.ex-llabel { color: var(--text-3); font-size: var(--fs-sm); }
+.ex-lhead strong { color: var(--text-1); font: 600 30px/1.1 var(--font-ui); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ex-lhead .ex-delta { margin-top: 2px; }
+.ex-lvs { margin-top: 2px; color: var(--text-3); font-size: 12px; }
+.ex-lchart { display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; margin-top: 26px; }
+.ex-ly { display: flex; flex-direction: column; justify-content: space-between; margin-top: -6px; padding-bottom: 0; color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ex-ly span { line-height: 12px; }
+.ex-lplot { position: relative; cursor: crosshair; }
+.ex-lplot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ex-lgrid { stroke: rgb(255 255 255 / .07); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.ex-lline { fill: none; stroke: var(--viz-2); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ex-lguide { stroke: rgb(255 255 255 / .7); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ex-ldot { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--viz-1); pointer-events: none;
+  box-shadow: 0 0 0 2.5px var(--bg-1), 0 0 0 4px rgb(255 255 255 / .9); }
+.ex-ltip { position: absolute; z-index: 2; margin: -58px 0 0 18px; display: grid; gap: 8px; padding: 11px 14px; border-radius: 10px; pointer-events: none; white-space: nowrap;
+  background: rgb(36 36 38 / .92); backdrop-filter: blur(6px); box-shadow: 0 10px 30px rgb(0 0 0 / .45); }
+.ex-ltip.left { margin-left: -18px; transform: translateX(-100%); }
+.ex-ltip b { color: var(--text-2); font-weight: 500; font-size: 12px; }
+.ex-ltip span { display: flex; align-items: center; gap: 9px; color: var(--text-1); font-size: 15px; }
+.ex-ltip span i { width: 9px; height: 9px; border-radius: 50%; background: var(--viz-1); }
+.ex-ltip span em { margin-left: 18px; font-style: normal; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ex-lx { grid-column: 2; position: relative; height: 30px; margin-top: 10px; color: var(--text-2); font-size: 12.5px; }
+.ex-lx span { position: absolute; top: 6px; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ex-lx .first { transform: none; } .ex-lx .last { transform: translateX(-100%); }
+.ex-lx .ex-lpill { top: 0; padding: 6px 14px; border-radius: var(--r-pill); background: var(--action-bg); color: var(--action-fg); font-weight: 500; box-shadow: 0 4px 14px rgb(0 0 0 / .35); }
+.ex-lx .ex-lpill.first { transform: none; } .ex-lx .ex-lpill.last { transform: translateX(-100%); }
+.ex-ly { position: relative; display: block; margin-top: 0; }
+.ex-ly span { position: absolute; right: 0; transform: translateY(-50%); }
+
+/* line chart — matched to the reference's proportions (scaled to our card width) */
+.ex-line-card { padding: 32px 32px 26px; border-radius: 20px !important; }
+.ex-lhead { align-items: flex-start; }
+.ex-lhead > div { gap: 10px; }
+.ex-llabel { display: inline-flex; align-items: center; gap: 7px; color: var(--text-3); font-size: 13px; }
+.ex-llabel svg.lucide { width: 14px; height: 14px; color: var(--text-3); }
+.ex-lhead strong { font: 600 30px/1 var(--font-ui); letter-spacing: -.02em; }
+.ex-lhead .ex-delta { margin-top: 24px; font-size: 13.5px; gap: 6px; }
+.ex-lhead .ex-delta i { width: 16px; height: 16px; }
+.ex-lhead .ex-delta i svg.lucide { width: 11px; height: 11px; }
+.ex-lvs { margin-top: 24px; color: var(--text-3); font-size: 13.5px; }
+.ex-lchart { grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; margin-top: 44px; }
+.ex-ly { color: var(--text-3); font-size: 13px; }
+.ex-ly span { right: auto; left: 0; }
+.ex-lgrid { stroke: rgb(255 255 255 / .08); stroke-dasharray: 3 5; }
+.ex-lline { stroke: #A9A9AD; stroke-width: 1.6; }
+.ex-lguide { stroke: rgb(255 255 255 / .85); }
+.ex-ldot { width: 10px; height: 10px; margin: -5px 0 0 -5px; box-shadow: 0 0 0 2.5px #2A2A2C, 0 0 0 4px rgb(255 255 255 / .95); }
+.ex-ltip { margin: -64px 0 0 22px; gap: 12px; padding: 14px 18px 14px 16px; border-radius: 12px; background: rgb(32 32 34 / .9); box-shadow: 0 14px 34px rgb(0 0 0 / .5); }
+.ex-ltip.left { margin-left: -22px; }
+.ex-ltip b { color: var(--text-1); font-size: 13.5px; font-weight: 500; }
+.ex-ltip span { gap: 10px; font-size: 16px; }
+.ex-ltip span i { width: 10px; height: 10px; background: #DCDCDE; }
+.ex-ltip span em { margin-left: 22px; font-weight: 600; }
+.ex-lx { height: 42px; margin-top: 14px; font-size: 13px; color: var(--text-2); }
+.ex-lx span { top: 11px; }
+.ex-lx .ex-lpill { top: 0; height: 40px; display: inline-flex; align-items: center; padding: 0 20px; font-size: 15px; font-weight: 500; }
+
+/* ── cards version (/lab/analytics-cards) — spec measured off the Kravio reference (2× render, 1 design px ≈ 2.8 image px) ──
+   page #1c1c1c · shell #161616, 10px radius, #333 hairline, 1px "/" lines every ~10px · panel inset 5px, page grey, 8px radius,
+   #333 hairline, 14px padding · headers 42px (62px with a control) · titles 16/400 · stat numbers 28/400 · chart number 36/400 ·
+   body, axis and table text 14–15px · gaps 20px rows / 24px columns. Inter throughout. */
+.ex-v-cards { --mono: var(--font-ui); gap: 20px; font-family: var(--font-ui); }
+.ex-v-cards .ex-three, .ex-v-cards .ex-two { gap: 24px; }
+.an-body:has(> .ex-v-cards) { background: var(--bg-1); }
+
+.ex-shell { display: flex; flex-direction: column; min-width: 0; padding: 0 5px 5px; border-radius: 10px;
+  background: repeating-linear-gradient(120deg, rgb(255 255 255 / .026) 0 1px, transparent 1px 10.5px), color-mix(in srgb, var(--bg-0) 70%, var(--bg-1));
+  border: 1px solid rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18); }
+.ex-shell > header { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 9px; color: var(--text-1); }
+.ex-shell.has-ctl > header { height: 62px; }
+.ex-shell > header b { font-weight: 400; font-size: 16px; line-height: 1; letter-spacing: -.011em; }
+.ex-shell > header svg { flex: none; width: 18px; height: 18px; color: var(--text-2); stroke-width: 1.6; }
+.ex-shell-r { margin-left: auto; display: flex; }
+.ex-shell-pill { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 8px;
+  border: 1px solid rgb(255 255 255 / .1); background: var(--bg-1); color: var(--text-1); font-size: 14px; letter-spacing: -.006em; }
+.ex-shell-pill svg { width: 16px !important; height: 16px !important; color: var(--text-2) !important; }
+.ex-shell-pill svg:last-child { width: 14px !important; height: 14px !important; margin-left: 4px; }
+.ex-inner { flex: 1; min-width: 0; overflow: hidden; border-radius: 8px; background: var(--bg-1); border: 1px solid rgb(255 255 255 / .09); }
+
+/* stat card: panel ~114px, content bottom-aligned, number 28/400, change line 15px, 105×42 angular sparkline */
+.ex-stat { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; height: 114px; padding: 0 14px 14px; }
+.ex-stat > div { display: grid; gap: 10px; }
+.ex-stat strong { color: #fff; font: 400 28px/1 var(--font-ui); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ex-stat span { color: var(--text-2); font-size: 15px; line-height: 18px; letter-spacing: -.009em; white-space: nowrap; }
+.ex-stat em { font-style: normal; margin-right: 8px; }
+.ex-stat em.up { color: var(--viz-up); } .ex-stat em.down { color: var(--viz-down); }
+.ex-stat svg { flex: 0 1 105px; min-width: 72px; height: 42px; overflow: visible; }
+
+/* the widget inside loses its own card chrome and its title (the shell has it) */
+.ex-v-cards .ex-inner .ex-card, .ex-v-cards .ex-inner .hp-card { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.ex-v-cards .ex-inner .ex-line-card, .ex-v-cards .ex-inner .ex-map, .ex-v-cards .ex-inner .ex-hours, .ex-v-cards .ex-inner .hp-card { padding: 18px 16px 16px; }
+.ex-v-cards .ex-inner .ex-llabel, .ex-v-cards .ex-inner .ex-map > header > b, .ex-v-cards .ex-inner .ex-ht > b, .ex-v-cards .ex-inner .hp-card > header { display: none; }
+
+/* chart header: 36/400 number with the change inline beside it */
+.ex-v-cards .ex-lhead { align-items: baseline; gap: 14px; }
+.ex-v-cards .ex-lhead > div { margin-right: 0; }
+.ex-v-cards .ex-lhead strong { font: 400 36px/1 var(--font-ui); color: #fff; letter-spacing: -.022em; }
+.ex-v-cards .ex-lhead .ex-delta { margin: 0; font: 400 15px/1 var(--font-ui); color: var(--viz-up); }
+.ex-v-cards .ex-lhead .ex-delta i { display: none; }
+.ex-v-cards .ex-lhead .ex-delta::before { content: '+'; }
+.ex-v-cards .ex-lvs { margin-left: -6px; color: var(--text-2); font-size: 15px; }
+.ex-v-cards .ex-lchart { margin-top: 36px; }
+.ex-v-cards .ex-ly, .ex-v-cards .ex-lx, .ex-v-cards .ex-hy, .ex-v-cards .ex-hx { color: var(--text-2); font-size: 14px; }
+
+/* readouts, legends, tables at 14–15px */
+.ex-v-cards .ex-read { color: var(--text-2); font-size: 15px; }
+.ex-v-cards .ex-read strong { font-size: 15px; font-weight: 500; }
+.ex-v-cards .ex-unit { color: var(--text-3); font-size: 14px; }
+.ex-v-cards .hp-legend .name { font-size: 15px; font-weight: 400; }
+.ex-v-cards .hp-legend .v, .ex-v-cards .hp-legend .n { font-size: 13px; }
+.ex-v-cards .hp-legend .p { font-size: 14px; }
+.ex-v-cards .hp-board th { height: 44px; color: var(--text-2); font: 400 14px var(--font-ui); text-transform: none; letter-spacing: 0; }
+.ex-v-cards .hp-board td { font-size: 15px; }
+.ex-v-cards .hp-board .who b { font-weight: 400; }
+.ex-v-cards .hp-board .who small, .ex-v-cards .hp-board .n { font-size: 13px; }
+.ex-v-cards .hp-board .bar span { font-size: 14px; }
+.ex-v-cards .gy-list li { font-size: 15px; }
+.ex-v-cards .gy-seg button, .ex-v-cards .ex-hseg button { font-size: 14px !important; }
+.ex-v-cards .gy-list > header > span { font-size: 14px; color: var(--text-2); }
+
+/* bars: soft grey columns with a hairline, the active one a white-to-grey gradient; tooltip pill 14px */
+/* bar chart, measured off the Kravio "Ticket Volume Trend": bars fill 70% of their slot, 7px top corners, square feet;
+   fill #222 → panel grey, a light hairline on top and sides; the active bar #c7c7c7 → #525252; solid 1px gridlines at ~8%
+   white fading in from the left; a white dot on the active bar's top-left corner, a dashed line to the axis, a pointer label */
+.ex-v-cards .ex-hplot { gap: 0; }
+.ex-v-cards .ex-hcol { justify-content: center; }
+.ex-v-cards .ex-hcol i { width: 70%; border-radius: 7px 7px 0 0; background: linear-gradient(180deg, #232323 0%, var(--bg-1) 100%);
+  border: 1px solid rgb(255 255 255 / .1); border-bottom: 0; box-shadow: inset 0 1px 0 rgb(255 255 255 / .04); }
+.ex-v-cards .ex-hcol:hover i { background: linear-gradient(180deg, #2c2c2c 0%, var(--bg-1) 100%); }
+.ex-v-cards .ex-hcol.on i { background: linear-gradient(180deg, #c7c7c7 0%, #8e8e8e 50%, #525252 100%); border-color: transparent; box-shadow: none; }
+.ex-v-cards .ex-hgridline { border-top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .08) 14%, rgb(255 255 255 / .08)); }
+.ex-v-cards .ex-hguide { margin-left: calc(-35% / 24); border-top: 1.5px dashed rgb(255 255 255 / .9); border-image: none; }
+.ex-v-cards .ex-hguide::before { left: -3.5px; top: -4px; width: 7px; height: 7px; background: #fff; }
+.ex-v-cards .ex-hguide em { right: calc(100% + 12px); top: -15px; padding: 5px 10px; border-radius: 8px; font: 400 14px/18px var(--font-ui); color: #fff;
+  background: var(--bg-3); border: 1px solid rgb(255 255 255 / .12); }
+.ex-v-cards .ex-hguide em::after { content: ''; position: absolute; right: -5px; top: 50%; width: 8px; height: 8px; transform: translateY(-50%) rotate(45deg);
+  background: inherit; border: inherit; border-left: 0; border-bottom: 0; border-radius: 0 2px 0 0; }
+.ex-v-cards .ex-hy, .ex-v-cards .ex-hx { color: var(--text-2); font-size: 15px; }
+.ex-v-cards .ex-hchart { margin-top: 44px; column-gap: 16px; }
+/* header: big number with its label beside it */
+.ex-v-cards .ex-hours .ex-read { display: flex; align-items: baseline; gap: 12px; color: var(--text-2); font-size: 15px; }
+.ex-v-cards .ex-hours .ex-read strong { font: 500 36px/1 var(--font-ui); color: #fff; letter-spacing: -.025em; font-variant-numeric: normal; }
+.ex-v-cards .ex-lhead .ex-delta { gap: 0; }
+.ex-v-cards .ex-mapbody { grid-template-columns: minmax(0, 1fr) 290px; }
+.ex-v-cards .ex-well { background: color-mix(in srgb, var(--bg-0) 70%, var(--bg-1)); border-color: rgb(255 255 255 / .06); border-radius: 8px; }
+.ex-v-cards .ex-ranked .hp-legend li { background: color-mix(in srgb, var(--bg-0) 70%, var(--bg-1)); }
+/* stat metrics, re-measured off the reference crop: number 30px Inter Medium, proportional digits, −0.025em;
+   number baseline → change baseline 30.5px; change baseline → panel bottom 14.5px; 14px sides */
+.ex-v-cards .ex-stat { padding: 0 13px 12.5px 14px; }
+.ex-v-cards .ex-stat > div { gap: 13.5px; }
+.ex-v-cards .ex-stat strong { font: 500 30px/30px var(--font-ui); letter-spacing: -.025em; font-variant-numeric: normal; }
+.ex-v-cards .ex-stat span { font-size: 15px; line-height: 15px; letter-spacing: -.01em; }
+.ex-v-cards .ex-stat svg { margin-bottom: 0.5px; }
+.ex-v-cards .ex-lhead strong { font-weight: 500; letter-spacing: -.025em; font-variant-numeric: normal; }
+/* panels one step above the page so widgets don't melt into it: page bg-1 · shell darker · panel bg-2 with a soft top light */
+.ex-v-cards { --panel: var(--bg-2); }
+.ex-inner { background: linear-gradient(180deg, rgb(255 255 255 / .015), transparent 120px), var(--panel); box-shadow: inset 0 1px 0 rgb(255 255 255 / .04); }
+.ex-v-cards .ex-hcol i { background: linear-gradient(180deg, #2b2b2d 0%, var(--panel) 100%); }
+.ex-v-cards .ex-hcol:hover i { background: linear-gradient(180deg, #333335 0%, var(--panel) 100%); }
+.ex-v-cards .ex-hcol.on i { background: linear-gradient(180deg, #c7c7c7 0%, #8e8e8e 50%, #525252 100%); }
+.ex-v-cards .ex-hguide em { background: var(--bg-4); }
+
+/* ── HourBars (cards version) — measured off the Kravio bar chart (design px):
+   plot 246 tall, 4 steps · bar 70% of its slot, 7px top corners, flat feet on the 0 line
+   bar = 1px hairline (white 50% at the top → 6% at the foot) · 1px dark gap · fill white 9% → 0 over the panel
+   active bar #d0d0d0 → #4d4d4d with a 1px brighter rim on top, no hairline
+   gridlines 1px white 9%, fading in/out over ~13% at each end · end bars at ~40% · axis text 15px near-white
+   guide: 5px white dot on the bar's top-left corner, 1.5px white dash 6 on / 4 off to the axis · label 34px tall, pointer right */
+.kb .ex-hchart { display: none; }
+.kb-chart { display: grid; grid-template-columns: minmax(0, 1fr) 44px; column-gap: 14px; margin-top: 52px; }
+.kb-plot { position: relative; }
+.kb-grid { position: absolute; left: 0; right: 0; height: 1px; transform: translateY(.5px); pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .09) 13%, rgb(255 255 255 / .09) 87%, transparent); }
+.kb-bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--slots, 12), minmax(0, 1fr)); align-items: end;
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / .4), #000 9%, #000 91%, rgb(0 0 0 / .4)); mask-image: linear-gradient(90deg, rgb(0 0 0 / .4), #000 9%, #000 91%, rgb(0 0 0 / .4)); }
+.kb-col { height: 100%; display: flex; align-items: flex-end; justify-content: center; cursor: default; }
+.kb-col i { width: 70%; min-height: 8px; border: 1px solid transparent; border-bottom: 0; border-radius: 7px 7px 0 0;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .09), rgb(255 255 255 / 0)) padding-box,
+    linear-gradient(var(--panel, var(--bg-2)), var(--panel, var(--bg-2))) padding-box,
+    linear-gradient(180deg, rgb(255 255 255 / .5), rgb(255 255 255 / .06)) border-box;
+  box-shadow: inset 1px 1px 0 rgb(0 0 0 / .45), inset -1px 0 0 rgb(0 0 0 / .45);
+  transition: height .35s cubic-bezier(.2, .8, .2, 1); }
+.kb-col:hover:not(.on) i { background:
+    linear-gradient(180deg, rgb(255 255 255 / .14), rgb(255 255 255 / .01)) padding-box,
+    linear-gradient(var(--panel, var(--bg-2)), var(--panel, var(--bg-2))) padding-box,
+    linear-gradient(180deg, rgb(255 255 255 / .62), rgb(255 255 255 / .08)) border-box; }
+.kb-col.on i { border-color: transparent; background: linear-gradient(180deg, #d0d0d0, #4d4d4d) border-box; box-shadow: inset 0 1px 0 rgb(255 255 255 / .55); }
+.kb-guide { position: absolute; z-index: 1; right: 0; height: 1.5px; margin-bottom: -.75px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, #fff 0 6px, transparent 6px 10px); transition: bottom .3s ease, left .25s ease; }
+.kb-guide::before { content: ''; position: absolute; left: -2.5px; top: -1.75px; width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+.kb-guide em { position: absolute; right: calc(100% + 11px); top: -17px; height: 34px; display: flex; align-items: center; padding: 0 12px;
+  border-radius: 8px; font: 400 15px/1 var(--font-ui); font-style: normal; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums;
+  background: var(--bg-4); border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 6px 18px rgb(0 0 0 / .35); }
+.kb-guide em::after { content: ''; position: absolute; right: -5px; top: 50%; width: 9px; height: 9px; transform: translateY(-50%) rotate(45deg);
+  background: inherit; border: inherit; border-left: 0; border-bottom: 0; border-radius: 0 2px 0 0; }
+.kb-y { position: relative; }
+.kb-y span { position: absolute; right: 0; transform: translateY(50%); color: var(--text-1); font-size: 15px; line-height: 1; font-variant-numeric: tabular-nums; }
+.kb-x { grid-column: 1; display: grid; grid-template-columns: repeat(var(--slots, 12), minmax(0, 1fr)); margin-top: 14px; }
+.kb-x span { text-align: center; white-space: nowrap; color: var(--text-1); font-size: 15px; line-height: 18px; }
+/* the ranking column never sizes the row: the map sets the height, the list (and a hovered country's cities) scrolls inside it */
+.ex-ranked { contain: size; overflow-y: auto; scrollbar-width: none; }
+.ex-ranked::-webkit-scrollbar { display: none; }
+/* glass hover card on the visitors chart (after the reference): barely tinted, no outline or sheen, a soft blur so the
+   line and wash behind still read through it, smeared; a faint shadow only to lift it */
+.ex-v-cards .ex-ltip {
+  background: rgb(22 22 24 / .22);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 0; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .07), inset 0 1px 0 rgb(255 255 255 / .05), 0 10px 30px rgb(0 0 0 / .18);
+}
+.ex-v-cards .ex-date { display: none; }   /* day slider: the date picker and card pill already set the range */
+
+/* ── one padding for every widget: 20px from the panel edge to the content, no nested paddings ── */
+.ex-v-cards .ex-inner > .ex-card, .ex-v-cards .ex-inner > .hp > .hp-card, .ex-v-cards .ex-stat { padding: 20px !important; }
+.ex-v-cards .ex-inner .gy-list { padding: 0; }
+.ex-v-cards .hp-board th:first-child, .ex-v-cards .hp-board td:first-child { padding-left: 0; }
+.ex-v-cards .hp-board th:last-child, .ex-v-cards .hp-board td:last-child { padding-right: 0; }
+.ex-v-cards .ex-inner > .hp, .ex-v-cards .ex-inner > .hp > .hp-card { height: 100%; }
+.ex-v-cards .ex-lx { height: 36px; margin-top: 10px; }
+.ex-v-cards .ex-lx .ex-lpill { height: 34px; padding: 0 16px; font-size: 14px; }
+.ex-v-cards .ex-lx span { top: 9px; }
+/* dividers you can see on the panel */
+.ex-v-cards .hp-board th { border-bottom: 1px solid rgb(255 255 255 / .09); }
+.ex-v-cards .hp-board td { border-bottom: 1px solid rgb(255 255 255 / .06); }
+.ex-v-cards .hp-board tbody tr:last-child td { border-bottom: 0; }
+/* tab switches = the app's standard segmented control (Editor .seg): bg-0 track with a border-1 hairline, 28px tabs at fs-sm,
+   the selected one bg-3 with a border-2 hairline */
+.ex-v-cards .gy-seg, .ex-v-cards .ex-hseg { display: flex; padding: 3px; gap: 2px; border-radius: var(--r-lg); background: var(--bg-0) !important; border: 1px solid var(--border-1) !important; }
+.ex-v-cards .gy-seg button, .ex-v-cards .ex-hseg button { height: 28px; padding: 0 12px; border-radius: var(--r-md); color: var(--text-3) !important; font-size: var(--fs-sm) !important; box-shadow: none; }
+.ex-v-cards .gy-seg button:hover, .ex-v-cards .ex-hseg button:hover { color: var(--text-1) !important; }
+.ex-v-cards .gy-seg button.on, .ex-v-cards .ex-hseg button.on { background: var(--bg-3) !important; color: var(--text-1) !important; box-shadow: inset 0 0 0 1px var(--border-2); }
+/* Top pages fills its card height (rows share the space) instead of leaving a gap under the table */
+.ex-v-cards .ex-inner > .hp > .hp-card { display: flex; flex-direction: column; }
+.ex-v-cards .ex-inner .hp-board { flex: 1; height: 100%; }
+/* date labels sit 20px off the panel bottom like everything else */
+.ex-v-cards .ex-lx { height: 22px; margin-top: 12px; }
+.ex-v-cards .ex-lx span { top: 2px; }
+.ex-v-cards .ex-lx .ex-lpill { top: -6px; }
+.ex-v-cards .ex-shell > header { padding: 0 21px; }   /* 5px shell + 21px = 26px: the same edge as the panel content (5 + 1px border + 20) */
+/* card filter pill = the date picker's trigger */
+.ex-v-cards .dr .ex-shell-pill { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 8px;
+  border: 1px solid rgb(255 255 255 / .1); background: var(--bg-1); color: var(--text-1); font-size: 14px; letter-spacing: -.006em; cursor: pointer; transition: background-color .12s; }
+.ex-v-cards .dr .ex-shell-pill:hover, .ex-v-cards .dr .ex-shell-pill.on { background: var(--bg-3); }
+.ex-v-cards .ex-shell > header .dr-pop svg { width: 14px; height: 14px; }
+.ex-v-cards .ex-shell > header .dr-pop b { font-size: var(--fs-sm); font-weight: 600; }
+.ex-v-cards .ex-shell { position: relative; }
+.ex-v-cards .ex-shell:has(.dr-pop) { z-index: 5; }
+.ex-flat .ex-shell { background: color-mix(in srgb, var(--bg-0) 70%, var(--bg-1)); }   /* version b: no hatch lines */
+/* a hovered country's cities: a soft glass card over the map's bottom-left corner (the ranking never grows or clips) */
+.ex-mapbody { position: relative; }
+.ex-cities-r { position: absolute; left: 14px; bottom: 14px; z-index: 2; width: 220px; margin: 0; padding: 12px 14px 8px; border-radius: 10px; pointer-events: none;
+  background: rgb(22 22 24 / .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08), inset 0 1px 0 rgb(255 255 255 / .05), 0 10px 30px rgb(0 0 0 / .25); animation: dr-in .14s ease-out; }
+.ex-cities-r > b { display: block; margin-bottom: 6px; color: var(--text-1); font-weight: 500; font-size: var(--fs-sm); }
+.ex-cities-r .ex-cities { padding: 0; }
+.ex-cities-r .ex-cities li { font-size: 13px; }
+/* ranking scroll fades: a soft gradient at the edge that has more rows (top while scrolled, bottom until the end) */
+.ex-ranked { --fade: 56px; }
+.ex-ranked.more-down { -webkit-mask-image: linear-gradient(#000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(#000 calc(100% - var(--fade)), transparent); }
+.ex-ranked.more-up { -webkit-mask-image: linear-gradient(transparent, #000 var(--fade)); mask-image: linear-gradient(transparent, #000 var(--fade)); }
+.ex-ranked.more-up.more-down { -webkit-mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+
+/* version B bottom row: Top pages · Technology · When they visit side by side */
+.ex-three-b { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+/* narrow hour chart: total + label stacked, the switch on its own row, 6 four-hour blocks */
+.kb-narrow > header { flex-direction: column; align-items: stretch; gap: 14px; }
+.ex-v-cards .kb-narrow .ex-read { flex-wrap: wrap; row-gap: 4px; }
+.ex-v-cards .kb-narrow .ex-read strong { font-size: 30px; }
+.kb-narrow .ex-hseg { align-self: flex-start; }
+.kb-narrow .kb-chart { margin-top: 28px; grid-template-columns: minmax(0, 1fr) 34px; column-gap: 10px; }
+.kb-narrow .kb-x span, .kb-narrow .kb-y span { font-size: 13px; }
+.kb-narrow .kb-col i { width: 72%; }
+.kb-narrow .kb-bars { -webkit-mask-image: none; mask-image: none; }
+/* first bars: the label sits to the right of the dot, above the guide, so it isn't clipped */
+.kb-guide.flip em { right: auto; left: -4px; top: -46px; }
+.kb-guide.flip em::after { display: none; }
+.kb-narrow .kb-chart { grid-template-columns: minmax(0, 1fr); }
+.kb-narrow .kb-y { display: none; }   /* narrow card: the label carries the value, the bars get the width */
+.ex-v-cards, .ex-v-cards .ex-three, .ex-v-cards .ex-two, .ex-v-cards .ex-three-b { gap: 16px; }   /* one 16px gap between cards, across and down */
+
+/* ── version B bottom row: bar lists that fade out at the bottom, a floating expand button on hover, a full-view window ── */
+.vb-card { position: relative; }
+.vb-card .ex-inner { height: 372px; flex: none; }
+.vb-body { position: relative; height: 100%; padding: 16px 20px 0; overflow: hidden; }
+.vb-body::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 96px; pointer-events: none;
+  background: linear-gradient(transparent, var(--panel, var(--bg-2)) 88%); }
+.vb-head { display: flex; align-items: center; justify-content: space-between; min-height: 36px; margin-bottom: 10px; color: var(--text-3); font-size: var(--fs-sm); }
+.vb-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.vb-rows li { position: relative; display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 12px; font-size: 15px; }
+.vb-rows li > i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: rgb(255 255 255 / .055); }
+.vb-rows li:first-child > i { background: rgb(255 255 255 / .08); }
+.vb-rows li > span { position: relative; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-1); }
+.vb-rows li > b { position: relative; color: var(--text-1); font-weight: 500; font-variant-numeric: tabular-nums; }
+.vb-chart .ex-inner { overflow: hidden; }
+/* floating expand button, after the reference's hover pill */
+.ex-expand { position: absolute; left: 50%; bottom: 18px; z-index: 3; width: 40px; height: 32px; display: grid; place-items: center; transform: translate(-50%, 4px);
+  border: 0; border-radius: var(--r-pill); color: var(--text-1); cursor: pointer; opacity: 0; transition: opacity .15s, transform .15s;
+  background: rgb(22 22 24 / .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), 0 8px 24px rgb(0 0 0 / .35); }
+.ex-expand svg { width: 15px; height: 15px; }
+.ex-expand:hover { background: rgb(40 40 44 / .7); }
+.ex-shell:hover .ex-expand, .ex-expand:focus-visible { opacity: 1; transform: translate(-50%, 0); }
+/* the full-view window */
+.vb-scrim { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgb(0 0 0 / .55); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); animation: dr-in .14s ease-out; }
+.vb-modal { width: min(640px, calc(100vw - 48px)); max-height: min(720px, calc(100vh - 64px)); display: flex; flex-direction: column; border-radius: var(--r-2xl);
+  background: var(--bg-1); border: 1px solid var(--border-2); box-shadow: 0 30px 80px rgb(0 0 0 / .6); overflow: hidden; font-family: var(--font-ui); }
+.vb-modal.wide { width: min(980px, calc(100vw - 48px)); }
+.vb-modal > header { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; padding: 0 22px; border-bottom: 1px solid var(--border-1); }
+.vb-modal > header b { color: var(--text-1); font-weight: 500; font-size: 16px; }
+.vb-modal > header span { display: flex; gap: 22px; color: var(--text-3); font-size: var(--fs-sm); }
+.vb-search { display: flex; align-items: center; gap: 10px; height: 40px; margin: 14px 14px 8px; padding: 0 12px; border-radius: var(--r-md);
+  background: var(--field-bg); border: 1px solid var(--field-border); color: var(--text-3); transition: border-color .12s; }
+.vb-search:hover { border-color: var(--field-border-hover); } .vb-search:focus-within { border-color: var(--field-border-focus); }
+.vb-search svg { width: 16px; height: 16px; flex: none; }
+.vb-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text-1); font: inherit; font-size: 15px; }
+.vb-search input::placeholder { color: var(--field-placeholder); }
+.vb-full { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 14px 14px; }
+.vb-full li > b { min-width: 64px; text-align: right; }
+.vb-full li > b.pct { color: var(--text-3); font-weight: 400; min-width: 48px; }
+.vb-none { justify-content: center; color: var(--text-3); }
+.vb-modal > footer { padding: 12px 14px 14px; border-top: 1px solid var(--border-1); }
+.vb-close { width: 100%; height: 40px; border-radius: var(--r-md); border: 1px solid var(--border-2); background: var(--bg-2); color: var(--text-1); font: inherit; font-size: var(--fs-sm); cursor: pointer; }
+.vb-close:hover { background: var(--bg-3); }
+.vb-chartwrap { padding: 20px 22px 24px; --panel: var(--bg-1); }
+.vb-chartwrap .ex-card { background: none; border: 0; padding: 0; }
+.ex-two-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }   /* version B: Top pages · Technology, the hour chart full width below */
+.vb-chart { position: relative; }

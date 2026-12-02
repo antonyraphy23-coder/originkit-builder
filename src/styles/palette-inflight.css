@@ -1,0 +1,64 @@
+/* Inflight colours — a colour variant of the dark theme, for experimenting (?theme=inflight → <html data-palette="inflight">).
+   Sampled from Inflight's app: charcoal shell #1D1D1F around a near-black workspace #060708 (chat and active tab share it),
+   the canvas a slightly lighter inset card #0C0C0D, composer #1E1E1E, white / #9A9A9A text, soft blue focus, white primary
+   buttons, and Inflight's type (below). Shapes stay OriginKit's. Inter only downloads when this theme is on. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap');
+[data-palette="inflight"] {
+  --bg-0: #1D1D1F; --bg-1: #060708; --bg-2: #1F1F21; --bg-3: #262628; --bg-4: #2C2C2E; --bg-5: #333335; --bg-6: #3A3A3C; --bg-inset: #060708;
+  --border-1: #1C1C1E; --border-2: #262628; --border-3: #303032; --border-4: #3D3D40;
+  --text-1: #F5F5F5; --text-2: #D4D4D4; --text-3: #9A9A9A; --text-4: #6E6E6E;
+  --focus: #5B9BF7;
+  --action-bg: #FFFFFF; --action-bg-hover: #E8E8E8; --action-fg: #0E0E0E;
+  --btn-primary-bg: #FFFFFF; --btn-primary-bg-hover: #E8E8E8; --btn-primary-border: transparent; --btn-primary-divider: rgb(0 0 0 / .12); --btn-primary-fg: #0E0E0E;
+  --btn-secondary-border: var(--border-3); --btn-secondary-fg: #F5F5F5; --btn-secondary-bg-hover: var(--bg-4);
+  --btn-disabled-fg: var(--text-4);
+  --row-hover: var(--bg-3);
+  --danger-fg: #F07A8A; --danger-bg: rgb(232 106 122 / .14); --danger-border: rgb(232 106 122 / .3);
+}
+[data-palette="inflight"] :is(.am, .am-sub, .tab-menu, .pm, .new-menu, .ext:not(.page), .sf-dialog, .picker, .theme-menu, [data-surface="overlay"]) {
+  --btn-primary-bg: #FFFFFF; --btn-primary-bg-hover: #E8E8E8; --btn-primary-border: transparent; --btn-primary-fg: #0E0E0E;
+  --btn-secondary-border: var(--border-4); --row-hover: var(--bg-4);
+}
+/* home shell */
+[data-palette="inflight"] :is(.page-home, .page-home-projects) { --side: #1D1D1F; --row: #2A2A2C; --line: #262628; --fg: #F5F5F5; --fg-2: #D4D4D4; --fg-3: #9A9A9A; }
+[data-palette="inflight"] .page.page > .main { background: #060708; }
+
+/* editor: near-black frame + chat, the canvas a lighter inset card, raised composer */
+[data-palette="inflight"] .workspace { background: #060708; border-color: #1C1C1E; }
+[data-palette="inflight"] .workspace .canvas { margin: 6px 0 6px 6px; background: #0C0C0D; border: 1px solid #1E1E20; border-radius: 10px; overflow: hidden; }
+[data-palette="inflight"] .workspace .canvas-bar { background: #0C0C0D; border-bottom-color: #18181A; }
+[data-palette="inflight"] .workspace .preview.blank { background: #0C0C0D; }
+[data-palette="inflight"] .workspace .chat { background: transparent; }
+[data-palette="inflight"] .workspace .chat-bar { border-bottom-color: transparent; }
+[data-palette="inflight"] .workspace .chat-tab { background: #2A2A30; border-color: transparent; }
+[data-palette="inflight"] .workspace .composer { background: #1E1E1E; border-color: #2A2A2C; }
+
+/* white primary buttons (Publish etc.); New project keeps OriginKit's main button in Inflight's greys */
+[data-palette="inflight"] .btn.primary { background: #FFFFFF; color: #0E0E0E; border-color: transparent; }
+[data-palette="inflight"] .btn.primary:hover { background: #E8E8E8; }
+[data-palette="inflight"] .btn.primary:disabled { background: var(--bg-4); color: var(--text-4); }
+[data-palette="inflight"] .btn.primary .dot { background: #22C55E; }
+[data-palette="inflight"] .split { --btn-primary-bg: var(--bg-3); --btn-primary-bg-hover: var(--bg-4); --btn-primary-border: var(--border-3); --btn-primary-divider: var(--border-3); --btn-primary-fg: #F5F5F5; }
+
+[data-palette="inflight"] :focus-visible { outline-color: #5B9BF7; }
+[data-palette="inflight"] ::selection { background: rgb(91 155 247 / .35); }
+[data-palette="inflight"] :is(input, textarea) { caret-color: #5B9BF7; }
+
+/* layers panel open: keep the near-black workspace (the panel's layout rules are more specific), and make the layers
+   card a lighter inset card like the canvas */
+[data-palette="inflight"] :is(.page-draft, .page-draft-new) .workspace.with-outline { background: #060708; }
+[data-palette="inflight"] :is(.page-draft, .page-draft-new) .workspace.with-outline .layers-panel { background: #0C0C0D; border-color: #1E1E20; }
+[data-palette="inflight"] :is(.page-draft, .page-draft-new) .workspace.with-outline .canvas-bar { background: #0C0C0D; }
+
+/* Type — Inflight sets Inter with strong contrast between weights (sampled from their Projects / Settings / editor):
+   page titles 700 with tight tracking (Inter's display cut via optical sizing) · section titles + headers 600 ·
+   buttons, card titles, project names 600 · tabs + field labels 500 · nav rows and body 400 at normal tracking ·
+   descriptions and meta 400 in the third grey. */
+[data-palette="inflight"] { --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+[data-palette="inflight"] body { font-optical-sizing: auto; letter-spacing: 0; }
+[data-palette="inflight"] :is(h1, .su-title) { font-weight: 700 !important; letter-spacing: -0.025em !important; }
+[data-palette="inflight"] :is(h2, h3, .ol-title, .su-head b, .dt-fhead b, .dt-panel > header b, .an-card > header b, .ex-card > header b) { font-weight: 600 !important; letter-spacing: -0.01em; }
+[data-palette="inflight"] :is(.btn, .dt-btn, .su-btn, .gh-btn, .ext-btn, .st-btn, .quick-btn, .main-act, .ap-add, .as-btn, .ax-primary, .ax-outline, .an-q, .al-chip) { font-weight: 600 !important; }
+[data-palette="inflight"] :is(.card-title, .tab.active .tab-label, .tab-label) { font-weight: 600; }
+[data-palette="inflight"] :is(.tab-label) { font-weight: 500; }
+[data-palette="inflight"] :is(.nav, .dt-form, .ly-page, .ly-name, .pp-row) { font-weight: 400; }

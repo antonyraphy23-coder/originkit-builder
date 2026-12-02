@@ -3,9 +3,10 @@
 //   Images live in the Assets window (rail → Assets), not here.
 // ponytail: sample tree; the real one comes from the project's page structure.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { on, emit } from '../../lib/bus.js';
 import './Layers.css';
 import {
-  Plus, ChevronRight, File, Hash, Rows3, Type, Image as ImageIcon, Component, Link2, Eye, EyeOff, Lock, LockOpen, Check,
+  Plus, PanelLeft, ChevronRight, File, Hash, Rows3, Type, Image as ImageIcon, Component, Link2, Eye, EyeOff, Lock, LockOpen, Check,
 } from 'lucide-react';
 
 const PAGES = ['Home', 'Work', 'About', 'Contact'];
@@ -31,14 +32,16 @@ const TREE = [
 const SUGGEST = ['About', 'Pricing', 'Contact', 'Blog', 'FAQ'];
 const slugify = t => t.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
-export default function Layers({ site = 'your-site.originkit.site', addOpen = false }) {
-  const [pages, setPages] = useState(PAGES);
+// blank: a new draft — one Home page, no sections yet.
+export default function Layers({ site = 'your-site.originkit.site', addOpen = false, blank = false, shown = true, onClose }) {   // onClose: the header's minimise button hides the panel   // shown: the panel stays mounted; false = slid shut
+  const [pages, setPages] = useState(blank ? ['Home'] : PAGES);
   const [page, setPage] = useState('Home');
   const [adding, setAdding] = useState(addOpen ? 'auto' : null);   // the + button the Add page popover opens beside
   const [open, setOpen] = useState({ work: true, head: true, card: false, after: false });
   const [sel, setSel] = useState('work');
   const [hidden, setHidden] = useState({});
   const [locked, setLocked] = useState({});
+  useEffect(() => on('pages:added', name => { setPages(l => (l.includes(name) ? l : [...l, name])); setPage(name); }), []);   // a page added from the address bar shows up here too
   const openAdd = e => { const b = e.currentTarget; setAdding(a => (a ? null : b)); };   // either + opens Add a page under itself
   const flip = (set, id) => set(s => ({ ...s, [id]: !s[id] }));
 
@@ -63,43 +66,45 @@ export default function Layers({ site = 'your-site.originkit.site', addOpen = fa
   });
 
   return (
-    <aside className="layers-panel" aria-label="Layers">   {/* not "outline": that is a Tailwind utility (draws a ring) */}
+    <aside className="layers-panel" aria-label="Layers" inert={!shown} aria-hidden={!shown || undefined}>   {/* not "outline": that is a Tailwind utility (draws a ring) */}
       <header className="ol-head">
         <b className="ol-title">Layers</b>
-        <button className="icon-btn" aria-label="Add page" aria-expanded={!!adding && !adding.closest?.('.ly-sec')} onClick={openAdd}><Plus /></button>
+        {onClose && <button className="icon-btn" aria-label="Hide layers" data-tip="Hide layers" onClick={onClose}><PanelLeft /></button>}
       </header>
 
       <div className="ol-body">
-        <div className="ly-sec"><span>Pages</span><button className="icon-btn" aria-label="Add page" aria-expanded={adding?.closest?.('.ly-sec') ? true : false} onClick={openAdd}><Plus /></button></div>
+        <div className="ly-sec"><span>Pages</span><button className="icon-btn" aria-label="Add page" aria-expanded={!!adding} onClick={openAdd}><Plus /></button></div>
         <ul className="ly-pages" role="listbox" aria-label="Pages">
           {pages.map(p => (
             <li key={p}><button role="option" aria-selected={page === p} className={`ly-page${page === p ? ' sel' : ''}`} onClick={() => setPage(p)}><File />{p}</button></li>
           ))}
         </ul>
-        <div className="ly-sec"><span>{page}</span><button className="icon-btn" aria-label="Add section"><Plus /></button></div>
-        {page === 'Home'
+        <div className="ly-sec"><span>{page}</span></div>
+        {page === 'Home' && !blank
           ? <ul className="ly-tree" role="tree" aria-label="Home layers">{rows(TREE)}</ul>
-          : <p className="ly-empty">{page} has no sections yet.</p>}
+          : <p className="ly-empty">{page} has no sections yet.{blank ? ' Describe one in chat to start.' : ''}</p>}
       </div>
-      {adding && <AddPage anchor={adding} site={site} taken={pages} onClose={() => setAdding(null)}
-        onAdd={name => { setPages(l => [...l, name]); setPage(name); setAdding(null); }} />}
+      {adding && shown && <AddPage anchor={adding} site={site} taken={pages} onClose={() => setAdding(null)}
+        onAdd={name => { setPages(l => [...l, name]); setPage(name); setAdding(null); emit('pages:added', name); }} />}
     </aside>
   );
 }
 
 // "Add a page" popover, opened from the Layers header +. Sits just under the button.
-function AddPage({ anchor, site, taken, onAdd, onClose }) {
+// center: open centred under the anchor (the canvas address bar) instead of under a + button.
+export function AddPage({ anchor, site, taken, onAdd, onClose, center = false }) {
   const [title, setTitle] = useState('');
   const [slug, setSlug] = useState(null);   // null = follow the title
   const [editing, setEditing] = useState(false);   // footer becomes a field for the page part
   const [pos, setPos] = useState(null);
   const box = useRef(null), field = useRef(null);
   const close = useRef(onClose); close.current = onClose;
-  const btn = () => (anchor instanceof Element ? anchor : document.querySelector('.ol-head .icon-btn'));   // 'auto' = opened for review
+  const btn = () => (anchor instanceof Element ? anchor : document.querySelector('.ly-sec .icon-btn'));   // 'auto' = opened for review
 
-  useLayoutEffect(() => {   // placed inside the Layers panel, under the +; measured relative to the panel so later page shifts don't matter
+  useLayoutEffect(() => {   // placed under its anchor (Layers +, or centred under the address bar), relative to its offset parent
     const r = btn().getBoundingClientRect(), o = box.current.offsetParent, p = o.getBoundingClientRect();
-    setPos({ top: r.bottom - p.top - o.clientTop + 6, left: r.left - p.left - o.clientLeft - 10 });
+    const left = center ? r.left + r.width / 2 - box.current.offsetWidth / 2 : r.left - 10;
+    setPos({ top: r.bottom - p.top - o.clientTop + 6, left: left - p.left - o.clientLeft });
   }, [anchor]);   // eslint-disable-line react-hooks/exhaustive-deps
   const placed = !!pos;
   useEffect(() => { if (placed) field.current?.focus(); }, [placed]);   // focus once it's visible (hidden while it measures)
@@ -118,7 +123,7 @@ function AddPage({ anchor, site, taken, onAdd, onClose }) {
   const free = SUGGEST.filter(s => !taken.includes(s));
   const err = dupe && <p className="ap-err">There’s already a page called {name}.</p>;
   const shell = (cls, label, kids) => (
-    <form className={`ap${cls}`} ref={box} style={pos || { visibility: 'hidden' }} role="dialog" aria-label={label} data-surface="overlay" onSubmit={submit}>{kids}</form>
+    <form className={`ap${cls}${center ? ' from-center' : ''}`} ref={box} style={pos || { visibility: 'hidden' }} role="dialog" aria-label={label} data-surface="overlay" onSubmit={submit}>{kids}</form>
   );
 
   return shell('', 'Add a page', <>

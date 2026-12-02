@@ -145,3 +145,6 @@
 .su-plink { grid-row: 1 / span 2; grid-column: 2; height: 26px; padding: 0 10px; border: 1px solid var(--border-4); border-radius: var(--r-md); background: none;
   color: var(--text-1); font: 500 var(--fs-xs) var(--font-ui); cursor: pointer; }
 .su-plink:hover { background: var(--bg-4); }
+
+/* rows never touch */
+.picker.h .mrow + .mrow { margin-top: 2px; }

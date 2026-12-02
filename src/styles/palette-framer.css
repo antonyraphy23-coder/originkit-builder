@@ -1,0 +1,39 @@
+/* Framer theme — a variant of the dark theme, for experimenting (?theme=framer → <html data-palette="framer">).
+   Values measured from framer.com: near-black canvas, close grey surface steps, hairline borders, white / #999 text,
+   one blue (#0099FF) for focus and selection, white primary buttons, and Framer's type: Inter with its character
+   alternates and slightly tight tracking. Shapes stay OriginKit's. Inter only downloads when this theme is on. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap');
+[data-palette="framer"] {
+  --bg-0: #000000; --bg-1: #0B0B0B; --bg-2: #141414; --bg-3: #1C1C1C; --bg-4: #242424; --bg-5: #2B2B2B; --bg-6: #333333; --bg-inset: #000000;
+  --border-1: #1A1A1A; --border-2: #222222; --border-3: #2E2E2E; --border-4: #3A3A3A;
+  --text-1: #FFFFFF; --text-2: #CCCCCC; --text-3: #999999; --text-4: #666666;
+  --accent: #0099FF; --focus: #0099FF;
+  --action-bg: #FFFFFF; --action-bg-hover: #E6E6E6; --action-fg: #000000;
+  --btn-primary-bg: #FFFFFF; --btn-primary-bg-hover: #E6E6E6; --btn-primary-border: transparent; --btn-primary-divider: rgb(0 0 0 / .12); --btn-primary-fg: #000000;
+  --btn-secondary-border: var(--border-3); --btn-secondary-fg: #FFFFFF; --btn-secondary-bg-hover: var(--bg-3);
+  --btn-disabled-fg: var(--text-4);
+  --row-hover: var(--bg-3);
+  --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;   /* every font in the app reads this token (home shell via --font) */
+}
+[data-palette="framer"] body { font-feature-settings: 'cv01', 'cv05', 'cv09', 'cv11', 'ss03', 'ss07'; letter-spacing: -0.01em; }
+/* overlays (menus, popovers, dialogs) step their controls up from the overlay grey */
+[data-palette="framer"] :is(.am, .am-sub, .tab-menu, .pm, .new-menu, .ext:not(.page), .sf-dialog, .picker, .theme-menu, [data-surface="overlay"]) {
+  --btn-primary-bg: #FFFFFF; --btn-primary-bg-hover: #E6E6E6; --btn-primary-border: transparent; --btn-primary-fg: #000000;
+  --btn-secondary-border: var(--border-4); --row-hover: var(--bg-4);
+}
+/* the home shell keeps its own colour variables */
+[data-palette="framer"] :is(.page-home, .page-home-projects) { --side: #000000; --row: #1C1C1C; --line: #222222; --fg: #FFFFFF; --fg-2: #CCCCCC; --fg-3: #999999; }
+[data-palette="framer"] .page > .main { background: #000000; }
+
+/* white primary buttons (Publish etc.); their status dots follow */
+[data-palette="framer"] .btn.primary { background: #FFFFFF; color: #000000; border-color: transparent; }
+[data-palette="framer"] .btn.primary:hover { background: #E6E6E6; }
+[data-palette="framer"] .btn.primary:disabled { background: var(--bg-4); color: var(--text-4); }
+[data-palette="framer"] .btn.primary .dot { background: #22C55E; }
+
+/* focus and selection in Framer blue */
+[data-palette="framer"] :focus-visible { outline-color: #0099FF; }
+[data-palette="framer"] ::selection { background: rgb(0 153 255 / .35); }
+[data-palette="framer"] :is(input, textarea) { caret-color: #0099FF; }
+/* New project keeps OriginKit's main button (raised dark fill, border, white disc + dark plus) in Framer's greys */
+[data-palette="framer"] .split { --btn-primary-bg: var(--bg-3); --btn-primary-bg-hover: var(--bg-4); --btn-primary-border: var(--border-3); --btn-primary-divider: var(--border-3); --btn-primary-fg: #F2F2F2; }
