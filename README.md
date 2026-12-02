@@ -88,7 +88,7 @@ Tailwind v4 is set up with the design tokens as its theme (`src/styles/tailwind.
 
 - **Tokens only.** Colours, type, spacing and radius come from `src/styles/tokens.css`. No new hex values.
 - **Elevation.** A control sits at least 2 steps above its surface (e.g. `--bg-3` on `--bg-1`), or 1 step plus a border. Menus and dialogs step their controls up again. Disabled keeps its fill and dims the text, never `opacity`.
-- **One font.** IBM Plex Sans 400/500/600.
+- **One font.** Inter 400/500/600, always through `--font-ui`.
 - **Brand orange** is for the flame and the logo only.
 - **Projects save to the cloud.** No "Local" anywhere.
 - **Reduced motion** is respected everywhere.
