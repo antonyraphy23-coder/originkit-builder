@@ -10,6 +10,7 @@ import GitHubPush from '../../components/GitHubPush/GitHubPush.jsx';
 import SharePopover from '../../components/SharePopover/SharePopover.jsx';
 import Assets from '../../components/Assets/Assets.jsx';
 import LayersPanel from '../../components/Layers/Layers.jsx';
+import BlankArt from './BlankArt.jsx';
 import './DraftNewPage.css';
 
 export default function DraftNewPage() {
@@ -46,13 +47,7 @@ export default function DraftNewPage() {
           <CanvasBar site="untitled-draft.originkit.site" />
           <div className={search !== firstSearch ? 'preview blank is-new' : 'preview blank'}>
             <div className="empty">
-              <svg viewBox="0 0 340 200" fill="none" aria-hidden="true">
-                <g transform="rotate(-4 95 110)"><rect x="10" y="30" width="170" height="150" rx="8" fill="#2E2E30"/><circle cx="125" cy="72" r="14" fill="#3A3A3C"/><path d="M10 150l50-48 38 34 30-22 52 46v12a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="#38383A"/></g>
-                <g transform="rotate(4 240 95)"><rect x="150" y="10" width="180" height="170" rx="10" fill="#333335" stroke="#3D3D3F"/><circle cx="166" cy="26" r="4" fill="#4A4A4C"/><rect x="286" y="23" width="16" height="4" rx="2" fill="#4A4A4C"/><rect x="306" y="23" width="12" height="4" rx="2" fill="#4A4A4C"/>
-                  <rect x="164" y="46" width="118" height="8" rx="3" fill="#4A4A4C"/><rect x="164" y="60" width="80" height="6" rx="3" fill="#424244"/><rect x="164" y="72" width="98" height="5" rx="2.5" fill="#424244"/>
-                  <rect x="164" y="88" width="34" height="9" rx="4.5" fill="#48484A"/><rect x="204" y="88" width="34" height="9" rx="4.5" fill="#48484A"/>
-                  <rect x="164" y="124" width="48" height="36" rx="4" fill="#3F3F41"/><rect x="218" y="124" width="48" height="36" rx="4" fill="#3F3F41"/><rect x="272" y="124" width="46" height="36" rx="4" fill="#3F3F41"/></g>
-              </svg>
+              <BlankArt />
               <b>Paste an image to use as a reference</b>
               <span>Or describe what you want in chat</span>
             </div>

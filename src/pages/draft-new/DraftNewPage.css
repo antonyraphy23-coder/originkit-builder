@@ -11,3 +11,10 @@
 .page-draft-new .preview.blank.is-new .empty { animation: draft-in .35s ease-out; }
 @keyframes draft-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .page-draft-new .preview.blank.is-new .empty { animation: none; } }
+
+/* canvas illustration (BlankArt.jsx): grey flame, rings breathing around it */
+.page-draft-new .empty svg.ba { width: 340px; height: auto; margin-bottom: 18px; overflow: visible; }
+.ba-logo { filter: grayscale(1) brightness(1.15) contrast(.9); opacity: .55; }
+.ba-ring { animation: ba-breathe 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ba-breathe { 50% { scale: 1.04; opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .ba-ring { animation: none; } }
