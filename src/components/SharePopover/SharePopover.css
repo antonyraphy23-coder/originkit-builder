@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&display=swap');
 /* Share popover — final design. Design-system values only.
    Spacing: 32 padding · 24 between sections · 12 between people · 8 inside groups.
    Surfaces: menu card bg-1 + border-3 · field recessed (bg-inset) · select raised (bg-4 + border-3) · mode card bg-2 · footer band bg-0.
@@ -190,8 +189,8 @@
 
 /* main (white) button in every top-bar popover — the user's spec (2026-12-02) */
 .sp .sp-go {
-  font-family: "Inter Tight", system-ui, -apple-system, sans-serif;
-  font-size: 13.5px; font-weight: 600; line-height: 1.45; letter-spacing: normal; color: #141414; white-space: nowrap;
+  font-family: var(--font-ui);   /* same text as the top-bar Publish: Inter 13.5 / 500 */
+  font-size: 13.5px; font-weight: 500; line-height: 1.45; letter-spacing: normal; color: #141414; white-space: nowrap;
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   height: 36px; padding: 0 16px; border: 0; border-radius: 8px; background: #F2F2F2;
 }
@@ -200,7 +199,7 @@
 .sp .sp-go:focus-visible { outline: 2px solid #474747; outline-offset: 1px; }
 
 /* Invite: the spec wins over older !important overrides */
-.sp .sp-go { font-weight: 600 !important; background: #F2F2F2 !important; color: #141414 !important; padding: 0 16px !important; }
+.sp .sp-go { font-weight: 500 !important; background: #F2F2F2 !important; color: #141414 !important; padding: 0 16px !important; }
 .sp .sp-go:hover:not(:disabled) { background: #FFFFFF !important; }
 .sp .sp-go:disabled { background: #2C2C2C !important; color: #8F8F8F !important; }
 /* nested corners: never sharper than 6px (8 − 1 − 4 = 3 read as sharp) */
