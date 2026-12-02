@@ -24,6 +24,7 @@ Pages are dark by default. Add `?theme=light` to any URL for the light theme.
 | Draft — editor (layers panel open, rail → Pages toggles it) | `/draft` | `src/pages/draft/` |
 | Draft — analytics (rail → chart icon) | `/draft/analytics` | `src/pages/draft-analytics/` |
 | Draft — data (rail → database icon): form entries | `/draft/data` | `src/pages/draft-data/` |
+| Draft — canvas (rail → frame icon): frames side by side, ask Claude about any of them | `/draft/canvas` | `src/pages/draft-canvas/` |
 | Settings — usage / account | `/settings` · `/settings/account` | `src/pages/settings/` |
 
 ### States to review
