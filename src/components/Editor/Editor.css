@@ -18,14 +18,13 @@
 :where(.page-draft, .page-draft-new) .btn.btn-outline:hover { background: var(--bg-3); border-color: var(--border-3); }   /* not "outline": that name is a Tailwind utility (draws a ring) */
 :where(.page-draft, .page-draft-new) .btn.ghost { color: var(--text-2); }
 :where(.page-draft, .page-draft-new) .btn.ghost:hover { background: var(--bg-2); color: var(--text-1); }
-:where(.page-draft, .page-draft-new) .btn.primary { background: var(--btn-primary-bg); color: var(--btn-primary-fg); border: 1px solid var(--btn-primary-border); font-weight: 500; }
-:where(.page-draft, .page-draft-new) .btn.primary:hover { background: var(--btn-primary-bg-hover); }
+:where(.page-draft, .page-draft-new) .btn.primary { background: var(--action-bg); color: var(--action-fg); border: 1px solid var(--action-bg); font-weight: 500; }   /* Publish: main action, white fill */
+:where(.page-draft, .page-draft-new) .btn.primary:hover { background: var(--action-bg-hover); }
 :where(.page-draft, .page-draft-new) .icon-btn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--r-md); color: var(--text-3); }
 :where(.page-draft, .page-draft-new) .icon-btn:hover { background: var(--bg-2); color: var(--text-1); }
 :where(.page-draft, .page-draft-new) .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success-fg); flex: none; }
 :where(.page-draft, .page-draft-new) .dot.muted { background: var(--text-4); }
 :where(.page-draft, .page-draft-new) .av { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
-:where(.page-draft, .page-draft-new) .btn.primary .dot { background: #2E9E5E; }
 
 /* Left rail */
 :where(.page-draft, .page-draft-new) .rail { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0 10px; }
