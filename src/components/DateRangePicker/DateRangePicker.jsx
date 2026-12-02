@@ -13,11 +13,12 @@ const short = d => `${MONTHS[d.getMonth()].slice(0, 3)} ${d.getDate()}`;
 export const rangeLabel = ([a, b]) => (same(a, b) ? short(a) : `${short(a)} – ${short(b)}`);
 
 const TODAY = day0(new Date());
+export const LAST30 = [add(TODAY, -29), TODAY];   // 30 days counting today; also where the picker starts
 const PRESETS = [
   ['Today', () => [TODAY, TODAY]],
   ['Yesterday', () => [add(TODAY, -1), add(TODAY, -1)]],
   ['Last 7 days', () => [add(TODAY, -6), TODAY]],
-  ['Last 30 days', () => [add(TODAY, -30), TODAY]],
+  ['Last 30 days', () => LAST30],
   ['Month to date', () => [new Date(TODAY.getFullYear(), TODAY.getMonth(), 1), TODAY]],
 ];
 
@@ -50,7 +51,7 @@ function Month({ year, month, from, to, hover, onPick, onHover, prev, next }) {
 export const presetName = r => PRESETS.find(([, f]) => { const [a, b] = f(); return same(a, r[0]) && same(b, r[1]); })?.[0];
 // triggerClass / renderTrigger(label) let a host style its own trigger (e.g. a card's "Last 30 days ▾" pill)
 export default function DateRangePicker({ value, onChange, align = 'right', triggerClass = 'dr-trigger', renderTrigger }) {
-  const [own, setOwn] = useState(() => PRESETS[3][1]());
+  const [own, setOwn] = useState(LAST30);
   const applied = value || own;
   const [open, setOpen] = useState(false), [draft, setDraft] = useState(applied), [hover, setHover] = useState(null);
   const [view, setView] = useState(() => new Date(applied[1].getFullYear(), applied[1].getMonth() - 1, 1));   // left month
