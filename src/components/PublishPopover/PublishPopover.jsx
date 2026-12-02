@@ -119,7 +119,7 @@ export default function PublishPopover({ name = 'my-site', published = false, st
   return (
     <>
       <button ref={btn} className={`btn primary pb-trigger${open ? ' is-open' : ''}`} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(o => !o)}>
-        {busy ? <><Loader2 className="pb-spin" />{update ? 'Updating…' : 'Publishing…'}</> : <><span className={`dot${live ? '' : ' muted'}`}></span>Publish</>}
+        {busy ? <><Loader2 className="pb-spin" />{update ? 'Updating…' : 'Publishing…'}</> : 'Publish'}
       </button>
       {open && <div ref={box} className={`ghp-pop pb-pop${(step === 'first' || (busy && !update)) ? ' pb-v2' : ''}`} role="dialog" aria-label="Publish">{body}</div>}
     </>

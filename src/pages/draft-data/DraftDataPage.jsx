@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { withTheme } from '../../lib/theme.js';
-import { Upload, ListFilter, ArrowDownUp, Palette, Group, EyeOff, Search, Bell, PanelRight, Table2, RotateCw, FolderCode, X, ChevronDown, Maximize2, Pencil, Trash2, Database, Plus, Mail } from 'lucide-react';
+import { Upload, ListFilter, ArrowDownUp, Palette, Group, EyeOff, Search, Bell, PanelRight, Table2, RotateCw, FolderCode, X, ChevronDown, Maximize2, Pencil, Trash2, Database, Plus } from 'lucide-react';
 import TabBar from '../../components/TabBar/TabBar.jsx';
 import { SettingsHost } from '../../components/Settings/Settings.jsx';
 import { EditorRail } from '../../components/Editor/Editor.jsx';
@@ -262,11 +262,6 @@ export default function DraftDataPage() {
                 <Link className="dt-btn dt-raised" to={withTheme(`/draft?p=${encodeURIComponent(p.name)}&ask=${encodeURIComponent('Add a contact form to the Contact page')}`)}><Plus />Add a form in chat</Link>
                 <button className="dt-btn"><Upload />Import data</button>
               </div>
-              <ul className="dt-none-ideas" aria-label="Ideas">
-                <li><Mail />Contact form on the Contact page</li>
-                <li><Bell />Newsletter sign-up in the footer</li>
-                <li><Table2 />Waitlist for a launch</li>
-              </ul>
             </div>
           </section>
         )}

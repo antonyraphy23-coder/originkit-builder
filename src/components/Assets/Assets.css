@@ -47,3 +47,7 @@
 
 /* no assets yet */
 .as-none { display: grid; place-items: center; padding: 28px 12px 20px; }
+
+/* empty: the message sits in the middle of the space under the drop zone */
+.as-body:has(> .as-none) { display: flex; flex-direction: column; }
+.as-body > .as-none { flex: 1; padding: 0 12px; }
