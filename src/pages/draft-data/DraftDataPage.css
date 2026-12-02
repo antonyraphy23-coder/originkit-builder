@@ -313,4 +313,7 @@
 
 /* no forms at all (?empty): one calm message in the middle of the table area */
 .dt-main.dt-none { display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; padding: 40px; background: none; overflow-y: auto; }
-.dt-fempty { margin: 4px 10px; color: var(--text-3); font-size: var(--fs-sm); }
+
+/* no forms yet: no sidebar, the empty state fills the workspace */
+.page-draft.is-data .workspace.dt.is-empty { grid-template-columns: minmax(0, 1fr); }
+.page-draft.is-data .workspace.dt.is-empty .dt-main { border-radius: inherit; }
