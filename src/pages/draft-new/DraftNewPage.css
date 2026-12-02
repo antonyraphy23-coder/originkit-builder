@@ -55,3 +55,12 @@
 .page-draft-new .bs-chips button .go { opacity: 0; margin-left: -4px; transition: opacity .15s; }
 .page-draft-new .bs-chips button:hover { background: var(--bg-3); border-color: var(--border-4); color: var(--text-1); }
 .page-draft-new .bs-chips button:hover .go { opacity: 1; }
+
+/* ?art= illustration options (BlankArt.jsx) */
+.page-draft-new .empty svg.ba { width: 340px; height: auto; margin-bottom: 18px; overflow: visible; }
+.ba-logo { filter: grayscale(1) brightness(1.15) contrast(.9); opacity: .55; }
+.ba-sprite { animation: ba-float 5s ease-in-out infinite; transform-box: fill-box; }
+@keyframes ba-float { 50% { translate: 0 -5px; } }
+.ba-ring { animation: ba-breathe 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ba-breathe { 50% { scale: 1.04; opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .ba-sprite, .ba-ring { animation: none; } }
