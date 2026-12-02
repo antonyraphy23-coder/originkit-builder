@@ -10,10 +10,6 @@
 .as-head { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 8px 0 16px; flex: none; }
 .as-head b { color: var(--text-1); font-weight: 500; }
 .as-count { flex: 1; color: var(--text-3); }
-.as-btn { height: 30px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-md); cursor: pointer;
-  background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-border); color: var(--btn-primary-fg); font: 500 var(--fs-sm) var(--font-ui); }
-.as-btn:hover { background: var(--btn-primary-bg-hover); }
-.as-btn svg.lucide { width: 14px; height: 14px; }
 .as-x { width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: var(--r-md); background: none; color: var(--text-3); cursor: pointer; }
 .as-x:hover { background: var(--row-hover); color: var(--text-1); }
 
@@ -51,3 +47,6 @@
 /* empty: the message sits in the middle of the space under the drop zone */
 .as-body:has(> .as-none) { display: flex; flex-direction: column; }
 .as-body > .as-none { flex: 1; padding: 0 12px; }
+
+/* drop zone pinned at the bottom of the window, outside the scroll */
+.as-foot { flex: none; padding: 0 12px 12px; }

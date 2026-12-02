@@ -312,9 +312,5 @@
 .dt-flist { gap: 2px; }
 
 /* no forms at all (?empty): one calm message in the middle of the table area */
-.dt-main.dt-none { display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; padding: 40px; background: var(--bg-0); overflow-y: auto; }
-.dt-none-box { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 420px; text-align: center; }
-.dt-none-box > b { color: var(--text-1); font-weight: 600; font-size: var(--fs-lg); }
-.dt-none-box > p { margin: 0; color: var(--text-3); font-size: var(--fs-sm); line-height: 1.55; }
-.dt-none-acts { display: flex; gap: 8px; margin-top: 12px; }
+.dt-main.dt-none { display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; padding: 40px; background: none; overflow-y: auto; }
 .dt-fempty { margin: 4px 10px; color: var(--text-3); font-size: var(--fs-sm); }

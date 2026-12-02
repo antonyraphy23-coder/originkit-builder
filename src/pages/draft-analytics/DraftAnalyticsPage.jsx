@@ -2,7 +2,7 @@
 // ponytail: sample numbers per range; the real ones come from the published site's analytics.
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { Upload, ExternalLink, RotateCw, Minus, Sparkles, ChartNoAxesCombined, Send, Link2, AtSign, Camera, MessageCircle } from 'lucide-react';
+import { Upload, ExternalLink, RotateCw, Minus, Sparkles, ChartNoAxesCombined, Send, Link2 } from 'lucide-react';
 import EmptyState from '../../components/EmptyState/EmptyState.jsx';
 import TabBar from '../../components/TabBar/TabBar.jsx';
 import { SettingsHost } from '../../components/Settings/Settings.jsx';
@@ -133,20 +133,21 @@ export default function DraftAnalyticsPage() {
         <header className="an-head">
           <h1>Analytics</h1>
           <a className="an-site" href={`https://${site}`} target="_blank" rel="noopener" data-tip="Open the live site">{site}<ExternalLink /></a>
-          <span className="an-online"><span className="dot" />0 online</span>
-          <span className="st-fill" />
-          <div className="seg an-range" role="tablist" aria-label="Range">
-            {Object.keys(RANGES).map(r => <button key={r} role="tab" aria-selected={range === r} className={range === r ? 'on' : undefined} onClick={() => setRange(r)}>{r}</button>)}
-          </div>
-          <button className="icon-btn" aria-label="Refresh" data-tip="Refresh"><RotateCw /></button>
+          {!params.has('empty') && <>   {/* no visits yet: nothing to filter or refresh, so only the title and the site show */}
+            <span className="an-online"><span className="dot" />0 online</span>
+            <span className="st-fill" />
+            <div className="seg an-range" role="tablist" aria-label="Range">
+              {Object.keys(RANGES).map(r => <button key={r} role="tab" aria-selected={range === r} className={range === r ? 'on' : undefined} onClick={() => setRange(r)}>{r}</button>)}
+            </div>
+            <button className="icon-btn" aria-label="Refresh" data-tip="Refresh"><RotateCw /></button>
+          </>}
         </header>
 
         {params.has('empty') ? (   // ?empty: published, no visits yet
           <div className="an-body an-none">
             <EmptyState icon={ChartNoAxesCombined} title="No visitors yet"
               text="Analytics starts counting once your site is published and someone opens it. Share your link to get the first visits."
-              actions={[{ icon: Send, label: 'Publish', primary: true }, { icon: Link2, label: 'Copy link', onClick: () => navigator.clipboard?.writeText(`https://${site}`) }]}
-              ideas={[[AtSign, 'Post the link on X or Threads'], [Camera, 'Add it to your Instagram bio'], [MessageCircle, 'Send it to a friend for feedback']]} />
+              actions={[{ icon: Send, label: 'Publish', primary: true }, { icon: Link2, label: 'Copy link', onClick: () => navigator.clipboard?.writeText(`https://${site}`) }]} />
           </div>
         ) : (
         <div className="an-body">
