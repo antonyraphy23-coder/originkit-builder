@@ -18,7 +18,7 @@ const BOARDS = {
     ['connect', 'Not connected', 'First click. One job: connect.'],
     ['form', 'New repository', 'Name and visibility, then push. Disconnect stays quiet under the button.'],
     ['taken', 'Name taken', 'Red field edge, a one-click fix, and push waits.'],
-    ['pushing', 'Pushing', 'Keeps going when the popover is closed.'],
+    ['pushing', 'Pushing', 'Keeps going when the popover is closed. In the app it runs, then shows Pushed.'],
     ['pushed', 'Pushed', 'The repository, its address to copy, and Open on GitHub.'],
     ['changes', 'Changes to push', 'Linked repository. The row opens the list of edits.'],
     ['behind', 'New commits on GitHub', 'Someone else pushed. Pull them in.'],
@@ -34,7 +34,7 @@ const BOARDS = {
   ] },
   publish: { title: 'Publish popover', file: 'src/components/PublishPopover/', param: 'publish', states: [
     ['first', 'First publish', 'Pick the address.'],
-    ['publishing', 'Publishing', 'Keeps going when closed; the top-bar button shows it.'],
+    ['publishing', 'Publishing', 'Keeps going when closed; the top-bar button shows it. In the app it runs, then shows Live.'],
     ['live', 'Live', 'Address to copy and Visit site.'],
     ['changes', 'Changes to publish', 'Update site.'],
     ['confirm', 'Unpublish?', 'Says what goes offline and what stays.'],
