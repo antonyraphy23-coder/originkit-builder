@@ -1,7 +1,8 @@
 // Assets popover: opens beside the rail's Assets button (anchor). Add images (drop or upload) and browse the project's images.
 // ponytail: images are the sample project posters plus anything uploaded this session (object URLs, not saved).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { X, Search, ImagePlus } from 'lucide-react';
+import { X, Search, ImagePlus, Images } from 'lucide-react';
+import EmptyState from '../EmptyState/EmptyState.jsx';
 import { PROJECTS } from '../../data/projects.js';
 import './Assets.css';
 
@@ -9,7 +10,7 @@ const SAMPLE = PROJECTS.filter(p => p.thumb).map(p => ({ name: p.name.toLowerCas
 
 export default function Assets({ anchor, onClose }) {
   const open = !!anchor;
-  const [images, setImages] = useState(SAMPLE);
+  const [images, setImages] = useState(() => (new URLSearchParams(location.search).has('empty') ? [] : SAMPLE));   // ?empty: a site with no assets yet
   const [q, setQ] = useState('');
   const [over, setOver] = useState(false);
   const input = useRef(null), box = useRef(null), last = useRef(null);
@@ -64,7 +65,8 @@ export default function Assets({ anchor, onClose }) {
                 </li>
               ))}
             </ul>
-          ) : <p className="as-empty">No images match “{q}”.</p>}
+          ) : q.trim() ? <p className="as-empty">No images match “{q}”.</p>
+            : <div className="as-none"><EmptyState compact icon={Images} title="No assets yet" text="Pictures the page shows appear here. Images you attach in the chat show up once the agent puts them on the page." /></div>}
         </div>
         <footer className="as-foot">   {/* drop zone pinned under the scrolling list */}
           <button className={`as-drop${over ? ' over' : ''}`} onClick={() => input.current.click()}>

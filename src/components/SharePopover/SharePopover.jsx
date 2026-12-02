@@ -1,7 +1,7 @@
 // Share button for the draft top bar and its popover (final design, 2026-12-02 — "A · Raised card"):
 // title + description · invite (email field with a role select inside, Invite beside it) · people with access (role select per person,
 // Remove access in it) · "How you work together" in its own raised card (Live / Sync) · darker footer: link access + Copy link.
-// Review: ?share opens it. state (lab): 'default' · 'solo' · 'inviting' · 'menu' · 'copied' pins one state. ponytail: sample people, nothing is sent; the real list comes from the project's members.
+// Review: ?share opens it; ?share=solo · inviting · menu · copied for a state. state (lab): 'default' · 'solo' · 'inviting' · 'menu' · 'copied' pins one state. ponytail: sample people, nothing is sent; the real list comes from the project's members.
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Link2, X, ArrowLeftRight, Check } from 'lucide-react';
 import './SharePopover.css';
@@ -59,7 +59,8 @@ function Menu({ menu, host, options, value, onPick, onClose }) {
   );
 }
 
-export default function SharePopover({ state, freeze = false }) {
+export default function SharePopover({ state: pinned, freeze = false }) {
+  const state = pinned || new URLSearchParams(location.search).get('share') || undefined;   // ?share=solo | inviting | menu | copied
   const [open, setOpen] = useState(() => !!state || new URLSearchParams(location.search).has('share'));
   const [people, setPeople] = useState(state === 'solo' ? [] : TEAM);
   const [email, setEmail] = useState(state === 'inviting' ? 'kai@studio.com, rae@studio.com' : '');

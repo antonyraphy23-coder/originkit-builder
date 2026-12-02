@@ -40,8 +40,7 @@ export function EditorRail({ pagesOpen = false, onPages, onAssets, assetsOpen = 
       <Link to={to('/draft/canvas')} className={`icon-btn${board ? ' on' : ''}`} aria-label="Canvas" aria-current={board ? 'page' : undefined} data-tip="Canvas" data-tip-side="right"><Frame /></Link>
       {onAssets && <button className={`icon-btn${assetsOpen ? ' on' : ''}`} aria-expanded={assetsOpen} aria-label="Assets" data-tip="Assets" data-tip-side="right" aria-haspopup="dialog" onClick={e => onAssets(e.currentTarget)}><Images /></button>}
       <Link to={to('/draft/data')} className={`icon-btn${data ? ' on' : ''}`} aria-label="Data" aria-current={data ? 'page' : undefined} data-tip="Data" data-tip-side="right"><Database /></Link>
-      {/* ponytail: the Analytics page isn't in the repo yet (still being designed); the button is a placeholder */}
-      <button className="icon-btn" aria-label="Analytics" data-tip="Analytics" data-tip-side="right"><ChartNoAxesCombined /></button>
+      <Link to={to('/draft/analytics')} className={`icon-btn${analytics ? ' on' : ''}`} aria-label="Analytics" aria-current={analytics ? 'page' : undefined} data-tip="Analytics" data-tip-side="right"><ChartNoAxesCombined /></Link>
       <hr className="rail-sep" />
       <button className="icon-btn" aria-label="Settings" data-tip="Settings" data-tip-side="right" onClick={() => emit('settings:open')}><Settings /></button>
     </nav>

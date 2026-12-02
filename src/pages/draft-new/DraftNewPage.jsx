@@ -47,7 +47,7 @@ export default function DraftNewPage() {
           <CanvasBar site="untitled-draft.originkit.site" />
           <div className={search !== firstSearch ? 'preview blank is-new' : 'preview blank'}>
             <div className="empty">
-              <BlankArt />
+              <BlankArt variant={params.get('art') || 'c'} />   {/* ripples is the chosen look; ?art=a|b|d shows the other options */}
               <b>Paste an image to use as a reference</b>
               <span>Or describe what you want in chat</span>
             </div>

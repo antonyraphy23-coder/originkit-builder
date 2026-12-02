@@ -41,6 +41,12 @@
   background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-fg); font-size: 10.5px; }
 .as-empty { margin-top: 20px; text-align: center; color: var(--text-3); }
 
+/* no assets yet */
+.as-none { display: grid; place-items: center; padding: 28px 12px 20px; }
+
+/* empty: the message sits in the middle of the space under the drop zone */
+.as-body:has(> .as-none) { display: flex; flex-direction: column; }
+.as-body > .as-none { flex: 1; padding: 0 12px; }
 
 /* drop zone pinned at the bottom of the window, outside the scroll */
 .as-foot { flex: none; padding: 0 12px 12px; }

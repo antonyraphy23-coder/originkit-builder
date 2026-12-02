@@ -17,4 +17,6 @@
 .ba-logo { filter: grayscale(1) brightness(1.15) contrast(.9); opacity: .55; }
 .ba-ring { animation: ba-breathe 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes ba-breathe { 50% { scale: 1.04; opacity: .55; } }
-@media (prefers-reduced-motion: reduce) { .ba-ring { animation: none; } }
+.ba-sprite { animation: ba-float 5s ease-in-out infinite; transform-box: fill-box; }
+@keyframes ba-float { 50% { translate: 0 -5px; } }
+@media (prefers-reduced-motion: reduce) { .ba-sprite, .ba-ring { animation: none; } }
