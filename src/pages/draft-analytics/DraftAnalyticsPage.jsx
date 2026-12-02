@@ -2,12 +2,15 @@
 // ponytail: sample numbers per range; the real ones come from the published site's analytics.
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { Upload, RefreshCw, ExternalLink, RotateCw, Minus, Sparkles, ChartNoAxesCombined, Send, Link2, AtSign, Camera, MessageCircle } from 'lucide-react';
+import { Upload, ExternalLink, RotateCw, Minus, Sparkles, ChartNoAxesCombined, Send, Link2, AtSign, Camera, MessageCircle } from 'lucide-react';
 import EmptyState from '../../components/EmptyState/EmptyState.jsx';
 import TabBar from '../../components/TabBar/TabBar.jsx';
 import { SettingsHost } from '../../components/Settings/Settings.jsx';
 import { EditorRail, ChatPanel } from '../../components/Editor/Editor.jsx';
 import StatusBar from '../../components/StatusBar/StatusBar.jsx';
+import GitHubPush from '../../components/GitHubPush/GitHubPush.jsx';
+import SharePopover from '../../components/SharePopover/SharePopover.jsx';
+import PublishPopover from '../../components/PublishPopover/PublishPopover.jsx';
 import { PROJECTS } from '../../data/projects.js';
 import '../draft/DraftPage.css';
 import './DraftAnalyticsPage.css';
@@ -116,10 +119,10 @@ export default function DraftAnalyticsPage() {
         current={{ name: p.name, href: pathname + search, thumb: p.thumb, edited: `Edited ${p.edited}` }}
         actions={
           <div className="tb-actions">
+            <GitHubPush name={p.name} />
             <button className="btn btn-outline"><Upload />Export</button>
-            <button className="btn btn-outline"><RefreshCw />Up to date</button>
-            <button className="btn btn-outline"><img className="av" src="/assets/avatar.png" alt="" />Share</button>
-            <button className="btn primary"><span className="dot"></span>Publish</button>
+            <SharePopover />
+            <PublishPopover name={p.name} published={p.status === 'Published'} />
           </div>
         }
       />

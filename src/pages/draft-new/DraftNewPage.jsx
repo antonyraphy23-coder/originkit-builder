@@ -6,6 +6,8 @@ import TabBar from '../../components/TabBar/TabBar.jsx';
 import { SettingsHost } from '../../components/Settings/Settings.jsx';
 import { EditorRail, CanvasBar, ChatPanel } from '../../components/Editor/Editor.jsx';
 import StatusBar from '../../components/StatusBar/StatusBar.jsx';
+import GitHubPush from '../../components/GitHubPush/GitHubPush.jsx';
+import SharePopover from '../../components/SharePopover/SharePopover.jsx';
 import Assets from '../../components/Assets/Assets.jsx';
 import LayersPanel from '../../components/Layers/Layers.jsx';
 import BlankStart from './BlankStart.jsx';
@@ -30,8 +32,9 @@ export default function DraftNewPage({ AssetsUI = Assets }) {   // AssetsUI: lab
         current={{ name, href: pathname + search, edited: 'Edited just now' }}
         actions={
           <div className="tb-actions">
+            <GitHubPush name={name} />
             <button className="btn btn-outline"><Upload />Export</button>
-            <button className="btn btn-outline"><img className="av" src="/assets/avatar.png" alt="" />Share</button>
+            <SharePopover />
             <button className="btn primary" disabled title="Build something first">Publish</button>
           </div>
         }

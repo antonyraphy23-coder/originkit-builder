@@ -34,7 +34,7 @@
 /* Skills › / Plugins › panel: header (search) · list · footer, each on its own tone */
 .am-sub { top: calc(100% + 8px); left: 288px; width: 344px; display: flex; flex-direction: column; max-height: 400px; overflow: hidden; }
 .am-head { padding: 10px; border-bottom: 1px solid var(--border-1); }
-.am-search { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: var(--r-md); background: var(--bg-inset); border: 1px solid var(--border-2); }
+.am-search { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: var(--r-lg); background: var(--bg-inset); border: 1px solid var(--border-2); }
 .am-search:focus-within { border-color: var(--border-3); }
 .am-search input { flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--text-1); font: 14px var(--font-ui); }
 .am-search input::placeholder { color: var(--text-4); }
@@ -50,7 +50,7 @@
 .am-opt .am-txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .am-opt .am-name { color: var(--text-1); font: 500 14px/1.3 var(--font-ui); }
 .am-opt .am-desc { color: var(--text-3); font-size: 12.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.am-opt .am-connect { flex: none; height: 26px; padding: 0 10px; border-radius: var(--r-md); background: var(--bg-4); border: 1px solid var(--border-4); color: var(--text-2); font: 500 12.5px var(--font-ui); display: grid; place-items: center; }
+.am-opt .am-connect { flex: none; height: 26px; padding: 0 10px; border-radius: var(--r-sm); background: var(--bg-4); border: 1px solid var(--border-4); color: var(--text-2); font: 500 12.5px var(--font-ui); display: grid; place-items: center; }
 .am-opt:hover .am-connect { border-color: var(--border-3); color: var(--text-1); }
 .am-opt.off .am-name { color: var(--text-2); }
 .am-opt.off .am-tile { opacity: .7; }

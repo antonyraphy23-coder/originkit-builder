@@ -11,7 +11,7 @@
   & .projects svg.lucide { width: 16px; height: 16px; stroke-width: 1.6; }
   & .proj-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
   & .proj-search { display: flex; align-items: center; gap: 8px; width: 260px; height: 36px; padding: 0 12px;
-    border-radius: var(--r-md); background: #232325; border: 1px solid #333335; color: #8F8F8F; }
+    border-radius: var(--r-lg); background: #232325; border: 1px solid #333335; color: #8F8F8F; }
   & .proj-search input { flex: 1; min-width: 0; outline: none; color: #F2F2F2; }
   & .proj-search input::placeholder { color: #8F8F8F; }
   & .proj-tabs { display: flex; gap: 4px; }
@@ -107,7 +107,7 @@
 
   /* Toolbar right: sort + grid/list */
   & .proj-sort { position: relative; display: flex; align-items: center; }
-  & .proj-sort select { appearance: none; height: 36px; padding: 0 32px 0 34px; border-radius: var(--r-md); background: none; border: 1px solid transparent;
+  & .proj-sort select { appearance: none; height: 36px; padding: 0 32px 0 34px; border-radius: var(--r-lg); background: none; border: 1px solid transparent;
     color: var(--text-2); font: 15px var(--font-ui); cursor: pointer; }
   & .proj-sort select:hover { background: var(--bg-2); color: var(--text-1); }
   & .proj-sort select:focus-visible { outline: none; border-color: var(--border-3); }
@@ -116,7 +116,7 @@
   & .proj-sort svg.lucide:first-child { left: 10px; }
   & .proj-sort svg.lucide:last-child { right: 10px; width: 14px; height: 14px; }
   & .proj-view { display: flex; gap: 2px; padding: 2px; border-radius: var(--r-md); border: 1px solid var(--border-1); }
-  & .proj-view button { width: 32px; height: 30px; display: grid; place-items: center; border-radius: var(--r-sm); color: var(--text-3); cursor: pointer; }
+  & .proj-view button { width: 32px; height: 30px; display: grid; place-items: center; border-radius: 7px;   /* 10 − 1 − 2 */ color: var(--text-3); cursor: pointer; }
   & .proj-view button:hover { color: var(--text-1); }
   & .proj-view button[aria-pressed="true"] { background: var(--bg-3); color: var(--text-1); }
   & .proj-view svg.lucide { width: 16px; height: 16px; color: currentColor; }

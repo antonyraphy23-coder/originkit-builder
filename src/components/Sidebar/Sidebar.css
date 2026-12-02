@@ -127,7 +127,7 @@
   &.page > .statusbar.statusbar { grid-area: 3 / 2 / 4 / 3; padding: 0 8px 0 0; }   /* lines up with the main panel edges */
   & .tabbar { display: flex; padding: 0 12px 0 17px; background: var(--side);   /* alignment + gap come from TabBar.css (stretch, 0) */
     font: 15px var(--font); color: #8A8A8A; }
-  & .tb-btn { width: 26px; height: 26px; border-radius: var(--r-md); display: grid; place-items: center; color: var(--text-4); }
+  & .tb-btn { width: 26px; height: 26px; border-radius: var(--r-sm); display: grid; place-items: center; color: var(--text-4); }
   & .tb-btn:hover { background: var(--bg-2); color: var(--text-2); }
   & .tb-btn svg.lucide { width: 15px; height: 15px; stroke-width: 1.6; }
   & .tb-btn:last-child svg.lucide { width: 17px; height: 17px; }

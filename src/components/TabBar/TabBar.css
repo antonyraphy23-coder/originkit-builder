@@ -43,7 +43,7 @@
 
 /* Shared tab bar basics, so any page can carry the tab bar (homes also style it in their own sheets) */
 .tabbar { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 17px; background: var(--bg-0); font: 13px var(--font-ui); color: var(--text-3); }
-.tabbar .tb-btn { width: 26px; height: 26px; border: 0; border-radius: var(--r-md); display: grid; place-items: center; background: none; color: var(--text-4); cursor: pointer; }
+.tabbar .tb-btn { width: 26px; height: 26px; border: 0; border-radius: var(--r-sm); display: grid; place-items: center; background: none; color: var(--text-4); cursor: pointer; }
 .tabbar .tb-btn:hover { background: var(--bg-2); color: var(--text-2); }
 .tabbar .tb-btn svg.lucide { width: 15px; height: 15px; stroke-width: 1.6; }
 .tabbar .tb-btn:last-of-type svg.lucide { width: 17px; height: 17px; }

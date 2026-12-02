@@ -26,7 +26,7 @@
 .ext-sec { padding: 12px 8px 6px; color: var(--text-3); font-size: var(--fs-xs); display: flex; justify-content: space-between; }
 .ext-row { display: flex; align-items: center; gap: 12px; padding: 9px 8px; border-radius: var(--r-lg); }
 .ext-row:hover { background: var(--bg-2); }
-.ext-tile { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 8px;
+.ext-tile { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: var(--r-md);
   background: var(--bg-3); border: 1px solid var(--border-2); color: var(--text-1); font-weight: 500; font-size: 12px; }
 .ext-tile svg { width: 15px; height: 15px; }
 .ext-tile svg.lucide { color: var(--text-1); }
@@ -36,7 +36,7 @@
 .ext-meta { color: var(--text-4); font-size: 11px; }
 .ext-ok { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--success-fg); }
 .ext-ok::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.ext-connect { height: 28px; padding: 0 10px; border-radius: var(--r-md); border: 1px solid var(--border-2); background: none;
+.ext-connect { height: 28px; padding: 0 10px; border-radius: var(--r-sm); border: 1px solid var(--border-2); background: none;
   color: var(--text-1); font: 500 12.5px var(--font-ui); cursor: pointer; flex: none; }
 .ext-connect:hover { background: var(--row-hover); border-color: var(--border-3); }
 .ext-tog { position: relative; width: 30px; height: 18px; flex: none; border-radius: 999px; border: 1px solid var(--border-3); background: var(--bg-4); cursor: pointer; padding: 0; }
@@ -99,7 +99,7 @@
 .ext.window-filter .ext-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 
 /* Quick popover: summary line, capped list, See all, Set up → Manage */
-.ext-manage { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 6px 0 8px; border: 0; border-radius: var(--r-md); background: none;
+.ext-manage { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 6px 0 8px; border: 0; border-radius: var(--r-sm); background: none;
   color: var(--text-3); font: 12.5px var(--font-ui); cursor: pointer; }
 .ext-manage:hover { background: var(--row-hover); color: var(--text-1); }
 .ext .ext-manage svg.lucide { width: 14px; height: 14px; color: currentColor; }
@@ -108,7 +108,7 @@
 .sf-main { position: relative; }
 .sf-head { position: relative; padding: 14px 16px 12px; border-bottom: 1px solid var(--border-1); }
 .sf-head .ext-x { position: absolute; top: 10px; right: 10px; }
-.sf-back { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px 0 4px; margin: 0 0 8px -4px; border: 0; border-radius: var(--r-md);
+.sf-back { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px 0 4px; margin: 0 0 8px -4px; border: 0; border-radius: var(--r-sm);
   background: none; color: var(--text-3); font: 12.5px var(--font-ui); cursor: pointer; }
 .sf-back:hover { background: var(--bg-2); color: var(--text-1); }
 .sf-back svg.lucide { width: 14px; height: 14px; }

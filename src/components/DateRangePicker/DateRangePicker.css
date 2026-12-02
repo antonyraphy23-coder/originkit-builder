@@ -16,7 +16,7 @@
 .dr-month { width: 210px; }
 .dr-month header { display: flex; align-items: center; justify-content: space-between; height: 30px; }
 .dr-month header b { color: var(--text-1); font-weight: 600; font-size: var(--fs-sm); }
-.dr-nav { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; color: var(--text-3) !important; }
+.dr-nav { width: 24px; height: 24px; display: grid; place-items: center; border-radius: var(--r-sm); color: var(--text-3) !important; }
 .dr-nav:hover:not(:disabled) { background: var(--bg-3) !important; color: var(--text-1) !important; }
 .dr-nav:disabled { visibility: hidden; }
 .dr-nav svg.lucide { width: 14px; height: 14px; }

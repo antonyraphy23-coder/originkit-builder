@@ -1,0 +1,15 @@
+/* GitHub — all states: a board of cropped top bars, each holding the real popover pinned to one state */
+.page-draft.lab-tp { display: block; height: auto; overflow: visible; min-height: 100vh; padding: 56px 64px; background: var(--bg-inset); color: var(--text-2); font: var(--fs-sm) var(--font-ui); }
+.page-draft.lab-tp > * { position: static; }   /* the draft page pins its direct children */
+.lab-tp h1 { margin: 0 0 6px; color: var(--text-1); font: 600 var(--fs-xl) var(--font-ui); }
+.lab-tp > p { margin: 0 0 36px; color: var(--text-3); }
+.lab-tp .tp-grid { display: grid; grid-template-columns: repeat(4, 420px); gap: 20px; align-items: start; }
+.lab-tp .cell { display: grid; gap: 6px; }
+.lab-tp .cell > b { color: var(--text-1); font-weight: 500; margin-top: 8px; }
+.lab-tp .cell > span { color: var(--text-3); }
+
+/* the top bar's right end, cropped; tall enough for the tallest state (Name taken) */
+.tp-stage { position: relative; height: 500px; border-radius: var(--r-xl); background: var(--bg-0); border: 1px solid var(--border-2); overflow: hidden; }
+.tp-stage .tb-actions { position: absolute; top: 10px; right: 12px; display: flex; gap: 6px; }
+.tp-stage .tb-actions .btn { height: 30px; padding: 0 11px; }
+.tp-stage .ghp-trigger { width: 30px; height: 30px; border: 1px solid var(--border-3); background: var(--bg-3); color: var(--text-1); }

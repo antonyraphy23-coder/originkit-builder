@@ -100,7 +100,7 @@
 .dt-table :is(tr:hover, tr.sel, .selecting tr) td.c-idx .dt-num, .dt-table td.c-idx:focus-within .dt-num { visibility: hidden; }
 /* expand button in the first cell (on hover) opens the entry */
 .dt-table td.c-first { position: relative; padding-right: 44px; }
-.dt-expand { position: absolute; top: 7px; right: 8px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: var(--r-md); border: 1px solid var(--border-3);
+.dt-expand { position: absolute; top: 7px; right: 8px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: var(--r-sm); border: 1px solid var(--border-3);
   background: var(--bg-2); color: var(--text-2); cursor: pointer; opacity: 0; transition: opacity .1s, background-color .12s, color .12s; }
 .dt-table.h-short .dt-expand { top: 6px; }
 .dt-expand svg.lucide { width: 13px; height: 13px; }
@@ -298,7 +298,7 @@
 
 /* active settings: one chip per setting under the toolbar (label · value | ×), then Clear all */
 .dt-chips { display: flex; align-items: center; gap: 8px; padding: 0 10px; border-bottom: 1px solid var(--border-2); min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.dt-chip { display: inline-flex; align-items: stretch; height: 28px; flex: none; border-radius: var(--r-lg); border: 1px solid var(--border-3); background: var(--bg-2); overflow: hidden; }
+.dt-chip { display: inline-flex; align-items: stretch; height: 28px; flex: none; border-radius: var(--r-sm); border: 1px solid var(--border-3); background: var(--bg-2); overflow: hidden; }
 .dt-chip button { border: 0; background: none; cursor: pointer; font-size: var(--fs-sm) !important; transition: background-color .12s, color .12s; }
 .dt-chip-body { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; color: var(--text-1); white-space: nowrap; }
 .dt-chip-body span { color: var(--text-3); }

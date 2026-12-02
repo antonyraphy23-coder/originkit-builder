@@ -62,7 +62,7 @@
 
 /* zoom */
 .bd-zoom { position: absolute; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: var(--r-md); background: var(--bg-2); border: 1px solid var(--border-3); }
-.bd-zoom button { width: 26px; height: 26px; display: grid; place-items: center; border: 0; border-radius: 7px; background: none; color: var(--text-2); cursor: pointer; }
+.bd-zoom button { width: 26px; height: 26px; display: grid; place-items: center; border: 0; border-radius: 6px;   /* 10 − 1 − 3 */ background: none; color: var(--text-2); cursor: pointer; }
 .bd-zoom button:hover { background: var(--bg-4); color: var(--text-1); }
 .bd-zoom svg.lucide { width: 14px; height: 14px; }
 .bd-zoom span { min-width: 44px; text-align: center; color: var(--text-1); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
@@ -175,7 +175,7 @@
 .bd-canvas .canvas-bar .right { gap: 8px; }
 .bd-grp { display: flex; align-items: center; gap: 2px; padding: 2px; border-radius: var(--r-lg); background: var(--bg-2); border: 1px solid var(--border-2); }
 .bd-tools.bd-bar-tools.bd-grp { padding: 2px; background: var(--bg-2); border: 1px solid var(--border-2); border-radius: var(--r-lg); gap: 2px; }
-.bd-grp > .icon-btn, .bd-grp > button, .bd-grp > .bd-imp > button { width: 30px; height: 30px; border-radius: var(--r-md); }
+.bd-grp > .icon-btn, .bd-grp > button, .bd-grp > .bd-imp > button { width: 30px; height: 30px; border-radius: 9px; }   /* 12 − 1 − 2 */
 .bd-grp > .icon-btn + .icon-btn, .bd-grp > button + .bd-imp { position: relative; }
 .bd-grp .icon-btn:hover, .bd-bar-tools.bd-grp > button:hover, .bd-bar-tools.bd-grp > .bd-imp > button:hover { background: var(--bg-4); color: var(--text-1); box-shadow: none; }
 .bd-bar-tools.bd-grp > button.on, .bd-bar-tools.bd-grp > .bd-imp > button.on { background: var(--bg-5); color: var(--text-1); box-shadow: none; }
@@ -183,7 +183,7 @@
 /* Paste options (?paste=a|b|c) */
 /* A · tabs */
 .bd-ptabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 3px; border-radius: var(--r-lg); background: var(--field-bg); border: 1px solid var(--field-border); }
-.bd-tools .bd-ptabs button { width: auto; height: 32px; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: var(--r-md); color: var(--text-3); font: inherit; font-size: var(--fs-sm); }
+.bd-tools .bd-ptabs button { width: auto; height: 32px; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 8px;   /* 12 − 1 − 3 */ color: var(--text-3); font: inherit; font-size: var(--fs-sm); }
 .bd-tools .bd-ptabs button svg.lucide { width: 15px; height: 15px; }
 .bd-tools .bd-ptabs button:hover { color: var(--text-1); background: none; }
 .bd-tools .bd-ptabs button[aria-selected="true"] { background: var(--bg-4); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-3); }

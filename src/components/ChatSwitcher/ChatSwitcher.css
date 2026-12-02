@@ -38,13 +38,13 @@
 .cs-pop.wide { left: 8px; right: 8px; width: auto; }
 @keyframes cs-in { from { opacity: 0; transform: translateY(-4px); } }
 .cs-search { display: flex; gap: 6px; padding: 10px 10px 6px; }
-.cs-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: var(--r-lg);
+.cs-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: var(--r-md);
   background: var(--field-bg); border: 1px solid var(--field-border); transition: border-color .12s; }
 .cs-field:focus-within { border-color: var(--field-border-focus); }
 .cs-field svg.lucide { width: 14px !important; height: 14px !important; color: var(--text-3); }
 .cs-field input { flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--text-1); font: var(--fs-sm) var(--font-ui); }
 .cs-field input::placeholder { color: var(--field-placeholder); }
-.cs-new { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: var(--r-lg); background: var(--bg-3) !important; border: 1px solid var(--border-3) !important; }
+.cs-new { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: var(--r-md); background: var(--bg-3) !important; border: 1px solid var(--border-3) !important; }
 .cs-new:hover { background: var(--bg-4) !important; }
 .cs-scroll { overflow-y: auto; padding: 0 6px 8px; scrollbar-width: thin; min-height: 0; }
 .cs-group h4 { display: flex; align-items: center; gap: 5px; margin: 10px 8px 4px; color: var(--text-3); font: 500 var(--fs-xs) var(--font-ui); }
@@ -73,14 +73,14 @@
 
 /* D · compact select */
 .cs-d { gap: 8px; padding: 0 10px; }
-.cs-select { flex: 1; min-width: 0; height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 12px; border-radius: var(--r-lg);
+.cs-select { flex: 1; min-width: 0; height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 12px; border-radius: var(--r-md);
   background: var(--bg-3) !important; border: 1px solid var(--border-2) !important; color: var(--text-1) !important; font-size: var(--fs-sm) !important; text-align: left; transition: background-color .12s, border-color .12s; }
 .cs-select span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .cs-select svg.lucide { width: 14px; height: 14px; color: var(--text-3); transition: transform .15s; }
 .cs-select:hover { background: var(--bg-4) !important; }
 .cs-select.on { background: var(--bg-4) !important; border-color: var(--border-4) !important; }
 .cs-select.on svg.lucide { transform: rotate(180deg); }
-.cs-sq { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: var(--r-lg); background: var(--bg-3) !important; border: 1px solid var(--border-2) !important; color: var(--text-2) !important; transition: background-color .12s; }
+.cs-sq { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: var(--r-md); background: var(--bg-3) !important; border: 1px solid var(--border-2) !important; color: var(--text-2) !important; transition: background-color .12s; }
 .cs-sq:hover { background: var(--bg-4) !important; color: var(--text-1) !important; }
 .cs-plain { left: 10px; right: 50px; width: auto; max-height: 300px; margin: 0; padding: 6px; list-style: none; overflow-y: auto; scrollbar-width: thin; display: block; }
 .cs-plain li { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 10px; border-radius: var(--r-md); color: var(--text-1); font-size: var(--fs-sm); cursor: pointer; transition: background-color .1s; }
@@ -109,14 +109,14 @@
 
 /* E · tabs inside a field */
 .cs-e { gap: 8px; padding: 0 10px; }
-.cs-tabfield { flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; gap: 2px; padding: 0 2px 0 3px; border-radius: var(--r-lg);
+.cs-tabfield { flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; gap: 2px; padding: 0 2px 0 3px; border-radius: var(--r-md);
   background: var(--bg-2); border: 1px solid var(--border-2); transition: border-color .12s; }
 .cs-tabfield.on { border-color: var(--border-4); }
 .cs-tabfield .cs-strip { gap: 2px; mask-image: linear-gradient(90deg, #000 78%, transparent); }
 .cs-tabfield .cs-tab { height: 26px; max-width: 132px; padding: 0 2px 0 9px; font-size: var(--fs-xs); }
 .cs-tabfield .cs-tab:hover { background: var(--bg-3); }
 .cs-tabfield .cs-tab.on { background: var(--bg-4); border-color: var(--border-3); }
-.cs-more { width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: var(--r-md); color: var(--text-3) !important; transition: background-color .12s, color .12s; }
+.cs-more { width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: var(--r-sm); color: var(--text-3) !important; transition: background-color .12s, color .12s; }
 .cs-more:hover { background: var(--bg-3) !important; color: var(--text-1) !important; }
 .cs-more svg.lucide { width: 14px !important; height: 14px !important; transition: transform .15s; }
 .cs-more[aria-expanded="true"] svg.lucide { transform: rotate(180deg); }
@@ -175,3 +175,5 @@
 .cs-tabfield .cs-tab:hover { background: var(--bg-3); }
 .cs-tabfield .cs-tab.on { background: var(--bg-4); border-color: var(--border-4); }
 .cs-tabfield .cs-more:hover { background: var(--bg-3) !important; }
+
+.cs-group.pinned .cs-row { border-radius: 7px; }   /* concentric: 12 − 1 − 4 */

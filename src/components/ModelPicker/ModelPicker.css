@@ -142,7 +142,7 @@
 .su-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--text-1); }
 .su-bar.warn > span { background: var(--warning-fg); }
 .su-pfoot .su-bar { grid-column: 1; height: 4px; }
-.su-plink { grid-row: 1 / span 2; grid-column: 2; height: 26px; padding: 0 10px; border: 1px solid var(--border-4); border-radius: var(--r-md); background: none;
+.su-plink { grid-row: 1 / span 2; grid-column: 2; height: 26px; padding: 0 10px; border: 1px solid var(--border-4); border-radius: var(--r-sm); background: none;
   color: var(--text-1); font: 500 var(--fs-xs) var(--font-ui); cursor: pointer; }
 .su-plink:hover { background: var(--bg-4); }
 

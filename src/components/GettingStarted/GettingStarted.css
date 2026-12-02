@@ -9,7 +9,7 @@
 .gs-row .gs-count { margin-left: auto; color: var(--text-3); font-weight: 400; font-size: 13px; font-variant-numeric: tabular-nums; }
 .gs-row .gs-count { height: 28px; display: flex; align-items: center; }
 /* hover: the count gives way to a square › button */
-.gs-go { display: none; width: 28px; height: 28px; margin-left: auto; place-items: center; border-radius: var(--r-md); background: var(--bg-3); color: var(--text-2); }
+.gs-go { display: none; width: 28px; height: 28px; margin-left: auto; place-items: center; border-radius: var(--r-sm); background: var(--bg-3); color: var(--text-2); }
 .gs-row:hover .gs-count, .gs-row:focus-visible .gs-count { display: none; }
 .gs-row:hover .gs-go, .gs-row:focus-visible .gs-go { display: grid; }
 .gs-go svg.lucide { width: 15px; height: 15px; }
@@ -23,7 +23,7 @@
 .gs.open { position: relative; }
 .gs-head { display: flex; align-items: center; gap: 2px; padding: 0 4px 0 6px; color: var(--text-1); font: 500 14px var(--font-ui); }
 .gs-head > span { flex: 1; }
-.gs-icon { width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: var(--r-md); background: none; color: var(--text-3); cursor: pointer; }
+.gs-icon { width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-3); cursor: pointer; }
 .gs-icon:hover, .gs-icon[aria-expanded="true"] { background: var(--bg-3); color: var(--text-1); }
 /* ⋯ menu: a small pop-up under the button (overlay surface, one step up + border) */
 .gs-menu { position: absolute; top: 46px; right: 8px; z-index: 5; min-width: 168px; padding: 4px; border-radius: var(--r-lg);
