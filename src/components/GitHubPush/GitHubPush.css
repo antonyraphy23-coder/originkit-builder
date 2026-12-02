@@ -190,7 +190,7 @@
 .ghp-card .path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; }
 .ghp-card .path .owner { color: var(--text-3); }
 .ghp-card .path .owner i { font-style: normal; padding: 0 4px 0 5px; }
-.ghp-card .path b { color: var(--text-1); font-weight: 600; }
+.ghp-card .path b { color: var(--text-1); font-weight: 500; }
 .ghp-badge { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border-radius: var(--r-pill); border: 1px solid var(--border-3); color: var(--text-3); font-size: 11.5px; }
 .ghp-badge svg.lucide { width: 11px; height: 11px; }
 .ghp-card .meta { display: flex; align-items: center; gap: 5px; color: var(--text-3); font-size: 12px; }
