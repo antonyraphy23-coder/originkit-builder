@@ -138,3 +138,7 @@
 .pb-url-top:focus-within { box-shadow: none; }
 .pb-url:has(.pb-url-top:focus-within) { border-color: var(--field-border-focus); }
 .pb-url-top input:focus-visible { outline: 0; }
+
+/* design system's own sizes (2026-12-03, see GitHubPush.css): popover 16 in every state; the pencil is a button inside a field: rounded-chip 8 (DESIGN.md) */
+.ghp-pop.pb-pop.pb-v2 { border-radius: var(--r-xl); }
+.ghp-pop.pb-v2 .pb-edit { border-radius: var(--r-sm); }
