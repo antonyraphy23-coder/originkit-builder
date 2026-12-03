@@ -357,7 +357,7 @@ The prototype is what we copy; these are the owner's own calls (30 Nov 2026 unle
 - Corners are the prototype's ("Corners"; 2 Dec 2026), but for marks (4, a checkbox too, which the prototype draws round)
   and the Mac window's corner.
 - The GitHub, Share and Publish popovers are on that scale too, not the tighter corners (12, with 8 on buttons and cards)
-  their designs were drawn with (3 Dec 2026).
+  their designs were drawn with (3 Dec 2026). Their Private / Public and Live / Sync toggles' segments follow the track (9), not `rounded-tag`.
 - Shortcuts are `Kbd` caps everywhere, where the prototype has plain grey text. Labels never end in "…" (28 Nov).
 - A tree's group lines run under each row's glyph, where the prototype draws them under its chevron: ours hides the
   chevrons until the tree is pointed at (2 Dec 2026; "Trees").
@@ -669,7 +669,8 @@ Every builder surface uses these instead of its own classes.
   `aria-pressed`).
 - **Segmented** (`ui/Segmented.tsx`): its colours are the prototype's (2 Dec 2026): a `home-0` track ringed `home-line-1`,
   the chosen segment `home-3` ringed `home-line-2` with 500 `home-fg-1` words, the others `home-fg-3`. `inset` is the top
-  bar popovers': a `home-inset` track ringed `home-line-3`, 3 in, 32 tall, its segments 26 (`rounded-tag`), the chosen
+  bar popovers': a `home-inset` track ringed `home-line-3`, 3 in, 32 tall, its segments 26, concentric with the track
+  (`rounded-[calc(var(--radius-field)-3px)]`, 9; the owner's call, 3 Dec 2026: 4 in a 12 track looked boxy), the chosen
   one raised on `home-5` ringed `home-line-4`. An option may carry a 14px glyph and a tooltip.
 - **Tooltip** (`ui/Tooltip.tsx`; the owner's calls, 30 Nov and 1 Dec 2026, its look the builder UI prototype's):
   `<Tooltip label>` around one control: 12/16 medium `home-fg-1` (`font-home`) on `home-2`, radius 10, 8 beside and 5
