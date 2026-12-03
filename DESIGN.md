@@ -1212,8 +1212,9 @@ Every builder surface uses these instead of its own classes.
   of window (240 under), `home-2` with its own line laid over the panel's at the left, top and foot, a `shadow-edge-strong` ring over what's in it, not a border (`PANEL_CARD`, ui/PanelHeader.tsx; the owner's call, 30 Nov 2026), radius 14 but for its bottom right. Its header 48: the title 500 13.5/20, 26px icon buttons (14px glyphs,
   `home-4` hovered), no line under it (the owner's call, 2 Dec 2026). Body 6 in. A group's label is 32 tall, 6 over
   it, 10 in, 500 12/18 `home-fg-3`, its + on hover. **Pages**: 28px rows, radius 6, 10 in, a 14px file glyph 8 before 13.5/20
-  `home-fg-2` at half strength (`home-4` and full `home-fg-1` hovered; the designer's softer unselected, 2 Dec 2026), the
-  one in view 500 `home-fg-1`, a press shows it; a `home-line-3` line 8 under them
+  a quieter grey, halfway from `home-fg-2` to `home-fg-3`, its glyph `home-fg-4`: a step down, never a fade, as the other
+  pages aren't disabled (`home-4` and `home-fg-1` hovered; the owner's call, 3 Dec 2026, in place of half opacity), the
+  one in view 500 `home-fg-1` on `home-5`, a press shows it; a `home-line-3` line 8 under them
   (`ui/PageItem.tsx`; an imported codebase's page also has its address, 400 12/16 `home-fg-4` at the right, which gives way
   to the title and to the ⋯ drawn over it on hover, and a page under another's address 14 further in). At the
   card's foot, under the scrolling list, the project's framework (`FrameworkNote`; the owner's call, 3 Dec 2026, in place
