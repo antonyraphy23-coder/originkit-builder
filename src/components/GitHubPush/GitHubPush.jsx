@@ -187,7 +187,7 @@ export default function GitHubPush({ name: initial = 'my-site', state, freeze = 
         onClick={() => setOpen(o => !o)}>
         <GitHubMark className="ghp-mark" />{!open && (step === 'pushing' || step === 'changes') && <span className={`ghp-busy${step === 'changes' ? ' waiting' : ''}`} aria-hidden="true" />}
       </button>
-      {open && <div ref={box} className="ghp-pop" role="dialog" aria-label="GitHub">{body}</div>}
+      {open && <div ref={box} className="ghp-pop ghp-git" role="dialog" aria-label="GitHub">{body}</div>}
     </>
   );
 }

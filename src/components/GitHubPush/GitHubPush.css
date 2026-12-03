@@ -353,3 +353,17 @@
 
 /* nested corners: never sharper than 6px */
 .ghp-pop:not(.pb-v2) .ghp-seg-ds button, .ghp-pop:not(.pb-v2) .ghp-copy { border-radius: 6px; }
+
+/* ===== Top-bar popovers to DESIGN.md (2026-12-03, "Top bar popovers" + "Corners"): popover 16 · buttons 36 at 10, the band's way out 32 ·
+   typing fields 36 at 12 · cards and messages 12 · a button inside a field or card 8 · the inset toggle 32 tall, 3 in, 26px segments concentric (12 − 3 = 9).
+   GitHub (.ghp-git) and Publish (.pb-pop) in every state; Share is in SharePopover.css ===== */
+.ghp-pop:is(.ghp-git, .pb-pop) { border-radius: var(--r-xl); }
+.ghp-pop:is(.ghp-git, .pb-pop) .ghp-field { height: 36px; border-radius: var(--r-lg); }
+.ghp-pop:is(.ghp-git, .pb-pop) :is(.ghp-repo, .ghp-card, .ghp-facts, .ghp-msg, .pb-url) { border-radius: var(--r-lg); }
+.ghp-pop:is(.ghp-git, .pb-pop) :is(.ghp-x, .ghp-btn, .ghp-band .ghp-leave, .ghp-copy) { border-radius: var(--r-md); }
+.ghp-pop:is(.ghp-git, .pb-pop) :is(.ghp-btn, .ghp-btn.wide, .ghp-band .ghp-btn.ghp-go, .ghp-btn.pb-go) { height: 36px; border-radius: var(--r-md); }
+.ghp-pop:is(.ghp-git, .pb-pop) .ghp-band .ghp-leave { height: 32px; }
+.ghp-pop:is(.ghp-git, .pb-pop) .ghp-seg-ds { height: 32px; padding: 3px; gap: 3px; border: 0; border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--border-3); }
+.ghp-pop:is(.ghp-git, .pb-pop) .ghp-seg-ds button { height: 26px; border-radius: calc(var(--r-lg) - 3px); }   /* concentric with the 12px track, 3 in */
+.ghp-pop:is(.ghp-git, .pb-pop) .ghp-seg-ds button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--border-4); }
+.ghp-pop:is(.ghp-git, .pb-pop) :is(.ghp-own .ghp-disc, .ghp-suggest) { border-radius: var(--r-sm); }
