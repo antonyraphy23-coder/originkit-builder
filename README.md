@@ -23,7 +23,7 @@ Pages are dark by default. Add `?theme=light` to any URL for the light theme.
 | Draft — blank | `/draft/new` | `src/pages/draft-new/` |
 | Draft — editor (layers panel open, rail → Pages toggles it) | `/draft` | `src/pages/draft/` |
 | Draft — data (rail → database icon): form entries | `/draft/data` | `src/pages/draft-data/` |
-| Draft — analytics (rail → chart icon): the no-visitors state only, charts still in design | `/draft/analytics` | `src/pages/draft-analytics/` |
+| Draft — analytics (rail → chart icon): numbers over a line you pick a day from, that day by the hour, map, pages, sources, technology | `/draft/analytics` | `src/pages/draft-analytics/` |
 | Draft — canvas (rail → frame icon): frames side by side, ask Claude about any of them | `/draft/canvas` | `src/pages/draft-canvas/` |
 | Settings — usage / account | `/settings` · `/settings/account` | `src/pages/settings/` |
 
@@ -50,7 +50,7 @@ To add one: give the component a `state` prop and a `?param`, then add a row in 
 | Share popover | `/draft?share` · `=solo` · `inviting` · `menu` · `copied` |
 | Publish popover | `/draft?publish=first` · `publishing` · `live` · `changes` · `confirm` |
 | Assets with no images | `/draft?p=Glimmer%20Vale&assets&empty` |
-| Analytics with no visitors | `/draft/analytics?p=Glimmer%20Vale` |
+| Analytics with no visitors | `/draft/analytics?p=Glimmer%20Vale&empty` |
 | Blank draft: other illustrations (options, not chosen) | `/draft/new?art=a` · `b` · `d` |
 | Data: an entry open · a form with no entries · no forms at all | `/draft/data?p=Glimmer%20Vale&row=0` · `&form=launch` · `&empty` |
 
