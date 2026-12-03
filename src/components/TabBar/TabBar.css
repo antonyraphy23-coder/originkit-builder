@@ -79,7 +79,7 @@
 
 /* Close (×): clearly visible on hover, on every tab.
    Busy tab: a spinner sits in the ×'s place; hovering shows the × again (like Onlook). */
-.tabbar .tab .tab-x { width: 20px; height: 20px; margin-right: 0; border-radius: var(--r-md);   /* 5px from the tab's top and right edge */ color: var(--text-2); }
+.tabbar .tab .tab-x { width: 20px; height: 20px; margin-right: 0; border-radius: 6px;   /* 5px from the tab's top and right edge */ color: var(--text-2); }
 .tabbar .tab .tab-x svg { width: 14px; height: 14px; stroke-width: 2; }
 .tabbar .tab.active .tab-x { color: var(--text-1); }   /* × only on hover, even on the active tab */
 .tabbar .tab .tab-x:hover { background: var(--bg-5); color: var(--text-1); }
