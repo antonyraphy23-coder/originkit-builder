@@ -100,4 +100,4 @@
 
 /* Claude, when it's named as who made a version: its mark before the word (the owner's call, 3 Dec 2026: Claude's icon wherever it's needed) */
 .vh-by { display: inline-flex; align-items: center; gap: 4px; }
-.vh-by .vh-claude { width: 12px; height: 12px; flex: none; background: var(--warning-fg); -webkit-mask: url('/assets/brands/claude.svg') center / contain no-repeat; mask: url('/assets/brands/claude.svg') center / contain no-repeat; }   /* the mark in Claude's amber, as its dots */
+.vh-by .vh-claude { width: 12px; height: 12px; flex: none; background: var(--claude); -webkit-mask: url('/assets/brands/claude.svg') center / contain no-repeat; mask: url('/assets/brands/claude.svg') center / contain no-repeat; }   /* the mark in Claude's own orange */

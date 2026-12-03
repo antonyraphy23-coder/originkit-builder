@@ -63,6 +63,7 @@
   --success-fg: #5CC98A;  --success-bg: rgb(60 180 110 / .14);  --success-border: rgb(60 180 110 / .28);
   --warning-fg: #E8B04A;  --warning-bg: rgb(232 176 74 / .14);  --warning-border: rgb(232 176 74 / .28);
   --danger-fg:  #F0716B;  --danger-bg:  rgb(240 113 107 / .14); --danger-border:  rgb(240 113 107 / .28);
+  --claude: #D97757;   /* Claude's own orange: its mark wherever Claude is named (brands/claude.svg is colourless, drawn as a mask in this) */
   --neutral-fg: var(--text-2); --neutral-bg: var(--bg-3); --neutral-border: var(--border-2);
 
   /* Fields — inputs, selects, search boxes and joined condition rows. A field is RECESSED into the deepest well
