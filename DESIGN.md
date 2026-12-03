@@ -2023,7 +2023,7 @@ Every builder surface uses these instead of its own classes.
   synced copy from a teammate or another Mac; `home-6` filled for you; `home-fg-1` for the current one, a `home-fg-1` ring when it's a
   synced copy), a 3px gap of the row's own fill round it so it stands off the line. The words: the title says **what changed** (never
   "Synced with…": where it came from is the second line) 500 13.5/19.5 `home-fg-1`, one line; when · who 12/16 `home-fg-3`
-  ("Claude", "You", "Synced from Maya"; "Claude" with Claude's 12px mark before it in Claude's own orange (`claude`, #D97757), 4 apart, here and wherever Claude is named); the sections it touched 12/16 `home-fg-4`; then, 6 under, the current one's **Current**
+  ("Claude", "You", "Synced from Maya"; "Claude" with Claude's 12px mark before it in Claude's own orange (`brand-claude`, #D97757), 4 apart, here and wherever Claude is named); the sections it touched 12/16 `home-fg-4`; then, 6 under, the current one's **Current**
   pill (11/16 500 `home-fg-1` on `home-4` in a `home-line-3` ring, its 5px dot, `rounded-tag`) and a **Published** tag
   (11/18 500 `home-success` on `home-success-wash`, `rounded-tag`, its tooltip where and when it went live). Hovered `home-2`.
   **Pressed, a version is picked**: it rises as a card (`home-3` in a `home-line-3` ring) and, 10 under its words, one joined 28px
