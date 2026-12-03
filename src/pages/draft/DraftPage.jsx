@@ -12,6 +12,7 @@ import PublishPopover from '../../components/PublishPopover/PublishPopover.jsx';
 import LayersPanel from '../../components/Layers/Layers.jsx';
 import Assets from '../../components/Assets/Assets.jsx';
 import { PROJECTS } from '../../data/projects.js';
+import { useVersions, all, lookOf } from '../../components/VersionHistory/versions.js';
 import './DraftPage.css';
 
 export default function DraftPage() {
@@ -23,6 +24,7 @@ export default function DraftPage() {
   const [layers, setLayers] = useState(() => !params.has('assets'));   // rail → Pages toggles the Layers panel; arriving for Assets (from Data / Analytics) opens just the assets window
   const [assets, setAssets] = useState(params.has('assets') ? 'auto' : null);   // rail → Assets: the button it opens beside ('auto' = ?assets review)
 
+  const { V, CURRENT } = useVersions(), shownLook = lookOf(all(V).find(v => v.id === CURRENT)?.look ?? 0);   // the preview shows the current version (a restore changes it)
   useEffect(() => { document.title = `${p.name} — OriginKit`; }, [p.name]);
 
   return (
@@ -45,7 +47,7 @@ export default function DraftPage() {
         {layers && <LayersPanel site={`${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.originkit.site`} onClose={() => setLayers(false)} />}
         <section className="canvas">
           <CanvasBar pages={['Home', 'Work', 'About', 'Contact']} site={`${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.originkit.site`} />
-          <div className="preview" style={{ backgroundImage: p.thumb ? `url("${p.thumb}")` : 'none' }} />
+          <div className="preview" style={{ backgroundImage: p.thumb ? `url("${p.thumb}")` : 'none', ...shownLook, transition: 'filter .4s ease' }} />
         </section>
 
         {/* thread left empty for now; the real one streams from the agent */}

@@ -7,7 +7,7 @@ import {
   Grid2x2Plus,
   SquareDashedMousePointer, X,
   CodeXml, Eye, Crosshair,
-  Ellipsis, RotateCcw, ChevronLeft, ChevronRight,
+  Ellipsis, ChevronRight,
   SquareArrowOutUpRight, Maximize2,
 } from 'lucide-react';
 import { emit, on } from '../../lib/bus.js';
@@ -19,6 +19,9 @@ import { LOGOS } from '../../data/logos.js';
 const ClaudeMark = () => <svg className="claude-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={LOGOS.claude} /></svg>;
 import { withTheme } from '../../lib/theme.js';
 import { isNewUser } from '../../data/projects.js';
+import VersionHistory from '../VersionHistory/VersionHistory.jsx';
+import VersionPreview from '../VersionPreview/VersionPreview.jsx';
+import RestoreToast from '../VersionHistory/RestoreToast.jsx';
 import './Editor.css';
 
 // Optional: pagesOpen / onPages toggle a layers panel from the Pages button (shown "on" only while it's open); onAssets adds an Assets button that opens the assets window.
@@ -293,9 +296,10 @@ function DeviceMenu({ device, setDevice }) {
 
 // Canvas bar "⋯": play / pause the page's animations, and version history (a second view inside the same menu).
 // ponytail: sample versions; Restore is visual only until versions are saved for real.
-const VERSIONS = [['Current', 'Just now', 'You'], ['Hero copy and button', '2 hours ago', 'Claude'], ['Work grid, 3 columns', 'Yesterday, 6:14 PM', 'Claude'], ['First draft', 'Nov 26, 11:02 AM', 'Claude']];
-function MoreMenu({ paused, onPause, code, onCode }) {   // ⋯ : View code / Back to preview · Pause animations · Version history
-  const [open, setOpen] = useState(false), [view, setView] = useState('menu');
+const VHQ = new URLSearchParams(location.search);   // ?vh opens Version history; ?vp opens the version preview window (&vp-mode=changes)
+function MoreMenu({ paused, onPause, code, onCode }) {   // ⋯ : View code / Back to preview · Pause animations · Version history (beside the menu)
+  const [open, setOpen] = useState(VHQ.has('vh')), [view, setView] = useState(VHQ.has('vh') ? 'versions' : 'menu');
+  const [preview, setPreview] = useState(VHQ.has('vp') ? { id: 2, mode: VHQ.get('vp-mode') === 'changes' ? 'changes' : 'view' } : null);   // the version preview window
   const wrap = useRef(null);
   useEffect(() => {
     if (!open) { setView('menu'); return; }
@@ -307,7 +311,7 @@ function MoreMenu({ paused, onPause, code, onCode }) {   // ⋯ : View code / Ba
   return (
     <div className="pp cb-more" ref={wrap}>
       <button className={`icon-btn${open ? ' on' : ''}`} aria-label="More" aria-haspopup="menu" aria-expanded={open} data-tip={open ? undefined : 'More'} onClick={() => setOpen(v => !v)}><Ellipsis /></button>
-      {open && view === 'menu' && (
+      {open && (
         <div className="pp-menu cb-more-menu" role="menu" data-surface="overlay">
           <button role="menuitemcheckbox" aria-checked={code} className="pp-item" onClick={() => { onCode(!code); setOpen(false); }}>
             {code ? <Eye /> : <CodeXml />}<span>{code ? 'Back to preview' : 'View code'}</span>{code ? <em className="cb-badge">Code</em> : <i />}
@@ -315,23 +319,15 @@ function MoreMenu({ paused, onPause, code, onCode }) {   // ⋯ : View code / Ba
           <button role="menuitemcheckbox" aria-checked={paused} className="pp-item" onClick={e => { onPause(!paused, e.currentTarget); setOpen(false); }}>
             {paused ? <Play /> : <Pause />}<span>{paused ? 'Play animations' : 'Pause animations'}</span>{paused ? <em className="cb-badge">Paused</em> : <i />}
           </button>
-          <button role="menuitem" className="pp-item" onClick={() => setView('versions')}><History /><span>Version history</span><ChevronRight className="cb-go" /></button>
+          <button role="menuitem" aria-expanded={view === 'versions'} className={`pp-item${view === 'versions' ? ' on' : ''}`} onClick={() => setView(v => (v === 'versions' ? 'menu' : 'versions'))} onPointerEnter={() => setView('versions')}><History /><span>Version history</span><ChevronRight className="cb-go" /></button>
         </div>
       )}
-      {open && view === 'versions' && (
-        <div className="pp-menu cb-more-menu cb-versions" role="dialog" aria-label="Version history" data-surface="overlay">
-          <header><button className="cb-back" aria-label="Back" onClick={() => setView('menu')}><ChevronLeft /></button><b>Version history</b></header>
-          <ul>
-            {VERSIONS.map(([name, when, who], i) => (
-              <li key={name} className={i === 0 ? 'cur' : undefined}>
-                <span className="cb-vdot" aria-hidden="true" />
-                <div><b>{name}</b><em>{when} · {who}</em></div>
-                {i === 0 ? <span className="cb-badge">Current</span> : <button className="cb-restore"><RotateCcw />Restore</button>}
-              </li>
-            ))}
-          </ul>
-        </div>
+      {open && view === 'versions' && (   // beside the menu, as its sub-menu
+        <div className="cb-vh"><VersionHistory state={VHQ.get('vh') === 'loading' || VHQ.get('vh') === 'empty' ? VHQ.get('vh') : 'list'} onBack={() => setView('menu')}
+          onPreview={v => { setOpen(false); setPreview({ id: v.id, mode: 'view' }); }} onChanges={v => { setOpen(false); setPreview({ id: v.id, mode: 'changes' }); }} onRestored={() => setOpen(false)} /></div>
       )}
+      <RestoreToast />
+      {preview && <VersionPreview start={preview.id} mode={preview.mode} onClose={() => setPreview(null)} />}
     </div>
   );
 }
