@@ -53,7 +53,7 @@ export function RankedLegend({ items, hot, onHot, cols = 3, unit = v => fmt(v), 
   return (
     <ul className="hp-legend" style={{ '--cols': cols }} onPointerLeave={() => onHot(null)}>
       {items.map((it, i) => (
-        <li key={it.name} className={hot == null ? undefined : hot === i ? 'on' : 'dim'} onPointerEnter={() => onHot(i)}>
+        <li key={it.name} className={hot == null ? undefined : hot === i ? 'on' : 'dim'} style={{ '--w': `${(it.value / Math.max(...items.map(x => x.value))) * 100}%` }} onPointerEnter={() => onHot(i)}>
           <span className="n">{it.other ? '··' : String(i + 1).padStart(2, '0')}</span>
           {it.flag ? <span className="flag" aria-hidden="true">{it.flag}</span> : <span className="sw" style={{ background: colors[i] }} />}
           <span className="name">{it.name}</span>

@@ -581,3 +581,31 @@
 .vb-chartwrap .ex-card { background: none; border: 0; padding: 0; }
 .ex-two-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }   /* version B: Top pages · Technology, the hour chart full width below */
 .vb-chart { position: relative; }
+
+/* ── design-system version (cards-ds): one raised card per widget (bg-2, border-2, 16px corners), 48px header with a
+   13px title, the widget sits straight on the card (no inner panel), 20px edges; bars in token greys, the active one solid ── */
+.ex-ds { --panel: var(--bg-2); }
+.ex-ds .ex-shell { padding: 0; border-radius: var(--r-xl); background: var(--bg-2); border: 1px solid var(--border-2); box-shadow: none; }
+.ex-ds .ex-shell > header, .ex-ds .ex-shell.has-ctl > header { height: 48px; padding: 0 20px; gap: 8px; }
+.ex-ds .ex-shell > header b { font: 500 var(--fs-sm)/1 var(--font-ui); letter-spacing: 0; color: var(--text-1); }
+.ex-ds .ex-shell > header svg { width: 16px; height: 16px; color: var(--text-3); stroke-width: 1.75; }
+.ex-ds .ex-inner { border: 0; border-radius: 0 0 calc(var(--r-xl) - 1px) calc(var(--r-xl) - 1px); background: none; box-shadow: none; }
+.ex-ds .ex-inner > .ex-card, .ex-ds .ex-inner > .hp > .hp-card, .ex-ds .ex-stat { padding: 4px 20px 20px !important; }
+.ex-ds .ex-stat strong { font: 600 24px/1 var(--font-ui); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--text-1); }
+.ex-ds .ex-stat span { font-size: var(--fs-sm); line-height: 16px; letter-spacing: 0; color: var(--text-3); }
+.ex-ds .ex-read strong { font-weight: 600; }
+.ex-ds .ex-read { color: var(--text-3); }
+/* hour bars */
+.ex-ds .kb-chart { margin-top: 28px; column-gap: 12px; grid-template-columns: minmax(0, 1fr) 32px; }
+.ex-ds .kb-bars { -webkit-mask-image: none; mask-image: none; }
+.ex-ds .kb-grid { background: var(--border-1); }
+.ex-ds .kb-col i { width: 64%; min-height: 4px; border: 0; border-radius: 4px 4px 0 0; background: var(--bg-4); box-shadow: none; }
+.ex-ds .kb-col:hover:not(.on) i { background: var(--bg-5); }
+.ex-ds .kb-col.on i { background: var(--text-1); box-shadow: none; }
+.ex-ds .kb-guide { height: 1px; margin-bottom: -.5px; background: repeating-linear-gradient(90deg, var(--text-3) 0 4px, transparent 4px 8px); }
+.ex-ds .kb-guide::before { width: 5px; height: 5px; left: -2.5px; top: -2px; background: var(--text-1); }
+.ex-ds .kb-guide em { height: 28px; top: -14px; padding: 0 10px; border-radius: var(--r-sm); font: 500 var(--fs-xs)/1 var(--font-ui); color: var(--text-1);
+  background: var(--menu-bg); border: 1px solid var(--border-3); box-shadow: 0 8px 24px rgb(0 0 0 / .35); }
+.ex-ds .kb-y span, .ex-ds .kb-x span { font-size: var(--fs-xs); color: var(--text-3); }
+.ex-ds .kb-x { margin-top: 10px; }
+.vb-modal > header em { font-style: normal; }

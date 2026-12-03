@@ -1,10 +1,14 @@
 // Analytics explorations (/lab/analytics-overview | -map | -bento): the /draft/analytics editor shell around one of the
 // Explore layouts (./Explore.jsx). Chat suggestions prefill the composer, like the real page.
 import { useState } from 'react';
-import { Upload, RefreshCw, ExternalLink, RotateCw, Sparkles } from 'lucide-react';
+import { Upload, ExternalLink, RotateCw, Sparkles } from 'lucide-react';
 import TabBar from '../../../components/TabBar/TabBar.jsx';
 import { EditorRail, ChatPanel } from '../../../components/Editor/Editor.jsx';
 import StatusBar from '../../../components/StatusBar/StatusBar.jsx';
+import { SettingsHost } from '../../../components/Settings/Settings.jsx';
+import GitHubPush from '../../../components/GitHubPush/GitHubPush.jsx';
+import SharePopover from '../../../components/SharePopover/SharePopover.jsx';
+import PublishPopover from '../../../components/PublishPopover/PublishPopover.jsx';
 import { PROJECTS } from '../../../data/projects.js';
 import Explore from './Explore.jsx';
 import ExploreClassic from './ExploreClassic.jsx';
@@ -26,10 +30,10 @@ export default function AnalyticsLab({ children, classic }) {   // classic: 'ove
         current={{ name: p.name, href: location.pathname, thumb: p.thumb, edited: `Edited ${p.edited}` }}
         actions={
           <div className="tb-actions">
+            <GitHubPush name={p.name} />
             <button className="btn btn-outline"><Upload />Export</button>
-            <button className="btn btn-outline"><RefreshCw />Up to date</button>
-            <button className="btn btn-outline"><img className="av" src="/assets/avatar.png" alt="" />Share</button>
-            <button className="btn primary"><span className="dot"></span>Publish</button>
+            <SharePopover />
+            <PublishPopover name={p.name} published />
           </div>
         }
       />
@@ -54,6 +58,7 @@ export default function AnalyticsLab({ children, classic }) {   // classic: 'ove
         </ChatPanel>
       </main>
       <StatusBar draft published={site} />
+      <SettingsHost />
     </div>
   );
 }

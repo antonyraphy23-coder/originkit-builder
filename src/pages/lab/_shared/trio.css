@@ -1,0 +1,253 @@
+/* Analytics trio (AnalyticsTrio.jsx). Tokens only. Greys for data; green / red only on changes. 20px card padding, 16px gaps. */
+.tr-body { flex: 1; min-height: 0; overflow-y: auto; padding: 20px; scrollbar-width: thin; scrollbar-color: var(--border-3) transparent; container-type: inline-size; }
+.tr { display: grid; gap: 16px; align-content: start; min-width: 0; color: var(--text-2); font: var(--fs-sm)/1.4 var(--font-ui); font-variant-numeric: tabular-nums; }
+.tr button { font: inherit; color: inherit; text-align: left; border: 0; background: none; cursor: pointer; }
+.tr button:focus-visible, .tr-line:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tr-card { min-width: 0; border-radius: var(--r-xl); background: var(--bg-2); border: 1px solid var(--border-2); }
+.tr-card > header, .tr-hours > header { display: flex; align-items: center; min-height: 32px; gap: 12px; }
+.tr-card > header b, .tr-hours > header b { color: var(--text-1); font-weight: 500; }
+.tr-card > header > span, .tr-hours > header > span { margin-left: auto; color: var(--text-3); font-size: var(--fs-xs); }
+.tr-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.tr-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tr-live .dot { background: var(--success-fg); }
+.tr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tr .good { color: var(--success-fg); } .tr .bad { color: var(--danger-fg); }
+.tr .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-1); }
+.nm i { margin-right: 8px; font-style: normal; }
+
+/* tabs: the app's segmented control at 12px */
+.is-analytics .tr-seg { width: max-content; border-radius: var(--r-md); }
+.is-analytics .tr-seg button { width: auto; height: 24px; padding: 0 10px; border-radius: 6px; font-size: var(--fs-xs); }
+.tr-delta { display: inline-flex; align-items: center; gap: 2px; color: var(--text-3); font-size: var(--fs-xs); font-weight: 500; white-space: nowrap; }
+.tr-delta svg { width: 12px; height: 12px; stroke-width: 2.25; }
+
+/* line chart */
+.tr-line { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: var(--r-sm); cursor: crosshair; touch-action: pan-y; }
+.tr-line svg { position: absolute; inset: 0; display: block; }
+.tr-line text { fill: var(--text-3); font: 12px var(--font-ui); }
+.tr-line .grid { stroke: var(--border-1); }
+.tr-line path { stroke-linejoin: round; stroke-linecap: round; }
+.tr-line .now { fill: none; stroke: var(--text-1); stroke-width: 2; }
+.tr-line .part { stroke-dasharray: 2 5; }
+.tr-line .prev { fill: none; stroke: var(--text-4); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.tr-line .all { fill: none; stroke: var(--text-4); stroke-width: 1.5; }
+.tr-line .cross { stroke: var(--text-3); }
+.tr-line circle { fill: var(--text-1); stroke: var(--bg-2); stroke-width: 2; }
+.tr-line circle.dim { fill: var(--text-4); }
+.tr-ago { position: absolute; bottom: 2px; transform: translateX(-50%); padding: 0 10px; height: 24px; line-height: 24px; border-radius: var(--r-pill); background: var(--bg-5); color: var(--text-1); font-size: var(--fs-xs); white-space: nowrap; pointer-events: none; }
+.tr-tip { position: absolute; z-index: 2; display: grid; gap: 6px; min-width: 168px; margin-left: 14px; padding: 10px 12px; border-radius: var(--r-md); background: var(--menu-bg); border: 1px solid var(--border-3); box-shadow: 0 12px 30px rgb(0 0 0 / .4); font-size: var(--fs-xs); pointer-events: none; }
+.tr-tip.left { margin-left: -14px; transform: translateX(-100%); }
+.tr-tip b { color: var(--text-3); font-weight: 400; }
+.tr-tip span, .tr-key span { display: flex; align-items: center; gap: 8px; color: var(--text-1); white-space: nowrap; }
+.tr-tip strong { margin-left: auto; padding-left: 16px; font-weight: 500; }
+.tr-tip i, .tr-key i { width: 10px; height: 2px; border-radius: 1px; background: var(--text-1); }
+.tr-tip .dim, .tr-key .dim { color: var(--text-3); } .tr-tip .dim i, .tr-key .dim i { background: var(--text-4); }
+
+/* 1 · joined: the metric you pick lifts out of the same panel the chart sits on */
+.tr-panel { padding: 8px 8px 12px; }
+.tr-metrics { display: flex; gap: 4px; }
+.tr-metrics > button:not(.tr-cmp) { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: baseline; gap: 6px 10px; min-width: 188px; padding: 12px 16px 14px; border-radius: 8px;   /* 16 − 1 − 8, rounded up to our step */ }
+.tr-metrics > button:hover { background: var(--bg-3); }
+.tr-metrics > button.on { background: var(--bg-4); }
+.tr-metrics span:first-child { grid-column: 1 / -1; color: var(--text-3); }
+.tr-metrics strong { color: var(--text-2); font: 500 28px/1 var(--font-ui); letter-spacing: -.02em; }
+.tr-metrics .on strong, .tr-metrics .on span:first-child { color: var(--text-1); }
+.tr .tr-cmp { align-self: start; display: inline-flex; align-items: center; gap: 8px; height: 32px; margin: 4px 4px 0 auto; padding: 0 12px; border-radius: 8px; color: var(--text-4); font-size: var(--fs-xs); white-space: nowrap; }
+.tr-cmp i { width: 16px; border-top: 1.5px dashed currentColor; }
+.tr .tr-cmp[aria-checked="true"] { color: var(--text-2); }
+.tr-panel .tr-line { margin: 20px 12px 0; }
+.tr-list { padding: 12px 12px 12px; }
+.tr-list > header { padding: 0 8px; }
+.tr-list > header:has(.tr-seg) { padding-left: 0; }
+.tr-list ul, .tr-side ul, .tr-diff ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.tr-list li, .tr-side li button { position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px; width: 100%; height: 36px; padding: 0 8px; border-radius: 6px; overflow: hidden; }
+.tr-list li::before, .tr-side li button::before { content: ''; position: absolute; z-index: -1; inset: 0 auto 0 0; width: var(--w); min-width: 4px; border-radius: inherit; background: var(--bg-4); transition: width .25s ease; }
+.tr li em { font-style: normal; color: var(--text-3); font-size: var(--fs-xs); }
+.tr li strong { min-width: 44px; text-align: right; color: var(--text-1); font-weight: 500; }
+.tr .tr-more { display: block; height: 32px; margin-top: 4px; padding: 0 8px; border-radius: 6px; color: var(--text-3); font-size: var(--fs-xs); }
+.tr .tr-more:hover { color: var(--text-1); }
+
+/* 2 · explore: one screen, no page scroll; the chart takes whatever height is left */
+.tr-body-explore { padding: 16px 16px 16px 20px; overflow: hidden; }
+.tr-explore { height: 100%; grid-template-columns: minmax(0, 1fr) 332px; align-content: stretch; gap: 24px; }
+.tr-left { display: grid; grid-template-rows: 32px auto minmax(0, 1fr) auto; gap: 16px; min-width: 0; min-height: 0; padding-top: 4px; }
+.tr-who { display: flex; align-items: center; gap: 12px; color: var(--text-3); }
+.tr .tr-chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; max-width: 280px; padding: 0 10px 0 12px; border-radius: var(--r-md); background: var(--bg-4); }
+.tr .tr-chip:hover { background: var(--bg-5); }
+.tr-chip svg { flex: none; width: 14px; height: 14px; color: var(--text-3); }
+.tr-nums { display: flex; gap: 40px; }
+.tr-nums button { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 6px 10px; padding: 0; border-radius: var(--r-sm); }
+.tr-nums span:first-child { grid-column: 1 / -1; color: var(--text-3); }
+.tr-nums strong { color: var(--text-4); font: 500 34px/1 var(--font-ui); letter-spacing: -.03em; }
+.tr-nums button:hover strong { color: var(--text-2); }
+.tr-nums .on strong, .tr-nums .on span:first-child { color: var(--text-1); }
+.tr-explore .tr-line circle { stroke: var(--bg-1); }
+.tr-key { display: flex; gap: 20px; padding-left: 44px; font-size: var(--fs-xs); }
+.tr-sides { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.tr-side { display: grid; grid-template-rows: auto minmax(0, 1fr); flex: 0 1 auto; min-height: 120px; padding: 12px; }
+.tr-side ul { align-content: start; overflow-y: auto; scrollbar-width: none; }
+.tr-key { min-height: 18px; }
+.tr-side li button:hover { background: var(--bg-3); } .tr-side li button:focus-visible { outline-offset: -2px; }
+.tr-side li .off::before { background: var(--bg-3); } .tr-side li .off .nm, .tr-side li .off strong { color: var(--text-3); }
+.tr-side li .on { box-shadow: inset 0 0 0 1px var(--border-4); } .tr-side li .on::before { background: var(--bg-6); }
+
+/* 3 · days: pick a column, read that day */
+.tr-cal { padding: 16px 20px; }
+.tr-cal > header { align-items: baseline; }
+.tr-cal > header strong { margin-right: 8px; color: var(--text-1); font: 500 28px/1 var(--font-ui); letter-spacing: -.02em; }
+.tr-cal > header div span { color: var(--text-3); }
+.tr-usual { display: inline-flex; align-items: center; gap: 8px; } .tr-usual i { width: 14px; height: 2px; border-radius: 1px; background: var(--text-3); }
+.tr-bars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gap); height: 196px; margin-top: 36px; }
+.tr-bars button { position: relative; display: flex; align-items: flex-end; padding: 0; }
+.tr-bars button > i { width: 100%; border-radius: 4px 4px 0 0; background: var(--bg-5); transition: background .12s; }
+.tr-bars button:hover > i { background: var(--border-4); }
+.tr-bars .on > i, .tr-bars .on:hover > i { background: var(--text-1); }
+.tr-bars .now:not(.on) > i { background: repeating-linear-gradient(-45deg, var(--bg-5) 0 3px, transparent 3px 6px); }   /* today, still counting */
+.tr-bars .out:not(.on) > i { opacity: .45; } .tr-bars.many s { display: none; }   /* outside the picked range · too thin for the usual marks */
+.tr-bars s { position: absolute; left: -1px; right: -1px; height: 2px; margin-bottom: -1px; background: var(--text-3); pointer-events: none; }
+.tr-bars .on s { background: var(--bg-0); box-shadow: 0 0 0 1px var(--bg-2); }
+.tr-bars em { position: absolute; left: 50%; transform: translateX(-50%); margin-bottom: 6px; color: var(--text-3); font-size: var(--fs-xs); font-style: normal; }
+.tr-bars .on em { color: var(--text-1); font-weight: 500; }
+.tr-x { position: relative; height: 16px; margin-top: 8px; color: var(--text-3); font-size: var(--fs-xs); }
+.tr-x span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.tr-stood { display: flex; align-items: center; gap: 8px; margin-top: 20px; color: var(--text-3); font-size: var(--fs-xs); }
+.tr-stood span { margin-right: 4px; }
+.tr .tr-stood button { display: inline-flex; gap: 8px; align-items: center; height: 32px; padding: 0 12px; border-radius: var(--r-md); background: var(--bg-3); border: 1px solid var(--border-2); color: var(--text-2); }
+.tr .tr-stood button:hover { background: var(--bg-4); } .tr .tr-stood .on { background: var(--bg-5); border-color: var(--border-4); color: var(--text-1); }
+.tr-stood b { font-weight: 500; }
+.tr-day { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; padding: 16px 20px; }
+.tr-sum { display: grid; align-content: start; }
+.tr-nav { display: flex; align-items: center; } .tr-nav div { display: grid; margin-right: auto; } .tr-nav b { color: var(--text-1); font-weight: 500; } .tr-nav span { color: var(--text-3); font-size: var(--fs-xs); }
+.tr .tr-nav .icon-btn { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-md); color: var(--text-2); } .tr .tr-nav .icon-btn:hover:not(:disabled) { background: var(--bg-4); } .tr .tr-nav .icon-btn:disabled { color: var(--border-4); cursor: default; } .tr-nav svg { width: 16px; height: 16px; }
+.tr-sum .big { margin-top: 20px; color: var(--text-1); font: 500 44px/1 var(--font-ui); letter-spacing: -.035em; }
+.tr-sum p { margin: 12px 0 0; color: var(--text-3); text-wrap: balance; } .tr-sum p b { color: var(--text-1); font-weight: 500; } .tr-sum p b.good { color: var(--success-fg); } .tr-sum p b.bad { color: var(--danger-fg); }
+.tr-hours .plot { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 4px; align-items: end; height: 112px; margin-top: 8px; }
+.tr-hours .plot i { border-radius: 3px 3px 0 0; background: var(--bg-5); transition: height .25s ease; } .tr-hours .plot i:hover { background: var(--border-4); } .tr-hours .plot .on { background: var(--text-2); }
+.tr-hours .ax { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 8px; color: var(--text-3); font-size: var(--fs-xs); }
+.tr-diff { padding: 12px 20px 16px; } .tr-diff ul { gap: 0; margin-top: 4px; }
+.tr-diff li { display: flex; align-items: center; gap: 12px; height: 32px; }
+.tr-diff li em { min-width: 44px; text-align: right; font-size: var(--fs-sm); } .tr-diff li em.good { color: var(--success-fg); } .tr-diff li em.bad { color: var(--danger-fg); }
+
+@container (max-width: 860px) { .tr-3, .tr-2 { grid-template-columns: minmax(0, 1fr); } .tr-day { grid-template-columns: minmax(0, 1fr); gap: 24px; } .tr-metrics { flex-wrap: wrap; } .tr-nums { gap: 24px; } .tr-explore { grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; } }
+@media (prefers-reduced-motion: reduce) { .tr * { transition: none !important; } }
+
+/* 4 · mix: the two day widgets in design-system cards. Both charts use one frame (.mx-plot), so their lines, scales and right
+   edges match; the day card splits where the three number cards above it do */
+.ex-ds .ex-shell > header .tr-when { color: var(--text-3); }
+.tr-mix .ex-shell > header > :is(b, .tr-when) { font-family: var(--font-ui); font-size: var(--fs-sm); line-height: 20px; letter-spacing: 0; }   /* title and note share one line */
+.tr-mix .tr-nav { gap: 4px; margin-right: -8px; }
+.tr-mix .tr-nav .icon-btn { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-2); cursor: pointer; }
+.tr-mix .tr-nav .icon-btn:hover:not(:disabled) { background: var(--bg-4); color: var(--text-1); } .tr-mix .tr-nav .icon-btn:disabled { color: var(--border-4); cursor: default; }
+.tr-mix .tr-nav .icon-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tr.mx-days, .tr.mx-day { padding: 8px 20px 20px; }
+.mx-days .tr-stood { margin: 0; }
+
+.mx-plot { display: grid; grid-template-columns: minmax(0, 1fr) 32px; column-gap: 12px; align-content: end; min-width: 0; }
+.mx-area, .mx-y { position: relative; height: 200px; margin-top: 24px; }   /* 24: room for a label above a bar that reaches the top line */
+.mx-area .ln { position: absolute; left: 0; right: 0; height: 1px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .09) 0 3px, transparent 3px 8px); }   /* the design-system chart's dashed lines */
+.mx-y span { position: absolute; right: 0; transform: translateY(50%); color: var(--text-3); font-size: var(--fs-xs); line-height: 1; }
+.mx-plot .tr-x { grid-column: 1; margin-top: 12px; }
+
+/* the day line: the design-system line chart, with the picked day kept in place */
+.mx-days .mx-area, .mx-days .mx-y { height: 260px; }   /* = H in DayLine */
+.mx-line { position: absolute; inset: 0; cursor: pointer; border-radius: var(--r-sm); }
+.mx-line:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
+.mx-line svg { position: absolute; inset: 0; }
+.mx-line .ex-lline { stroke: var(--text-2); }
+.mx-line .ex-lline.quiet { stroke: var(--text-4); } .mx-line .ex-lline.part { stroke-dasharray: 3 4; }
+.mx-usual { fill: none; stroke: var(--text-4); stroke-width: 1.25; stroke-dasharray: 3 4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+/* the picked day is marked like the selected chips: a grey line and a raised grey date; only the point itself is white */
+.mx-line .ex-lguide { stroke: rgb(255 255 255 / .34); } .mx-line .ex-lguide.rest { stroke: rgb(255 255 255 / .16); }
+.mx-line .ex-ldot { width: 8px; height: 8px; margin: -4px 0 0 -4px; box-shadow: 0 0 0 3px var(--bg-2), 0 0 0 4px var(--text-4); }
+.tr-mix .mx-line .ex-ltip { margin-top: -58px; gap: 6px; padding: 12px 14px; } .tr-mix .mx-line .ex-ltip span { font-size: var(--fs-sm); }
+.tr-mix .mx-line .ex-ltip em { margin-left: auto; padding-left: 24px; } .tr-mix .mx-line .ex-ltip .us { color: var(--text-2); } .tr-mix .mx-line .ex-ltip i { width: 14px; height: 0; border-radius: 0; background: none; border-top: 1.5px solid var(--text-1); } .tr-mix .mx-line .ex-ltip .us i { border-top: 1.5px dashed var(--text-3); }   /* the marks are the lines: solid and dashed */
+.tr-mix .mx-plot .ex-lx { grid-column: 1; height: 28px; margin-top: 10px; color: var(--text-3); font-size: var(--fs-xs); }
+.tr-mix .mx-plot .ex-lx span { top: 6px; line-height: 16px; } .tr-mix .mx-plot .ex-lx .ex-lpill { top: 0; height: 28px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--border-4); border-radius: var(--r-sm); background: var(--bg-5); color: var(--text-1); font-size: var(--fs-xs); box-shadow: none; }
+
+.tr.mx-day { grid-template-columns: calc((100% + 10px) / 3 - 21px) minmax(0, 1fr); column-gap: 37px; align-items: stretch; }   /* the well ends where the first number card does; the chart starts at the second card's text */
+.mx-about { display: flex; flex-direction: column; min-width: 0; padding: 15px; border-radius: var(--r-sm); background: var(--bg-4); border: 1px solid var(--border-3); --quiet: color-mix(in srgb, var(--text-2) 35%, var(--text-3)); }   /* raised two steps on the card; 15 + 1 edge = 16. --quiet: text-3 is too dim on bg-4 */
+.mx-about > span, .mx-hours > span { color: var(--text-3); line-height: 20px; }
+.mx-about strong { margin-top: 8px; color: var(--text-1); font: 500 40px/1 var(--font-ui); letter-spacing: -.03em; }
+.mx-about p { min-height: 38px; margin: 12px 0 16px;   /* always two lines, so the card keeps its height from day to day */ color: var(--text-3); text-wrap: balance; } .mx-about p b { color: var(--text-1); font-weight: 500; } .mx-about p .good { color: var(--success-fg); } .mx-about p .bad { color: var(--danger-fg); }
+.mx-about dl { display: grid; gap: 8px; margin: auto 0 0; } .mx-about dl div { display: flex; justify-content: space-between; line-height: 16px; } .mx-about dt { color: var(--text-3); } .mx-about dd { margin: 0; color: var(--text-1); font-weight: 500; }
+.mx-hours { min-width: 0; padding: 16px 0; }   /* 16 like the well, so its first and last lines of text meet the chart's */
+.mx-hours .mx-area, .mx-hours .mx-y { height: 168px; } .mx-hours .tr-x { line-height: 16px; }
+.mx-cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 6px; }
+.mx-cols div { position: relative; display: flex; align-items: flex-end; } .mx-cols i { width: 100%; border-radius: 4px 4px 0 0; background: var(--bg-5); transition: background .12s; }
+.mx-cols .on i { background: var(--text-1); }
+.mx-cols em { position: absolute; left: 50%; transform: translateX(-50%); margin-bottom: 6px; color: var(--text-1); font-size: var(--fs-xs); font-style: normal; font-weight: 500; line-height: 16px; white-space: nowrap; pointer-events: none; }
+.mx-cols div:first-child em, .mx-cols div:nth-child(2) em { left: 0; transform: none; } .mx-cols div:last-child em, .mx-cols div:nth-child(23) em { left: auto; right: 0; transform: none; }
+@container (max-width: 860px) { .tr.mx-day { grid-template-columns: minmax(0, 1fr); row-gap: 32px; } }
+.tr .mx-about > span, .tr .mx-about p, .tr .mx-about dt { color: var(--quiet); }
+.vb-card.fits .vb-body::after { display: none; }   /* nothing hidden below: no fade */
+
+/* the numbers are tabs on top of the chart. Dividers and text meet the three-card grid below */
+.mx-tabs { display: grid; grid-template-columns: calc(100% / 3 + 5px) calc(100% / 3 + 6px) minmax(0, 1fr); border-bottom: 1px solid var(--border-2); }
+.mx-tabs button { position: relative; display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 12px; min-width: 0; padding: 20px; border: 0; border-left: 1px solid var(--border-2); background: none; color: var(--text-2); font: var(--fs-sm)/20px var(--font-ui); text-align: left; cursor: pointer; transition: background-color .12s; }
+.mx-tabs button:first-child { border-left: 0; border-top-left-radius: calc(var(--r-xl) - 1px); } .mx-tabs button:last-child { border-top-right-radius: calc(var(--r-xl) - 1px); }
+.mx-tabs button:not(:first-child) { padding-left: 20px; }
+.mx-tabs button > span { grid-column: 1 / -1; color: var(--text-3); }
+.mx-tabs strong { font: 600 28px/32px var(--font-ui); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.mx-tabs em { height: 24px; padding: 0 8px; border-radius: 6px; background: var(--bg-4); color: var(--text-2); font: 500 var(--fs-xs)/24px var(--font-ui); white-space: nowrap; }
+.mx-tabs em.good { background: var(--success-bg); color: var(--success-fg); } .mx-tabs em.bad { background: var(--danger-bg); color: var(--danger-fg); }
+.mx-tabs button:hover { background: rgb(255 255 255 / .02); }
+.mx-tabs .on, .mx-tabs .on:hover { background: var(--bg-3); } .mx-tabs .on > span { color: var(--text-2); } .mx-tabs .on strong { color: var(--text-1); }
+.mx-tabs .on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--border-4); }   /* a soft edge: the fill says which one is chosen */
+.mx-tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.mx-tabs + .ex-inner .mx-days { padding-top: 20px; }
+@container (max-width: 640px) { .mx-tabs button { padding: 16px; gap: 8px; } .mx-tabs strong { font-size: 22px; } }
+
+/* the three lists, compact: the column titles sit right under the card title; 32px rows at 13.5, six of them, the last fading when there are more */
+.tr-mix .vb-card .ex-inner { height: 264px; }
+.tr-mix .vb-body { padding: 0 20px; }
+.tr-mix .vb-body::after { height: 64px; }
+.tr-mix .vb-head { min-height: 32px; margin-bottom: 8px; }
+.tr-mix .vb-rows { gap: 4px; }
+.tr-mix .vb-rows li { height: 32px; padding: 0 10px; font-size: var(--fs-sm); }
+.tr-mix .vb-rows li > i { border-radius: 6px; }
+
+/* where they are: the map starts right under the title (the total is already on the Visitors card). The map spans the first two
+   columns and the countries the third, as bar rows like the lists below */
+.tr-mix .ex-map > header { display: none; }
+.tr-mix .ex-mapbody { grid-template-columns: minmax(0, 1fr) calc((100% + 10px) / 3 - 42px); gap: 37px; margin-top: 0; }
+.tr-mix .ex-ranked .hp-legend { gap: 4px; }
+.tr-mix .ex-ranked .hp-legend li { position: relative; isolation: isolate; height: 32px; padding: 0 10px; border-radius: 6px; background: none; overflow: hidden; }
+.tr-mix .ex-ranked .hp-legend li::before { content: ''; position: absolute; z-index: -1; inset: 0 auto 0 0; width: var(--w); min-width: 4px; border-radius: inherit; background: rgb(255 255 255 / .055); }
+.tr-mix .ex-ranked .hp-legend li:first-child::before { background: rgb(255 255 255 / .08); }
+.tr-mix .ex-ranked .hp-legend li.on::before { width: 100%; background: rgb(255 255 255 / .1); }
+.tr-mix .hp-legend .n { display: none; }
+.tr-mix .hp-legend .flag { width: 18px; font-size: 14px; }
+.tr-mix .hp-legend .name { font-size: var(--fs-sm); }
+.tr-mix .hp-legend .v { font: 400 var(--fs-xs) var(--font-ui); }
+.tr-mix .hp-legend .p { width: 44px; font: 500 var(--fs-sm) var(--font-ui); }
+@container (max-width: 860px) { .tr-mix .ex-mapbody { grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; } }
+.tr-mix .ex-city text { display: none; }   /* the card beside the map names the cities; on the map the labels collide */
+.tr-mix .ex-well { height: 320px; box-sizing: border-box; padding: 12px; }   /* nine country rows: 9 × 32 + 8 × 4 */
+.tr-mix .ex-well svg { overflow: visible; }   /* the outermost dots run into the padding instead of being cut */
+
+/* 5 · few: one block is one visitor; the same person is lit in the list below. Table columns start at the three cards' text edges */
+.tr-few { font-variant-numeric: tabular-nums; }
+.tr-few .ex-stat { height: auto; } .tr-few .ex-stat > div { gap: 12px; }
+.tr-few .fw-wide { grid-column: span 2; }
+.fw-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; height: 100%; padding: 8px 20px 16px; box-sizing: border-box; }
+.fw-days button { display: grid; grid-template-rows: minmax(0, 1fr) 28px; gap: 8px; min-width: 0; padding: 0; border: 0; background: none; color: var(--text-3); font: var(--fs-xs) var(--font-ui); cursor: pointer; border-radius: 6px; }
+.fw-days button:disabled { cursor: default; }
+.fw-days button:focus-visible, .tr-few .fw-all:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.fw-days .col { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; min-height: 0; border-bottom: 1px solid var(--border-2); padding-bottom: 4px; }
+.fw-days em { color: var(--text-1); font-style: normal; font-weight: 500; line-height: 16px; } .fw-days :disabled em { color: var(--text-3); font-weight: 400; }
+.fw-days i { flex: 0 1 32px; min-height: 2px; border-radius: 6px; background: var(--bg-5); transition: background-color .12s; }
+.fw-days button:hover:not(.on) i { background: var(--border-4); }
+.fw-days .on i { background: var(--text-2); } .fw-days button i.hot, .fw-days button:hover:not(.on) i.hot { background: var(--text-1); }
+.fw-days .dt { justify-self: center; height: 28px; padding: 0 12px; border-radius: var(--r-pill); line-height: 28px; white-space: nowrap; }
+.fw-days .on .dt { background: var(--text-1); color: var(--bg-0); font-weight: 500; }
+.fw-days .off .dt { color: var(--text-4); }
+.tr-few .fw-all { height: 32px; margin-right: -12px; padding: 0 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-2); font: var(--fs-sm) var(--font-ui); cursor: pointer; } .tr-few .fw-all:hover { background: var(--bg-4); color: var(--text-1); }
+.fw-table { display: block; padding: 0 10px 12px; color: var(--text-2); font: var(--fs-sm) var(--font-ui); } .fw-table :is(thead, tbody) { display: grid; gap: 4px; }
+.fw-table tr { display: grid; grid-template-columns: repeat(2, calc((100% + 10px) / 3 + 16px)) minmax(0, 1fr) auto; align-items: center; height: 32px; padding: 0 10px; border-radius: 6px; }
+.fw-table thead { margin-bottom: 4px; color: var(--text-3); } .fw-table th { padding: 0; font-weight: 400; text-align: left; }
+.fw-table td { min-width: 0; padding: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fw-table :is(td, th):nth-child(3) { padding-right: 16px; } .fw-table :is(td, th):nth-child(4) { color: var(--text-3); text-align: right; }
+.fw-table .nm { color: var(--text-1); } .fw-table small { margin-left: 8px; color: var(--text-3); font-size: var(--fs-xs); }
+.fw-table tbody tr.hot { background: var(--bg-4); }
+.tr-few .fw-none { margin: 0; color: var(--text-3); font-size: var(--fs-sm); line-height: 32px; } .fw-table td.fw-none { grid-column: 1 / -1; }
+@media (prefers-reduced-motion: reduce) { .fw-days i { transition: none; } }

@@ -12,7 +12,7 @@ import { RankedLegend, Board, HOURS, PAGES as TOP_PAGES } from '../analytics-col
 import { List, TECH } from './Gauges.jsx';
 import { FLAGS } from './Explore.jsx';
 import DateRangePicker, { LAST30, presetName } from '../../../components/DateRangePicker/DateRangePicker.jsx';
-import { ArrowUpRight, ArrowDownRight, File, Info, Users, Eye, Timer, Activity, Globe, FileText, Monitor, Clock, ChevronDown, Calendar, Maximize2, Search } from 'lucide-react';
+import { ArrowUpRight, ArrowDownRight, File, Info, Users, Eye, Timer, Activity, Globe, FileText, Monitor, Clock, ChevronDown, Calendar, Maximize2, Search, Compass } from 'lucide-react';
 
 // ── data ──────────────────────────────────────────────────────────────────────
 // 30 days of Nov 2026 (Nov 1 is a Sunday). Published on the 26th.
@@ -230,11 +230,11 @@ function RankedList({ list, top, hot, setHot }) {   // the numbered country list
   return (
     <div ref={ref} onScroll={check} className={`hp ex-ranked${up ? ' more-up' : ''}${down ? ' more-down' : ''}`}>
       <RankedLegend cols={1} items={list.map(p => ({ name: p.name, value: p.count, flag: FLAG[p.name] }))} colors={list.map(p => shade(.35 + Math.min(1, p.count / top) * .55))}
-        hot={hot ? list.findIndex(p => p.name === hot) : null} onHot={i => setHot(i == null ? null : list[i]?.name ?? null)} unit={v => String(v)} />
+        hot={hot ? list.findIndex(p => p.name === hot) : null} onHot={i => setHot(i == null ? null : list[i]?.name ?? null)} unit={v => v.toLocaleString()} />
     </div>
   );
 }
-function VisitorMap({ day, setDay, layout = 'full', ranked = false, total, when }) {   // ranked: the colour version's numbered list beside the map
+export function VisitorMap({ day, setDay, layout = 'full', ranked = false, total, when, view = '0 0 730 280' }) {   // view: crop the empty ocean at the sides to draw the land bigger ·   // ranked: the colour version's numbered list beside the map
   const [hot, setHot] = useState(null);
   const n = day == null ? (total ?? TOTAL) : DAYS[day].v;
   const rows = PLACES.map(([name, lat, lon, r, share]) => ({ name, lat, lon, r, count: Math.round(n * share) })).filter(p => p.count > 0);
@@ -256,13 +256,13 @@ function VisitorMap({ day, setDay, layout = 'full', ranked = false, total, when 
     <section className={`ex-card ex-map ${layout}`}>
       <header>
         <b>Where they are</b>
-        <span className="ex-read"><strong>{n}</strong> {day == null ? (when ?? 'in the last 30 days') : `on ${DAYS[day].label}`}</span>
+        <span className="ex-read"><strong>{n.toLocaleString()}</strong> {day == null ? (when ?? 'in the last 30 days') : `on ${DAYS[day].label}`}</span>
         {layout !== 'tile' && !ranked && <span className="ex-unit">Hover a country for its cities</span>}
       </header>
       <div className="ex-mapbody">
-        {ranked && hot && cities.length > 0 && <div className="ex-cities-r"><b>{FLAG[hot]} {hot}</b><ul className="ex-cities">{cities.map(({ c, v }) => <li key={c}><span>{c}</span><em>{v}</em></li>)}</ul></div>}
+        {ranked && hot && cities.length > 0 && <div className="ex-cities-r"><b>{FLAG[hot]} {hot}</b><ul className="ex-cities">{cities.map(({ c, v }) => <li key={c}><span>{c}</span><em>{v.toLocaleString()}</em></li>)}</ul></div>}
         <div className="ex-well">
-          <svg viewBox="0 0 730 280" role="img" aria-label="Visitors by country" className={hot ? 'has-hot' : undefined} onPointerMove={over} onPointerLeave={() => setHot(null)}>
+          <svg viewBox={view} role="img" aria-label="Visitors by country" className={hot ? 'has-hot' : undefined} onPointerMove={over} onPointerLeave={() => setHot(null)}>
             {DOTS.map(([lat, lon, o], di) => {   // countries fill by their real shape, shaded by share; the hovered one goes white
               const row = o >= 0 && rows.find(p => p.name === PLACES[o][0]), g = row ? row.count / top : 0, on = row && hot === row.name;
               return <circle key={di} cx={mapX(lon)} cy={mapY(lat)} r={on ? 1.75 : 1.35} style={row ? { fill: on ? 'var(--viz-1)' : shade(.35 + g * .55) } : undefined} className={row ? `lit${on ? ' on' : ''}` : undefined} />;
@@ -404,7 +404,8 @@ function HourBars({ k = 1, slots = 12, H = 246 }) {   // k: range length ÷ 30 d
   const w = 24 / slots, data = Array.from({ length: slots }, (_, i) => hourly.slice(i * w, i * w + w).reduce((a, b) => a + b, 0));
   const max = Math.max(...data), step = Math.ceil((max * 1.08) / 4 / 10) * 10, scale = step * 4, peak = data.indexOf(max), cur = hot ?? peak;
   const h12 = h => h % 12 || 12, ap = h => (h % 24 < 12 ? 'am' : 'pm');
-  const span = i => { const a = i * w, b = a + w; return ap(a) === ap(b) ? `${h12(a)}–${h12(b)}${ap(b)}` : `${h12(a)}${ap(a)}–${h12(b)}${ap(b)}`; };
+  const span = i => { const a = i * w, b = a + w; if (w === 1) return `${h12(a)}${ap(a)}`;   // hourly bars: just the hour
+    return ap(a) === ap(b) ? `${h12(a)}–${h12(b)}${ap(b)}` : `${h12(a)}${ap(a)}–${h12(b)}${ap(b)}`; };
   const pct = v => `${(v / scale) * 100}%`;
   return (
     <section className={`ex-card ex-hours kb${slots <= 6 ? ' kb-narrow' : ''}`} style={{ '--slots': slots }}>
@@ -425,7 +426,7 @@ function HourBars({ k = 1, slots = 12, H = 246 }) {   // k: range length ÷ 30 d
           <span className={`kb-guide${slots <= 6 && cur < 4 ? ' flip' : ''}`} style={{ bottom: pct(data[cur]), left: `${((cur + .15) / slots) * 100}%` }}><em>{span(cur)} : {data[cur]}</em></span>
         </div>
         <div className="kb-y" style={{ height: H }}>{[4, 3, 2, 1, 0].map(k => <span key={k} style={{ bottom: pct(k * step) }}>{k * step}</span>)}</div>
-        <div className="kb-x">{data.map((_, i) => <span key={i}>{slots > 6 && i % 2 ? '' : `${h12(i * w)}${ap(i * w)}`}</span>)}</div>
+        <div className="kb-x">{data.map((_, i) => <span key={i}>{slots > 6 && (i * w) % 4 ? '' : `${h12(i * w)}${ap(i * w)}`}</span>)}</div>
       </div>
     </section>
   );
@@ -444,7 +445,7 @@ function TopPages() {
 }
 
 // ── card shell (after the Kravio reference): a hatched outer card with its own header, the widget sat in an inset darker panel ──
-function Shell({ icon: Icon, title, right, className = '', onExpand, children }) {   // with a control: icon · title … control; without: title … icon (as the reference)
+export function Shell({ icon: Icon, title, right, className = '', onExpand, children }) {   // with a control: icon · title … control; without: title … icon (as the reference)
   return (
     <section className={`ex-shell${right ? ' has-ctl' : ''} ${className}`}>
       <header>{right && <Icon aria-hidden="true" />}<b>{title}</b><span className="ex-shell-r">{right ?? <Icon aria-hidden="true" />}</span></header>
@@ -453,14 +454,14 @@ function Shell({ icon: Icon, title, right, className = '', onExpand, children })
     </section>
   );
 }
-function StatCard({ icon, title, value, delta, values }) {   // number + change on the left, an angular sparkline (every 3rd day) bottom-right
-  const W = 150, H = 60, gid = useId().replace(/:/g, ''), tone = delta >= 0 ? 'var(--viz-up)' : 'var(--viz-down)';
-  const pts = values.filter((_, k) => k % 3 === 0), lo = Math.min(...pts), hi = Math.max(...pts);
+export function StatCard({ icon, title, value, delta, values, vs = 'vs last month', every = 3, unit = '%', lowIsGood = false }) {   // number + change on the left, an angular sparkline (every 3rd day) bottom-right
+  const W = 150, H = 60, gid = useId().replace(/:/g, ''), good = (delta >= 0) !== lowIsGood, tone = good ? 'var(--viz-up)' : 'var(--viz-down)';
+  const pts = values.filter((_, k) => k % every === 0), lo = Math.min(...pts), hi = Math.max(...pts);
   const xy = pts.map((v, k) => [(k / (pts.length - 1)) * W, H - 2 - ((v - lo) / (hi - lo || 1)) * (H - 8)]);
   return (
     <Shell icon={icon} title={title} className="ex-sh-stat">
       <div className="ex-stat">
-        <div><strong>{value}</strong><span><em className={delta >= 0 ? 'up' : 'down'}>{delta >= 0 ? '+' : '−'}{Math.abs(delta)}%</em> vs last month</span></div>
+        <div><strong>{value}</strong><span><em className={good ? 'up' : 'down'}>{delta >= 0 ? '+' : '−'}{Math.abs(delta)}{unit}</em> {vs}</span></div>
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id={gid} x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: tone, stopOpacity: .3 }} /><stop offset="1" style={{ stopColor: tone, stopOpacity: 0 }} /></linearGradient></defs>
           <path d={`${line(xy)} L${W},${H} L0,${H} Z`} fill={`url(#${gid})`} />
@@ -485,14 +486,14 @@ const TECH_ALL = {
   Devices: [['Desktop', 71.2], ['Mobile', 26.9], ['Tablet', 1.9]],
 };
 const kfmt = v => (v >= 1000 ? `${(v / 1000).toFixed(v >= 10000 ? 0 : 1).replace(/\.0$/, '')}K` : String(v));
-function BarRows({ rows, max }) {   // rows: [{ key, label, value (shown), share (0..1 of the bar) }]
+export function BarRows({ rows, max }) {   // rows: [{ key, label, value (shown), share (0..1 of the bar) }]
   return (
     <ul className="vb-rows">{rows.map(r => (
       <li key={r.key}><i style={{ width: `${Math.max(4, (r.share / max) * 100)}%` }} /><span>{r.label}</span><b>{r.value}</b></li>
     ))}</ul>
   );
 }
-function ExpandModal({ title, cols, wide, onClose, children }) {   // the full view of a card: portalled, Esc / scrim / Close dismiss
+export function ExpandModal({ title, cols, wide, onClose, children }) {   // the full view of a card: portalled, Esc / scrim / Close dismiss
   useEffect(() => { const esc = e => e.key === 'Escape' && onClose(); document.addEventListener('keydown', esc, true); return () => document.removeEventListener('keydown', esc, true); }, [onClose]);   // capture: the editor's own key handlers can't swallow it
   return createPortal(
     <div className="vb-scrim" onPointerDown={e => e.target === e.currentTarget && onClose()}>
@@ -503,7 +504,7 @@ function ExpandModal({ title, cols, wide, onClose, children }) {   // the full v
       </div>
     </div>, document.body);
 }
-function SearchList({ rows, cols }) {   // modal body for a list: search + rows with share, then the value columns
+export function SearchList({ rows, cols }) {   // modal body for a list: search + rows with share, then the value columns
   const [q, setQ] = useState(''), max = Math.max(...rows.map(r => r.share));
   const shown = rows.filter(r => r.label.toLowerCase().includes(q.trim().toLowerCase()));
   return (
@@ -526,6 +527,19 @@ function PagesCard() {
     </Shell>
   );
 }
+// where visitors came from, in % of visitors; the counts always add up to the visitors in the picked range
+const SOURCES = [['google.com', 31], ['Direct or unknown', 26], ['instagram.com', 14], ['x.com', 10], ['linkedin.com', 7], ['behance.net', 5], ['bing.com', 3], ['news.ycombinator.com', 2], ['chatgpt.com', 1], ['duckduckgo.com', 1]];
+function SourcesCard({ total }) {
+  const [open, setOpen] = useState(false), counts = SOURCES.map(([, s]) => Math.round((total * s) / 100));
+  counts[0] += total - counts.reduce((a, b) => a + b, 0);   // rounding goes to the biggest
+  const rows = SOURCES.map(([name, s], i) => ({ key: name, label: name, value: kfmt(counts[i]), share: counts[i], cells: [`${s}%`, kfmt(counts[i])] }));
+  return (
+    <Shell icon={Compass} title="Sources" className="vb-card" onExpand={() => setOpen(true)}>
+      <div className="vb-body"><div className="vb-head"><span>Came from</span><span>Visitors</span></div><BarRows rows={rows} max={counts[0]} /></div>
+      {open && <ExpandModal title="Sources" cols={['Share', 'Visitors']} onClose={() => setOpen(false)}><SearchList rows={rows} cols={['Share', 'Visitors']} /></ExpandModal>}
+    </Shell>
+  );
+}
 function TechCard() {
   const [tab, setTab] = useState('Browsers'), [open, setOpen] = useState(false);
   const rows = TECH_ALL[tab].map(([name, v]) => ({ key: name, label: name, value: v < 1 ? '<1%' : `${v}%`, share: v, cells: [v < 1 ? '<1%' : `${v}%`] }));
@@ -539,19 +553,20 @@ function TechCard() {
     </Shell>
   );
 }
-function HoursCard({ k, wide }) {   // wide: its own full-width row → the 12-bar chart; narrow: 6 four-hour blocks
+function HoursCard({ k, wide }) {   // wide: its own full-width row → 24 hourly bars; narrow: 6 four-hour blocks
   const [open, setOpen] = useState(false);
   return (
     <Shell icon={Clock} title="When they visit" className={`vb-chart${wide ? '' : ' vb-card'}`} onExpand={wide ? undefined : () => setOpen(true)}>
-      {wide ? <HourBars k={k} /> : <HourBars k={k} slots={6} H={190} />}
-      {open && <ExpandModal title="When they visit" wide onClose={() => setOpen(false)}><div className="vb-chartwrap ex-v-cards"><HourBars k={k} /></div></ExpandModal>}
+      {wide ? <HourBars k={k} slots={24} /> : <HourBars k={k} slots={6} H={190} />}
+      {open && <ExpandModal title="When they visit" wide onClose={() => setOpen(false)}><div className="vb-chartwrap ex-v-cards"><HourBars k={k} slots={24} /></div></ExpandModal>}
     </Shell>
   );
 }
 
 // cards version: each chart card keeps its own date range from its pill. Visitors over time redraws for the range; the map
 // and the hour bars scale to its length (sample data). The stat cards stay on the page range in the top bar.
-function CardsLayout({ day, setDay, flat, page: pageRange }) {   // flat: version b — plain shells, one date range (the top bar's) for every card
+function CardsLayout({ day, setDay, flat, ds, page: pageRange }) {   // ds: version B restyled on design-system tokens (/lab/analytics-cards-ds)
+     // flat: version b — plain shells, one date range (the top bar's) for every card
   const [ownVis, setRVis] = useState(LAST30), [ownMap, setRMap] = useState(LAST30), [ownHrs, setRHrs] = useState(LAST30);
   const top = pageRange || LAST30, rVis = flat ? top : ownVis, rMap = flat ? top : ownMap, rHrs = flat ? top : ownHrs;
   const pill = (value, onChange) => (flat ? undefined : <Range value={value} onChange={onChange} />);
@@ -561,7 +576,7 @@ function CardsLayout({ day, setDay, flat, page: pageRange }) {   // flat: versio
   const mapWhen = rangeWords(presetName(rMap) || '', mapDays.length);
   const page = daysIn(top), pageTotal = page.reduce((t, d) => t + d.v, 0);   // stat cards follow the page range (Last 30 days)
   return (
-    <div className={`ex ex-v-overview ex-v-cards${flat ? ' ex-flat' : ''}`}>
+    <div className={`ex ex-v-overview ex-v-cards${flat ? ' ex-flat' : ''}${ds ? ' ex-ds' : ''}`}>
       <div className="ex-three">
         <StatCard icon={Users} title="Visitors" value={pageTotal.toLocaleString()} delta={42.8} values={page.map(d => d.v)} />
         <StatCard icon={Eye} title="Page views" value={Math.round(pageTotal * 2.3).toLocaleString()} delta={38.1} values={SERIES.views} />
@@ -574,7 +589,7 @@ function CardsLayout({ day, setDay, flat, page: pageRange }) {   // flat: versio
         <VisitorMap day={day} setDay={setDay} ranked total={mapTotal} when={mapWhen} />
       </Shell>
       {flat ? (
-        <><div className="ex-two-b"><PagesCard /><TechCard /></div><HoursCard k={hrsDays.length / 30} wide /></>
+        <><div className={ds ? 'ex-three' : 'ex-two-b'}><PagesCard />{ds && <SourcesCard total={pageTotal} />}<TechCard /></div><HoursCard k={hrsDays.length / 30} wide /></>
       ) : (
         <div className="ex-two">
           <Shell icon={FileText} title="Top pages"><div className="hp"><Board title="Top pages" sub="" rows={TOP_PAGES} cols={['Page', 'Visitors']} color="var(--viz-2)" /></div></Shell>
@@ -610,6 +625,7 @@ export default function ExploreClassic({ variant = 'overview', range }) {
   if (variant === 'cards-b') {
     return <CardsLayout {...p} flat page={range} />;
   }
+  if (variant === 'cards-ds') return <CardsLayout {...p} flat ds page={range} />;
   if (variant === 'bento') return (
     <div className="ex ex-v-bento">
       <div className="b-time"><Timeline {...p} h={200} compact /></div>
