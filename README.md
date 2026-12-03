@@ -52,6 +52,8 @@ Start at **`/states`**: it lists every state and links to it. `/states/github`, 
 | Share popover | `/draft?share` · `=solo` · `inviting` · `menu` · `copied` |
 | Publish popover | `/draft?publish=first` · `publishing` · `live` · `changes` · `confirm` |
 | Assets with no images | `/draft?p=Glimmer%20Vale&assets&empty` |
+| Version history (⋯ in the preview bar) · loading · none yet | `/draft?p=Glimmer%20Vale&vh` · `&vh=loading` · `&vh=empty` |
+| Version preview window · on Changes | `/draft?p=Glimmer%20Vale&vp` · `&vp-mode=changes` |
 | Analytics with no visitors | `/draft/analytics?p=Glimmer%20Vale&empty` |
 | Blank draft: other illustrations (options, not chosen) | `/draft/new?art=a` · `b` · `d` |
 | Data: an entry open · a form with no entries · no forms at all | `/draft/data?p=Glimmer%20Vale&row=0` · `&form=launch` · `&empty` |

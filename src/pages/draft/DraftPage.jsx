@@ -13,6 +13,7 @@ import LayersPanel from '../../components/Layers/Layers.jsx';
 import { useMoving } from '../../lib/motion.js';
 import Assets from '../../components/Assets/Assets.jsx';
 import { PROJECTS } from '../../data/projects.js';
+import { useVersions, all, lookOf } from '../../components/VersionHistory/versions.js';
 import './DraftPage.css';
 
 export default function DraftPage() {
@@ -25,6 +26,7 @@ export default function DraftPage() {
   const moving = useMoving(layers);   // clip the panel only while it slides
   const [assets, setAssets] = useState(params.has('assets') ? 'auto' : null);   // rail → Assets: the button it opens beside ('auto' = ?assets review)
 
+  const { V, CURRENT } = useVersions(), shownLook = lookOf(all(V).find(v => v.id === CURRENT)?.look ?? 0);   // the preview shows the current version (a restore changes it)
   useEffect(() => { document.title = `${p.name} — OriginKit`; }, [p.name]);
 
   return (
@@ -47,7 +49,7 @@ export default function DraftPage() {
         <LayersPanel site={`${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.originkit.site`} shown={layers} onClose={() => setLayers(false)} />   {/* always mounted so it can glide open and shut */}
         <section className="canvas">
           <CanvasBar pages={['Home', 'Work', 'About', 'Contact']} site={`${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.originkit.site`} />
-          <div className="preview" style={{ backgroundImage: p.thumb ? `url("${p.thumb}")` : 'none' }} />
+          <div className="preview" style={{ backgroundImage: p.thumb ? `url("${p.thumb}")` : 'none', ...shownLook, transition: 'filter .4s ease' }} />
         </section>
 
         {/* thread left empty for now; the real one streams from the agent */}

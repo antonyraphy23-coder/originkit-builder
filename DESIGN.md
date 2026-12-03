@@ -328,7 +328,7 @@ The prototype is what we copy; these are the owner's own calls (30 Nov 2026 unle
 - The preview bar is the prototype's (device button, address field, the open pair, ⋯), but Code is in ⋯ where the
   prototype has its own button, and the preview's tools are
   in the chat's box (the owner's call, 1 Dec 2026). Ours: the address menu keeps Add, Rename and Delete page; the pair
-  opens the preview in the browser and the full preview; Version history's sub-menu keeps our View changes and the restore's confirm; the tools are
+  opens the preview in the browser and the full preview; Version history (the sub-menu and the window's panel) is ours, a timeline (3 Dec 2026, "Version history"); the tools are
   Select, Ask and Edit (the prototype's Ask is "Area"). The box's three tools are the prototype's to the pixel, round
   pills included, as "Corners" has them (the owner's call, 1 Dec 2026); the box's three tools are the +, Add from OriginKit and the mode picker (the owner's call, 2 Dec 2026), its + listing Add assets and Add context where the prototype's has Add files; the box's size, its model picker and Send stay
   ours (its edge is the prototype's since 2 Dec 2026).
@@ -2012,62 +2012,51 @@ Every builder surface uses these instead of its own classes.
   `pillLabel`'s words: "Optimizing · Auditing" / "· Fixing" / "· Retesting", "Optimized", "Optimize failed". It shows
   while a run is live and, after one ends, until the dialog has been opened on it (a run that ended before the view
   began watching it doesn't bring it back); hidden while the dialog is open. A press reopens the dialog.
-- **Version history** (`VersionHistory`, HistoryPopover.tsx; the owner's call, 1 Dec 2026, the builder UI prototype's):
-  the preview bar's ⋯ **Version history** sub-menu (`MenuSub`, `bare`), beside the menu on a press or the pointer resting
-  on its row, 300 wide, radius 16, `home-1` with the popup's shadow, what's in it 1px inside. A 40 header over a
-  `home-line-2` line: a 26px **Back** (radius 10, a 15px chevron, `home-3` hovered; it shuts the
-  sub-menu alone), 6 to "Version history" 600 13.5/20. The versions newest first, 6 in and 2 apart, no day headings, 264 tall at most and scrolling past it (the owner's
-  call, 1 Dec 2026):
-  rows radius 10, 10 in (8 at the right and over and under), 10 apart: a 7px dot (`home-line-4`; the latest's
-  `home-fg-1`), the words 500 13.5/19.5, one line, with no "Claude: " prefix, over when and who 12/17.5 `home-fg-3`
-  (`versionWhen`: today how long ago, else "Yesterday, 6:14 PM" or "Nov 26, 11:02 AM"; "Claude" for a run, else "You").
-  The latest is lit `home-4` and marked "Current" (11 500 `home-fg-2`); another is `home-3` hovered or focused. Pointed
-  at or focused, a row shows 26px buttons (radius 10, `home-3` in a `home-line-3` line, `home-5` hovered): **View
-  changes** (a `file-diff` glyph; it shuts the menu and opens Review changes) and, but for the latest, **Restore**
-  (`rotate-ccw` and its word), which opens the confirm inside the row: "Restore this version? Your current version stays
-  in the list.", a primary sm **Restore** ("Restoring…" with the Spinner) and a quiet sm **Cancel**; a failure is a
-  `Failure` line. While loading, three skeleton rows; with none, "No versions yet. Each change you or Claude make shows
-  here." A version that arrives while it's open fades in. While Claude edits, Restore is held with "Claude is still
-  editing. Restore once it's done." as its tooltip. Arrows move between its buttons, as in a menu.
-  Since 1 Dec 2026 a row also says what its version did to the sections (12/17.5 `home-fg-3`, one line, when it did) and has
-  a 26px **Preview** (an `eye`) before View changes; a press on its words is the same. Since 2 Dec 2026 (the owner's call)
-  small changes in a row (ship.md "History") are one **stack** row between the versions they came between (the owner's
-  call: folded, opened to see them): a 14px `chevron-right` (`home-fg-3`, turned 90° open, 150ms `ease-out-soft`) centred
-  where a dot sits, 6 before "3 small changes" 13.5/19.5 `home-fg-2` over what they did 12/17.5 `home-fg-3`, both one line;
-  7 above and below; `home-3` hovered or focused, its words `home-fg-1`. Open, their rows follow it nested (22 in, not 10),
-  each as any row with its buttons. The current version is never in one. A version the site was published from has a
-  **Published** tag 6 after its words: 11/16 500 `home-success` on `home-success-wash`, `rounded-tag`, 5 in, its tooltip
-  where and when it last went live ("Published to kiln.originkit.app · 5 min ago"). The popup's rail does the same, its
-  stack drawn as its "no visible change" fold is.
-- **Version preview** (`VersionPreview`, VersionPreview.tsx; the owner's call, 1 Dec 2026; the project view's look, 2 Dec
-  2026): a bare centred `portal` Dialog in Home's look, 1240 × 880 at most, 24 from the window's sides; inside, the window's
-  own `home-0`, 8 in and 8 between its parts. Left, 248, a card as Layers is (`home-2`, `rounded-frame`, its line
-  `shadow-edge-strong` over it) headed by `PanelHeader` **Version history** and the count; not under 900 wide. Its rows as
-  Version history's popover's: a 7px dot in a 14 slot (`home-fg-1` for the current one, `home-line-4` else), the words
-  13.5/19.5 medium `home-fg-1` over when and who 12/17.5 `home-fg-3`; `home-4` hovered, the one shown `home-5`. Two or more
-  versions in a row that look as the one before did (`same`: a settings change, a sync that changed nothing seen; never the
-  current one) fold into one row (the owner's call, 2 Dec 2026): a 14px chevron in the dot's slot, "4 versions, no visible
-  change" 13.5/19.5 `home-fg-2` over what they did, once each, 12/17.5 `home-fg-3`; a press opens it (the chevron turns
-  down), its versions under it 14 further in, and it's open while the one shown is in it. Right, 256, the same card headed
-  **Sections** and the count: 28px rows as Layers' (a 14px `hash` `home-fg-3`, the name 13.5/20 `home-fg-2`, both
-  `home-fg-1` lit) with Added or Changed 12/16 `home-fg-3`, the pointed one `home-4`, the picked one `home-5` with its button
-  under it, 30 in (primary sm **Use in current version** or **Ask Claude to bring it in** under why), and Restore at its
-  foot over an inset `home-line-2` line. Between the cards a 44 header on the window's dark, the picture in a
-  `rounded-frame` on `home-inset` with `shadow-edge`, and 8 under it the **ask line** (`PromptInput` `line`; the owner's call, 1 Dec
-  2026; the owner's call, 2 Dec 2026: one row, 44, while it's empty or one line of words; `stacked`, 84, the words across the
-  whole width over a row of Ask in chat, 8, and Send, once a section's tag is in it or the words wrap, and never taller,
-  the words scrolling in their one line; one row again emptied): each section pressed is a tag in it, of several versions too ("Hero · Nov 25, 2:02 PM"), pressed again it goes; then
-  any words, secondary md **Ask in chat** (2 Dec 2026: the words and tags go to the composer, not sent, the popup closes and
-  the caret waits after them; with nothing picked, the version's tag) and Send (Queue while Claude works).
-  Empty, "Click a section, or ask about this version"; with tags only, "Use this, or say anything about it". With no section
-  it's about the version shown. It's kept as the popup closes, and isn't there for a viewer. The header: the version's
-  words over what changed (else "No visible change", else when), the pages (an sm `Segmented` up to four, past that an sm
-  button with the page's name and a chevron opening a `Menu` of them), sm **Put on canvas** once its picture is here, sm
-  **Open live**, ✕; the page's picture under it scrolls. Pointing at a section outlines it 1px `section-line` (the
-  live preview's own indigo, which reads on a white page and a dark one; the owner's call, 2 Dec 2026), picked (tagged too)
-  over `section-wash`; no button lies on the picture. ↑ ↓ and ← → step through the versions (↑ ↓ in the ask line while it has no
-  words). With no picture yet, the Spinner and
-  "Taking this version's picture."
+- **Version history** (`VersionHistory`, HistoryPopover.tsx; the owner's design, 3 Dec 2026, in place of the dot list of 1–2 Dec;
+  the builder UI prototype's `src/components/VersionHistory/`): the preview bar's ⋯ **Version history** sub-menu, beside the menu
+  on a press or the pointer resting on its row, 300 wide, radius 16, `home-1` with the popup's shadow and a `home-line-3` ring. A 40
+  header over a `home-line-2` line: a 26px **Back** (radius 10, a 15px chevron, `home-3` hovered), 6 to "Version history" 600 13.5/20,
+  the count 12 `home-fg-3` at the right; scrolled, the line steps to `home-line-3` with a soft shadow under it. **The list** 312 tall at
+  most, 8 in (16 under the last row), newest first, as a **timeline**: one 1px `home-line-2` line down each day, the day's label
+  ("Today", "Yesterday", "Nov 26") 500 11/16 `home-fg-3` sat on the line on the popover's own fill. **A row** radius 10, 10 × 12 in,
+  2 apart: an 8px dot 12 before the words, by who made it (`home-warning` amber for Claude; a hollow 1.5 `home-fg-3` ring for a
+  synced copy from a teammate or another Mac; `home-6` filled for you; `home-fg-1` for the current one, a `home-fg-1` ring when it's a
+  synced copy), a 3px gap of the row's own fill round it so it stands off the line. The words: the title says **what changed** (never
+  "Synced with…": where it came from is the second line) 500 13.5/19.5 `home-fg-1`, one line; when · who 12/16 `home-fg-3`
+  ("Claude", "You", "Synced from Maya"; "Claude" with Claude's 12px mark before it in Claude's own orange (`brand-claude`, #D97757), 4 apart, here and wherever Claude is named); the sections it touched 12/16 `home-fg-4`; then, 6 under, the current one's **Current**
+  pill (11/16 500 `home-fg-1` on `home-4` in a `home-line-3` ring, its 5px dot, `rounded-tag`) and a **Published** tag
+  (11/18 500 `home-success` on `home-success-wash`, `rounded-tag`, its tooltip where and when it went live). Hovered `home-2`.
+  **Pressed, a version is picked**: it rises as a card (`home-3` in a `home-line-3` ring) and, 10 under its words, one joined 28px
+  control (`home-4`, its `home-line-4` ring drawn over its parts, parts split by the same line, `home-5` hovered, `home-6` pressed,
+  12 500 `home-fg-2`, 13px glyphs `home-fg-3`): **Preview** (`eye`) and **Changes** (`file-diff`) open the version preview
+  window on that version, on its picture or on Changes; **Restore** (`rotate-ccw`, not on the current one) asks in the row:
+  "Restore this version? Your current version stays in the list." 12/17.5 `home-fg-2`, a quiet sm **Cancel** and a primary sm
+  **Restore**, which shows the Spinner and "Restoring…" (Cancel held) before the version lands. A picked version, or its question,
+  scrolls fully into view inside the list. **Small changes** between two versions are one fold row (a 14px chevron where a dot
+  sits, turned 90° open; "3 small changes" 13.5/19.5 `home-fg-2` over what they touched), their rows under it when open.
+  **More below**: a 64 fade from nothing to the popover's fill over the list's foot with a pill on it, "4 older" and a 13px
+  chevron (24 tall, `home-4` in `home-line-4`, 500 12/16 `home-fg-2`), which scrolls a screenful; gone at the end and while a
+  Restore question is open. **A restore**: a new version on top ("Restored “…”", or "Brought back Inbox Hero" for one section)
+  becomes current, the menu closes, the preview shows it, and a toast at the bottom centre says what happened with **Undo**
+  (6s). While loading, three skeleton rows; with none, "No versions yet. Each change you or Claude make shows here."
+- **Version preview** (`VersionPreview`, VersionPreview.tsx; the owner's design, 3 Dec 2026, in place of the three-card window of
+  1–2 Dec): a centred window over the scrim, 1240 × 880 at most, 24 from the window's sides; `home-0`, 8 in and 8 between its parts,
+  radius 18, a `home-line-3` ring. **Left**, 300, **Version history itself** as its versions panel (`home-2`, radius 14, the same
+  timeline, rows and "N older"; headed "Versions" and the count, no Back): press a version to show it; no Preview / Changes /
+  Restore row in it, as the window's header has them. **The header**, 52: the version's dot, its title 500 13.5/19.5 `home-fg-1`
+  over when · who · what it changed ("5 min ago · Claude · Changed Inbox Hero", Claude with its mark) 12/16 `home-fg-3`, both one line; at the right
+  a **Preview | Changes** switch (the `inset` Segmented: 32 tall, 3 in, 26px segments concentric with the 12 track, 13px glyphs,
+  12.5 500; Changes held on the current version) and the primary **Restore**, then ✕ (32). The window opens on **Preview** (the
+  owner's call, 3 Dec 2026), on Changes only from a Changes button. **Restore** asks in a card under it (300, `home-2`, radius
+  16): "Bring back from this version" 500, a radio list (**The whole page** · "As it was here"; **Only Inbox Hero** · "The rest of
+  the page stays as it is now", one per section it changed), "Your current version stays in the list, so you can come back to
+  it." 12/16 `home-fg-4`, a quiet **Cancel** and the primary that follows the choice (**Restore** / **Bring back Inbox Hero**;
+  "Restoring…" / "Bringing back…" with the Spinner). **The picture**, radius 14 on `home-inset`: on Preview the version; on
+  Changes it under the current one, cut at a 2px `home-fg-1` line with a 32 round handle (`chevrons-left-right`) you drag or
+  move with ← →, labelled "5 min ago" and "Current" (12 500 on dark glass) at the top corners. **The ask line** under it, 44: the
+  words ("Ask about this version"), a secondary **Ask in chat** and Send; both put "About the version “…” (5 min ago): …" in the
+  chat box, not sent, close the window and leave the caret after the words. Escape, ✕ or the scrim close it. Not under 900 wide:
+  the versions panel goes.
 - **Version screen** (`VersionShotLayer`, canvas/VersionShot.tsx; the owner's call, 2 Dec 2026: old screens on the Canvas in a
   colour of their own): a picture node of a page as an earlier version had it, a desktop frame wide and the page's whole
   length, beside the page's live frame. Its colour is `board-version` (#7ab8ff, the avatars' blue ink; `board-version-wash`
