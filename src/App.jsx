@@ -7,6 +7,7 @@ import HomePage from './pages/home/HomePage.jsx';
 import HomeProjectsPage from './pages/home-projects/HomeProjectsPage.jsx';
 import DraftNewPage from './pages/draft-new/DraftNewPage.jsx';
 import DraftPage from './pages/draft/DraftPage.jsx';
+import McpsSkillsPage from './pages/mcps-skills/McpsSkillsPage.jsx';
 import SettingsPage from './pages/settings/SettingsPage.jsx';
 import DraftCanvasPage from './pages/draft-canvas/DraftCanvasPage.jsx';
 import DraftAnalyticsPage from './pages/draft-analytics/DraftAnalyticsPage.jsx';
@@ -33,6 +34,7 @@ export default function App() {
       <Route path="/draft/analytics" element={<DraftAnalyticsPage />} />
       <Route path="/draft/data" element={<DraftDataPage />} />
       <Route path="/draft/canvas" element={<DraftCanvasPage />} />
+      <Route path="/mcps-skills" element={<McpsSkillsPage />} />
       <Route path="/settings/:section?" element={<SettingsPage />} />
       <Route path="/states/:board?" element={<Suspense fallback={null}><StatesPage /></Suspense>} />
       {LABS.map(([name, Page]) => <Route key={name} path={`/lab/${name}`} element={<Page />} />)}
