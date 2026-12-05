@@ -1,0 +1,90 @@
+/* Log in with opening. Resting styles are the finished log-in screen; the animations lead up to it.
+   .4s line 1 · 3.4s line 2 · 6.3s mark · 7.6s wordmark · 9.1s logo glides up · 10.1s welcome · 10.3s button */
+.page.page-login-opening {
+  position: relative; height: 100%; overflow: hidden; display: grid; place-items: center;
+  /* light: Splash's cream and ink */
+  background: #FBF8F3; --ink: #141415; --ink-2: #141415; --shade: 251 248 243;
+  --btn: var(--action-on-light-bg); --btn-hover: var(--action-on-light-bg); --btn-fg: var(--action-on-light-fg); --ring: var(--focus-on-light);
+  --glide: cubic-bezier(.25, .6, .3, 1);
+  --even: cubic-bezier(.65, 0, .35, 1);
+  --lift: 32vh;      /* from the centre to 18% down the screen */
+  --lift-at: 9.1s;
+}
+[data-theme="dark"] .page.page-login-opening {
+  background: #0A0A0B; --ink: var(--text-1); --ink-2: var(--text-2); --shade: 10 10 11;
+  --btn: var(--action-bg); --btn-hover: var(--action-bg-hover); --btn-fg: var(--action-fg); --ring: var(--focus);
+}
+
+.page-login-opening {
+  & .lo-fire { position: absolute; inset: 0; animation: lo-fire 2s ease-in-out both; }
+
+  /* 1 · the tagline, one line at a time in the same place; it rests hidden */
+  & .lo-tagline {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 48px);
+    display: grid; justify-items: center; padding-left: .22em;   /* balances the trailing tracking */
+    color: var(--ink); font: 500 17px/1.6 var(--font-ui); letter-spacing: .22em; text-transform: uppercase;
+  }
+  & .lo-tagline > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0;
+    animation: lo-line 2.8s cubic-bezier(.45, 0, .25, 1) both, lo-drift 2.8s linear both; }
+  & .lo-tagline > .lo-line-1 { animation-delay: .4s; }
+  & .lo-tagline > .lo-line-2 { animation-delay: 3.4s; }
+  & .lo-quiet { color: color-mix(in srgb, var(--ink) 45%, transparent); }
+
+  /* 2 · the mark resolves in the centre, then moves left as "OriginKit" unveils beside it; 3 · both glide to the top */
+  & .lo-brand {
+    --mark-shift: calc((8px + 3.585em) / 2);   /* half of (gap + wordmark width): the mark at the screen's centre */
+    position: relative; display: flex; align-items: center; gap: 8px; color: var(--ink);
+    font: 600 44px/1 var(--font-ui); letter-spacing: -0.045em;
+    transform: translateY(calc(var(--lift) * -1)); animation: lo-lift 1.8s cubic-bezier(.65, 0, .2, 1) var(--lift-at) both;
+  }
+  & .lo-brand img { width: 48px; height: 48px; animation: lo-mark 2.6s var(--even) 6.3s both; }
+  & .lo-word { animation: lo-word 1.3s var(--even) 7.6s both; }
+
+  /* 4 · the welcome and the button */
+  & .lo-foot {
+    position: absolute; inset: auto 0 0; padding: 0 24px max(32px, 11.3vh);
+    display: flex; flex-direction: column; align-items: center;
+  }
+  & .lo-about { position: relative; isolation: isolate; margin-bottom: 28px; text-align: center; text-wrap: balance; animation: lo-rise 1.2s var(--glide) calc(var(--lift-at) + 1s) both; }
+  /* a soft shade behind the words, so they stay readable as the flames move */
+  & .lo-about::before { content: ""; position: absolute; z-index: -1; inset: -70px -110px;
+    background: radial-gradient(closest-side, rgb(var(--shade) / .82), rgb(var(--shade) / .7) 45%, rgb(var(--shade) / 0)); }
+  & .lo-about h1 { color: var(--ink); font: 500 var(--fs-xl)/1.3 var(--font-ui); letter-spacing: -0.02em; }
+  & .lo-about p { margin: 8px auto 0; max-width: min(40ch, 70vw); color: var(--ink-2); font-size: var(--fs-lg); line-height: 1.5; text-wrap: balance; }
+  & .lo-btn {
+    position: relative; width: min(354px, 100%); height: 56px; border-radius: var(--r-lg); display: inline-flex; align-items: center; justify-content: center;
+    background: var(--btn); color: var(--btn-fg); font: 500 17px/1 var(--font-ui); text-decoration: none;
+    transition: background-color .15s, scale .15s; animation: lo-rise 1.2s var(--glide) calc(var(--lift-at) + 1.2s) both;
+  }
+  & .lo-btn:hover { background: var(--btn-hover); }
+  & .lo-btn:active { scale: .98; }
+  & .lo-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+}
+@media (max-width: 480px) {
+  .page-login-opening .lo-tagline { font-size: 14px; letter-spacing: .18em; padding-left: .18em; }
+}
+
+@keyframes lo-fire { from { opacity: 0; } }
+@keyframes lo-line {
+  0%, 100% { opacity: 0; filter: blur(14px); }
+  32%, 72% { opacity: 1; filter: blur(0); }
+}
+@keyframes lo-drift { from { scale: .96; } to { scale: 1.03; } }
+@keyframes lo-mark {
+  0%   { opacity: 0; transform: translateX(var(--mark-shift)) scale(.9); filter: blur(8px); }
+  42%  { opacity: 1; transform: translateX(var(--mark-shift)) scale(1); filter: blur(0); }
+  50%  { opacity: 1; transform: translateX(var(--mark-shift)); filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes lo-word {
+  from { opacity: 0; transform: translateX(var(--mark-shift)); filter: blur(6px); clip-path: inset(-12px 100% -12px -12px); }
+  to   { opacity: 1; transform: none; filter: blur(0); clip-path: inset(-12px); }
+}
+@keyframes lo-lift { from { transform: none; } }
+/* hidden, not just clear, until it shows: nothing unseen can be clicked or tabbed to */
+@keyframes lo-rise { from { opacity: 0; visibility: hidden; transform: translateY(18px); filter: blur(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-login-opening .lo-tagline { display: none; }
+  .page-login-opening :is(.lo-fire, .lo-brand, .lo-brand img, .lo-word, .lo-about, .lo-btn) { animation: none; transition: none; }
+}

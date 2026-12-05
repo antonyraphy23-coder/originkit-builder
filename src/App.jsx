@@ -3,6 +3,8 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import SplashPage from './pages/splash/SplashPage.jsx';
 import LoginPage from './pages/login/LoginPage.jsx';
 import LoginSplitPage from './pages/login-split/LoginSplitPage.jsx';
+import LoginOpeningPage from './pages/login-opening/LoginOpeningPage.jsx';
+import DefaultLoaderPage from './pages/default-loader/DefaultLoaderPage.jsx';
 import HomePage from './pages/home/HomePage.jsx';
 import HomeProjectsPage from './pages/home-projects/HomeProjectsPage.jsx';
 import DraftNewPage from './pages/draft-new/DraftNewPage.jsx';
@@ -27,6 +29,8 @@ export default function App() {
       <Route path="/splash" element={<SplashPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/login-split" element={<LoginSplitPage />} />
+      <Route path="/login-opening" element={<LoginOpeningPage />} />
+      <Route path="/default-loader" element={<DefaultLoaderPage />} />
       <Route path="/" element={<HomePage />} />
       <Route path="/home-projects" element={<HomeProjectsPage />} />
       <Route path="/draft/new" element={<DraftNewPage />} />

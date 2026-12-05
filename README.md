@@ -18,6 +18,8 @@ Pages are dark by default. Add `?theme=light` to any URL for the light theme.
 | Splash (app opening / updating) | `/splash` (plays, then fades into Log in; `?hold` stays) | `src/pages/splash/` |
 | Log in | `/login` | `src/pages/login/` |
 | Log in — split | `/login-split` | `src/pages/login-split/` |
+| Log in — with opening (tagline, then the logo, then Log in) | `/login-opening` | `src/pages/login-opening/` |
+| Default loader | `/default-loader` | `src/pages/default-loader/` |
 | Home — new user | `/` | `src/pages/home/` |
 | Home — with projects | `/home-projects` | `src/pages/home-projects/` |
 | Draft — blank | `/draft/new` | `src/pages/draft-new/` |
