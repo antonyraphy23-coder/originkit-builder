@@ -4410,6 +4410,23 @@ of them first, each with its badge). Every row is one line (the owner's call, 27
   12/16 `attention` over the grid.
 - **Role badge**: see the badge table; `h-[23px] px-2 rounded-full border text-xs`. A failed install turns the pill rose (`update-failed-*` tokens): the surface `update-failed-surface` with a rose edge, the "!" glyph and Try again in `update-failed` with dark ink. The pill opens no popover: its words are plain (a failure's reason is their tooltip), and the downloading pill shows a ghost × on hover or focus that cancels the download. The popover stays on the version row and the status bar.
 
+### 404 page (`pages/not-found`, 8 Dec 2026)
+
+Shown for any address the app doesn't know (the router's `*`, which used to bounce to Home), and inside the draft preview as
+a site's own 404 page (`/draft?page=404`; the Layers panel and the address bar's page menu list "404" and follow it). One
+component, `NotFound`, sizes itself to whatever box it's in (a size container: `cqw` / `cqh`).
+- **Behind:** six empty frames, 1px `home-line-1`, corner 12, 16 apart, running off every edge, masked out from 30% to 74%
+  down: a canvas that has run out.
+- **The open window:** up to 720 wide (70% of the box, never under 520 unless the box is), from 23% down (40–280), `home-0`,
+  corner 16 at the top only, a 1px `home-line-3` edge fading out toward the bottom. Its top bar is 64 tall (52 under 600 wide),
+  `home-2`, a `home-line-2` rule under it: the 28px mark at the left, three 64 × 8 pill stubs and a 72 × 24 button stub at the right.
+- **404:** a drawn 4 · flame · 4 (Inter's bold 4 as one outline; the flame is the mark's outline), `home-5` with the flame a
+  step brighter (`home-line-4`), fading out at the foot; 240–400 wide.
+- **Words:** "This page has gone out", 600 32–44 / 1.1, −0.04em, balanced; under it, 16 down and at most 400 wide, "The link may be
+  wrong, or the page has moved. Head home to pick up where you left off." in `home-fg-2`.
+- **Back to Home:** 32 under the words, 36 tall, corner 10, 16 in, 13 / 500, `home-action-fg` on `home-action` (`home-action-hover`).
+  Full screen it goes to Home; in the preview it opens the site's Home page instead of leaving the editor.
+
 ## Motion
 
 - **One motion spec** (OriginKit Builder), all on `ease-out-soft`, each with its `motion-reduce:` fallback, nothing on

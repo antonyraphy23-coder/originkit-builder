@@ -29,19 +29,32 @@ const TREE = [
   ] },
   { id: 'footer', name: 'Footer', type: 'component' },
 ];
+// the site's 404 page (pages/not-found)
+const TREE_404 = [
+  { id: 'nf-win', name: 'Window', type: 'frame', children: [
+    { id: 'nf-bar', name: 'Top bar', type: 'stack', children: [{ id: 'nf-logo', name: 'Logo', type: 'image' }, { id: 'nf-links', name: 'Links', type: 'stack' }] },
+    { id: 'nf-num', name: '404', type: 'image' },
+    { id: 'nf-h', name: 'This page has gone out', type: 'text' },
+    { id: 'nf-p', name: 'Description', type: 'text' },
+    { id: 'nf-home', name: 'Back to Home', type: 'link' },
+  ] },
+  { id: 'nf-back', name: 'Background frames', type: 'frame' },
+];
+const TREES = { Home: TREE, 404: TREE_404 };
 const SUGGEST = ['About', 'Pricing', 'Contact', 'Blog', 'FAQ'];
 const slugify = t => t.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 // blank: a new draft — one Home page, no sections yet.
-export default function Layers({ site = 'your-site.originkit.site', addOpen = false, blank = false, shown = true, onClose }) {   // onClose: the header's minimise button hides the panel   // shown: the panel stays mounted; false = slid shut
-  const [pages, setPages] = useState(blank ? ['Home'] : PAGES);
-  const [page, setPage] = useState('Home');
+export default function Layers({ site = 'your-site.originkit.site', addOpen = false, blank = false, start = 'Home', shown = true, onClose }) {   // onClose: the header's minimise button hides the panel   // shown: the panel stays mounted; false = slid shut
+  const [pages, setPages] = useState(blank ? ['Home'] : PAGES.includes(start) ? PAGES : [...PAGES, start]);   // start: the page open at first
+  const [page, setPage] = useState(start);
   const [adding, setAdding] = useState(addOpen ? 'auto' : null);   // the + button the Add page popover opens beside
-  const [open, setOpen] = useState({ work: true, head: true, card: false, after: false });
-  const [sel, setSel] = useState('work');
+  const [open, setOpen] = useState({ work: true, head: true, card: false, after: false, 'nf-win': true, 'nf-bar': true });
+  const [sel, setSel] = useState(start === '404' ? 'nf-win' : 'work');
   const [hidden, setHidden] = useState({});
   const [locked, setLocked] = useState({});
   useEffect(() => on('pages:added', name => { setPages(l => (l.includes(name) ? l : [...l, name])); setPage(name); }), []);   // a page added from the address bar shows up here too
+  useEffect(() => on('pages:open', setPage), []);   // picked here, in the address bar or by a link in the preview: all three follow
   const openAdd = e => { const b = e.currentTarget; setAdding(a => (a ? null : b)); };   // either + opens Add a page under itself
   const flip = (set, id) => set(s => ({ ...s, [id]: !s[id] }));
 
@@ -76,12 +89,12 @@ export default function Layers({ site = 'your-site.originkit.site', addOpen = fa
         <div className="ly-sec"><span>Pages</span><button className="icon-btn" aria-label="Add page" aria-expanded={!!adding} onClick={openAdd}><Plus /></button></div>
         <ul className="ly-pages" role="listbox" aria-label="Pages">
           {pages.map(p => (
-            <li key={p}><button role="option" aria-selected={page === p} className={`ly-page${page === p ? ' sel' : ''}`} onClick={() => setPage(p)}><File />{p}</button></li>
+            <li key={p}><button role="option" aria-selected={page === p} className={`ly-page${page === p ? ' sel' : ''}`} onClick={() => emit('pages:open', p)}><File />{p}</button></li>
           ))}
         </ul>
         <div className="ly-sec"><span>{page}</span></div>
-        {page === 'Home' && !blank
-          ? <ul className="ly-tree" role="tree" aria-label="Home layers">{rows(TREE)}</ul>
+        {TREES[page] && !blank
+          ? <ul className="ly-tree" role="tree" aria-label={`${page} layers`}>{rows(TREES[page])}</ul>
           : <p className="ly-empty">{page} has no sections yet.{blank ? ' Describe one in chat to start.' : ''}</p>}
       </div>
       {adding && shown && <AddPage anchor={adding} site={site} taken={pages} onClose={() => setAdding(null)}

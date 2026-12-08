@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import SplashPage from './pages/splash/SplashPage.jsx';
 import LoginPage from './pages/login/LoginPage.jsx';
 import LoginSplitPage from './pages/login-split/LoginSplitPage.jsx';
@@ -12,6 +12,7 @@ import DraftPage from './pages/draft/DraftPage.jsx';
 import McpsSkillsPage from './pages/mcps-skills/McpsSkillsPage.jsx';
 import SettingsPage from './pages/settings/SettingsPage.jsx';
 import DraftCanvasPage from './pages/draft-canvas/DraftCanvasPage.jsx';
+import NotFoundPage from './pages/not-found/NotFoundPage.jsx';
 import DraftAnalyticsPage from './pages/draft-analytics/DraftAnalyticsPage.jsx';
 import DraftDataPage from './pages/draft-data/DraftDataPage.jsx';
 
@@ -42,7 +43,7 @@ export default function App() {
       <Route path="/settings/:section?" element={<SettingsPage />} />
       <Route path="/states/:board?" element={<Suspense fallback={null}><StatesPage /></Suspense>} />
       {LABS.map(([name, Page]) => <Route key={name} path={`/lab/${name}`} element={<Page />} />)}
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

@@ -74,9 +74,10 @@ const slug = p => (p === 'Home' ? '/' : '/' + p.toLowerCase().replace(/[^a-z0-9]
 
 // Page picker (canvas bar, left): the open page; its menu lists the site's pages (address + check on the current one)
 // and "Add page", which opens the Add page popover right under the address bar (no panel; Layers hears 'pages:added').
-function PagePicker({ pages, onReload, site }) {   // canvas bar centre: an address field — page path ▾ (page menu) | reload
+function PagePicker({ pages, start = pages[0], onReload, site }) {   // canvas bar centre: an address field — page path ▾ (page menu) | reload
   const [list, setList] = useState(pages);
-  const [page, setPage] = useState(pages[0]);
+  const [page, setPage] = useState(start);
+  useEffect(() => on('pages:open', setPage), []);
   const [open, setOpen] = useState(false);
   const [adding, setAdding] = useState(false);
   const box = useRef(null), btn = useRef(null), addr = useRef(null);
@@ -99,7 +100,7 @@ function PagePicker({ pages, onReload, site }) {   // canvas bar centre: an addr
       {open && (
         <div className="pp-menu" role="menu" ref={box} data-surface="overlay">
           {list.map(p => (
-            <button key={p} role="menuitemradio" aria-checked={p === page} className="pp-item" onClick={() => { setPage(p); setOpen(false); }}>
+            <button key={p} role="menuitemradio" aria-checked={p === page} className="pp-item" onClick={() => { emit('pages:open', p); setOpen(false); }}>
               <span>{p}</span><em>{slug(p)}</em>{p === page ? <Check /> : <i />}
             </button>
           ))}
@@ -332,7 +333,7 @@ function MoreMenu({ paused, onPause, code, onCode }) {   // ⋯ : View code / Ba
   );
 }
 
-export function CanvasBar({ pages = ['Home'], site = 'your-site.originkit.site' }) {
+export function CanvasBar({ pages = ['Home'], start, site = 'your-site.originkit.site' }) {
   const [mode, setMode] = useState(() => { const m = new URLSearchParams(location.search).get('mode'); return MODES.some(x => x[0] === m) ? m : null; });   // null = default: no mode on, the preview behaves like the live page. ?mode=select|ask|edit opens in one (canvas review)
   useEffect(() => on('canvas:mode', m => setMode(m)), []);   // e.g. the chat's + → Select from canvas, or its mode picker
   useEffect(() => { canvasMode = mode; emit('canvas:mode-now', mode); }, [mode]);   // keeps the chat's mode picker in step
@@ -345,7 +346,7 @@ export function CanvasBar({ pages = ['Home'], site = 'your-site.originkit.site' 
       {/* centre: device · address (page ▾ | reload) · open in new tab — like a browser bar */}
       <div className="cb-center">
         <DeviceMenu device={device} setDevice={setDevice} />
-        <PagePicker pages={pages} site={site} onReload={e => { const c = e.currentTarget.closest('.canvas')?.querySelector('.preview'); c?.animate?.([{ opacity: .4 }, { opacity: 1 }], { duration: 300 }); }} />
+        <PagePicker pages={pages} start={start} site={site} onReload={e => { const c = e.currentTarget.closest('.canvas')?.querySelector('.preview'); c?.animate?.([{ opacity: .4 }, { opacity: 1 }], { duration: 300 }); }} />
         {/* open the live site · full screen: one joined pair apart from the address, with distinct icons */}
         <div className="cb-pair" role="group" aria-label="Preview">
           <button className="icon-btn" aria-label="Open live site in a new tab" data-tip="Open live site  ⌘↵"><SquareArrowOutUpRight /></button>
