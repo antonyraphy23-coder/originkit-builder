@@ -1,14 +1,18 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import './lib/idle.js';
 import SplashPage from './pages/splash/SplashPage.jsx';
 import LoginPage from './pages/login/LoginPage.jsx';
 import LoginSplitPage from './pages/login-split/LoginSplitPage.jsx';
+import LoginOpeningPage from './pages/login-opening/LoginOpeningPage.jsx';
+import DefaultLoaderPage from './pages/default-loader/DefaultLoaderPage.jsx';
 import HomePage from './pages/home/HomePage.jsx';
 import HomeProjectsPage from './pages/home-projects/HomeProjectsPage.jsx';
 import DraftNewPage from './pages/draft-new/DraftNewPage.jsx';
 import DraftPage from './pages/draft/DraftPage.jsx';
+import McpsSkillsPage from './pages/mcps-skills/McpsSkillsPage.jsx';
 import SettingsPage from './pages/settings/SettingsPage.jsx';
+import NotFoundPage from './pages/not-found/NotFoundPage.jsx';
 import DraftAnalyticsPage from './pages/draft-analytics/DraftAnalyticsPage.jsx';
 import DraftDataPage from './pages/draft-data/DraftDataPage.jsx';
 import DraftCanvasPage from './pages/draft-canvas/DraftCanvasPage.jsx';
@@ -28,6 +32,8 @@ export default function App() {
       <Route path="/splash" element={<SplashPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/login-split" element={<LoginSplitPage />} />
+      <Route path="/login-opening" element={<LoginOpeningPage />} />
+      <Route path="/default-loader" element={<DefaultLoaderPage />} />
       <Route path="/" element={<HomePage />} />
       <Route path="/home-projects" element={<HomeProjectsPage />} />
       <Route path="/draft/new" element={<DraftNewPage />} />
@@ -35,10 +41,11 @@ export default function App() {
       <Route path="/draft/analytics" element={<DraftAnalyticsPage />} />
       <Route path="/draft/data" element={<DraftDataPage />} />
       <Route path="/draft/canvas" element={<DraftCanvasPage />} />
+      <Route path="/mcps-skills" element={<McpsSkillsPage />} />
       <Route path="/settings/:section?" element={<SettingsPage />} />
       <Route path="/states/:board?" element={<Suspense fallback={null}><StatesPage /></Suspense>} />
       {LABS.map(([name, Page]) => <Route key={name} path={`/lab/${name}`} element={<Suspense fallback={null}><Page /></Suspense>} />)}
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

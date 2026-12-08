@@ -18,6 +18,8 @@ Pages are dark by default. Add `?theme=light` to any URL for the light theme.
 | Splash (app opening / updating) | `/splash` (plays, then fades into Log in; `?hold` stays) | `src/pages/splash/` |
 | Log in | `/login` | `src/pages/login/` |
 | Log in — split | `/login-split` | `src/pages/login-split/` |
+| Log in — with opening (tagline, then the logo, then Log in) | `/login-opening` | `src/pages/login-opening/` |
+| Default loader | `/default-loader` | `src/pages/default-loader/` |
 | Home — new user | `/` | `src/pages/home/` |
 | Home — with projects | `/home-projects` | `src/pages/home-projects/` |
 | Draft — blank | `/draft/new` | `src/pages/draft-new/` |
@@ -26,6 +28,7 @@ Pages are dark by default. Add `?theme=light` to any URL for the light theme.
 | Draft — data (rail → database icon): form entries | `/draft/data` | `src/pages/draft-data/` |
 | Draft — analytics (rail → chart icon): numbers over a line you pick a day from, that day by the hour, map, pages, sources, technology | `/draft/analytics` | `src/pages/draft-analytics/` |
 | Draft — canvas (rail → frame icon): frames side by side, ask Claude about any of them | `/draft/canvas` | `src/pages/draft-canvas/` |
+| MCPs & skills: the library over Home, with add your own (an MCP by web address or command; a skill written, linked or uploaded) | `/mcps-skills` | `src/pages/mcps-skills/` |
 | Settings — usage / account | `/settings` · `/settings/account` | `src/pages/settings/` |
 
 ### States to review

@@ -1,0 +1,30 @@
+/* 404. Everything fades out toward the bottom: the page has run out. */
+.page.page-404 { height: 100%; }
+.nf { container-type: size; position: relative; height: 100%; overflow: hidden auto; display: grid; justify-items: center; align-items: start; padding: 0 24px; background: var(--bg-0); color: var(--text-1); font: var(--fs-md)/1.5 var(--font-ui); }
+
+/* the canvas behind: empty frames, 16px apart, running off every edge */
+.nf-frames { position: absolute; inset: 0; mask-image: linear-gradient(#000 30%, transparent 74%); }
+.nf-frames i { position: absolute; border: 1px solid var(--border-1); border-radius: var(--r-lg); }
+.nf-frames i:nth-child(1) { left: -20px; width: calc(9% + 20px); top: -20px; height: calc(50% + 20px); }
+.nf-frames i:nth-child(2) { left: -20px; width: calc(9% + 20px); top: calc(50% + 16px); bottom: 0; }
+.nf-frames i:nth-child(3) { left: calc(9% + 16px); right: calc(37% + 16px); top: -20px; height: calc(40% + 20px); }
+.nf-frames i:nth-child(4) { left: calc(9% + 16px); right: calc(37% + 16px); top: calc(40% + 16px); bottom: 0; }
+.nf-frames i:nth-child(5) { left: 63%; right: 9%; top: -20px; bottom: 0; }
+.nf-frames i:nth-child(6) { left: calc(91% + 16px); right: -20px; top: calc(23% + 16px); bottom: 0; }
+
+/* the open one */
+.nf-window { position: relative; width: min(720px, max(70cqw, min(100%, 520px))); margin-top: clamp(40px, 23cqh, 280px); padding: 0 24px 96px; border-radius: var(--r-xl) var(--r-xl) 0 0; background: var(--bg-0); display: grid; justify-items: center; text-align: center; isolation: isolate; }
+.nf-window::before { content: ''; position: absolute; inset: 0; z-index: -1; border: 1px solid var(--border-3); border-radius: var(--r-xl) var(--r-xl) 0 0; border-bottom: 0; mask-image: linear-gradient(#000 40%, transparent); }
+.nf-bar { position: relative; z-index: 1; justify-self: stretch; display: flex; align-items: center; gap: 16px; height: 64px; margin: 1px -23px 0; padding: 0 24px; border-radius: 15px 15px 0 0; border-bottom: 1px solid var(--border-2); background: var(--bg-2); }
+.nf-bar img { width: 28px; height: 28px; margin-right: auto; }
+.nf-bar i { width: 64px; height: 8px; border-radius: var(--r-pill); background: var(--bg-5); }
+.nf-bar i:last-child { width: 72px; height: 24px; border-radius: var(--r-sm); background: var(--border-4); }
+.nf-num { display: block; width: clamp(240px, 40cqw, 400px); max-width: 80%; margin-top: 32px; }
+.nf-num path { fill: var(--bg-5); fill-rule: evenodd; }
+.nf-num .flame { fill: var(--border-4); }   /* the flame is a step brighter than the 4s */
+.nf-window h1 { margin: 8px 0 0; font: 600 clamp(32px, 4.4cqw, 44px)/1.1 var(--font-ui); letter-spacing: -.04em; text-wrap: balance; }
+.nf-window p { max-width: 400px; margin: 16px 0 0; color: var(--text-2); text-wrap: balance; }
+.nf-home { display: inline-flex; align-items: center; height: 36px; margin-top: 32px; padding: 0 16px; border-radius: var(--r-md); background: var(--action-bg); color: var(--action-fg); font: 500 var(--fs-sm) var(--font-ui); text-decoration: none; transition: background-color .12s; }
+.nf-home:hover { background: var(--action-bg-hover); }
+.nf-home:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@container (max-width: 600px) { .nf-bar { height: 52px; } .nf-bar i:nth-of-type(-n + 2) { display: none; } }
