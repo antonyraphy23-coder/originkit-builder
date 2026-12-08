@@ -12,6 +12,7 @@ import DraftPage from './pages/draft/DraftPage.jsx';
 import McpsSkillsPage from './pages/mcps-skills/McpsSkillsPage.jsx';
 import SettingsPage from './pages/settings/SettingsPage.jsx';
 import DraftCanvasPage from './pages/draft-canvas/DraftCanvasPage.jsx';
+import SignedInPage from './pages/signed-in/SignedInPage.jsx';
 import NotFoundPage from './pages/not-found/NotFoundPage.jsx';
 import DraftAnalyticsPage from './pages/draft-analytics/DraftAnalyticsPage.jsx';
 import DraftDataPage from './pages/draft-data/DraftDataPage.jsx';
@@ -31,6 +32,7 @@ export default function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/login-split" element={<LoginSplitPage />} />
       <Route path="/login-opening" element={<LoginOpeningPage />} />
+      <Route path="/signed-in" element={<SignedInPage />} />
       <Route path="/default-loader" element={<DefaultLoaderPage />} />
       <Route path="/" element={<HomePage />} />
       <Route path="/home-projects" element={<HomeProjectsPage />} />
