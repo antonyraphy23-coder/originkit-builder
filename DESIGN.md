@@ -14,6 +14,92 @@ on the editor canvas, the public `/f` page and the studio preview — don't rest
 Last brought in line with the code: 30 Nov 2026 (the OriginKit look on Home and the project view). When you add or change
 a component, add or fix its entry here in the same commit.
 
+**Start every new design from "The base: the MCPs & skills modal"** (the next section, the owner's call, 8 Dec 2026).
+Where it and an older line below disagree on a colour, a field, a switch or a button, it holds for new work.
+
+## The base: the MCPs & skills modal
+
+The MCPs & skills library ("No box" on the Canvas; `src/components/McpsSkills/sidebar.css` and `dialog.css`, at
+`/mcps-skills`) is the reference for every new screen, modal and dialog: its greys, its fields, its switcher, its toggle
+and its buttons. Copy its values from the tables here, or its classes from those two files; don't invent a new grey.
+
+**The idea in one line:** quiet, dark and flat. The overlay's card is the darkest grey, what you type into and choose from
+sits one step lighter with **no line until you're in it**, the picked option and the buttons are lighter still, and the
+one white thing is the button that does the job.
+
+### Layers, back to front
+
+| Layer | Fill | Edge | Notes |
+|---|---|---|---|
+| Scrim behind a modal | `rgb(0 0 0 / .6)`; a dialog over a modal `rgb(0 0 0 / .7)` | none | fades in 150ms |
+| Big modal (library frame) | `--surface-overlay` (`--bg-2` #242426) | `inset 0 0 0 1px var(--border-3)` drawn over its content, radius `--r-2xl` 18 | drop `0 32px 90px rgb(0 0 0 / .6)` |
+| Its sidebar | `--bg-0` #131314 | `border-right: 1px solid var(--border-1)` | rows: none → hover `--bg-2` → current `--bg-3`, 34 tall, radius `--r-md` 10 |
+| Dialog card (a form over the modal) | `--bg-0` #131314 | `inset 0 0 0 1px rgb(255 255 255 / .04)` | drop `0 2px 6px rgb(0 0 0 / .5), 0 32px 80px -8px rgb(0 0 0 / .8)`; 520 wide, padding 24, radius 18 |
+| Field, segmented track, drop zone, file row (in a dialog) | `--bg-1` #1E1E1F | **none** | hover `--bg-2`; focused `--bg-2` + `inset 0 0 0 1px var(--field-border-focus)` (#4E4E51) |
+| Picked segment, tile on a field | `--bg-4` #2F2F31 | none | |
+| Quiet card / facts list in the modal | `--bg-1` | `inset 0 0 0 1px var(--border-1)`, rows split by `--border-2`, radius `--r-xl` 16 | rows 48 tall, 14 side padding |
+| Menu (Add ▾) | `--bg-3` #29292B | `--edge` + `0 16px 40px rgb(0 0 0 / .55)`, radius `--r-xl` | rows hover `--bg-5` |
+| Tooltip | `--bg-2` | `inset 0 0 0 1px var(--border-3)` + `0 6px 16px rgb(0 0 0 / .4)` | 12px 500, shows after 200ms |
+| Toast | `--bg-3` | `--edge` + `0 12px 32px rgb(0 0 0 / .5)`, radius `--r-xl` | its button `--bg-5`, hover `--bg-6` |
+
+`--edge` is `inset 0 0 0 1px rgb(255 255 255 / .18)`: the line round a button, a pressed tab and a menu in the modal.
+
+### Text
+
+| Use | Colour |
+|---|---|
+| Titles, labels, values, typed text | `--text-1` #EBEBEB |
+| Body, sidebar rows, quiet buttons | `--text-2` #D3D3D5 |
+| Help under a field, a dialog's subtitle, unpicked segments, the close ✕ (in a dialog) | `--hint` #A0A1A6 |
+| Meta, counts, section labels, descriptions in rows | `--text-3` #8A8C90 |
+| Placeholder | #8E8F94 |
+| Off, disabled | `--text-4` #77777A |
+
+Type is Inter (InterVariable) 13.5/20 at -0.15px; labels 13.5 500; help and counts 12.5/18; a dialog title 18/24 600 at
+-0.3px; the modal's page title 24/30 500 at -0.4px; a sidebar heading 15 500, its group labels 12 500 `--text-3`.
+
+### Controls
+
+| Control | Rest | Hover | On / pressed | Size |
+|---|---|---|---|---|
+| **Field** (input, textarea) in a dialog | `--bg-1`, no line, placeholder #8E8F94 | `--bg-2` | focus: `--bg-2` + 1px `--field-border-focus`; error: `--danger-fg` 8% over `--bg-1` + 1px `--danger-fg` | 40 tall (44 on a phone, 16px text), padding 10 × 12, radius 10 |
+| **Segmented switcher** in a dialog | track `--bg-1`, 2px padding, no line; labels `--hint` | label `--text-1` | a `--bg-4` thumb slides under it (clip-path, 200ms `cubic-bezier(.32,.72,0,1)`), label `--text-1` | 40 tall (44 on a phone), segments 36, radius 8 inside 10 |
+| **Tabs / segmented in the modal** | track `--bg-inset` + `inset 0 0 0 1px var(--border-3)`; tabs none, `--text-2` (segments `--text-3`) | `--bg-4`, `--text-1` | `--bg-5` + `--edge` (or `inset 0 0 0 1px var(--border-4)`), `--text-1` | 30–32 tall |
+| **Toggle switch** | track #0A0A0A + `inset 0 0 0 1px var(--border-4)`, knob `--text-4` | | track `--action-bg` #F2F2F2, no line; knob `--action-fg` #141414, slides 12px (180ms `--soft`) | 28 × 16, knob 12; hit area 52 × 40 |
+| **Button** in the modal | none + `--edge`, `--text-1` | `--bg-4` | primary `--bg-5`, hover `--bg-6` | 30 tall, padding 0 12, radius 10, 13.5 500 |
+| **Button** in a dialog | `--bg-3`, no line | `--bg-5` | | 36 tall, padding 0 14 |
+| **Quiet button** | none, `--hint` (dialog) / `--text-2` (modal) | `--bg-3` / `--bg-4`, `--text-1` | | as above |
+| **The action** (Add, Save, Connect) | `--action-bg` #F2F2F2, `--action-fg` #141414 | `--action-bg-hover` #FFFFFF | not ready yet: #8E8F93 (hover #9C9DA1), same words; never faded with opacity | as its row |
+| **Icon button** ✕ / + | none, `--text-3` (`--hint` in a dialog) | `--bg-4` (`--bg-3` in a dialog; `--bg-6` on a lit row), `--text-1` | done: `--success-fg` | 30 × 30 (44 on a phone) |
+| **Search** | words only, `--text-3` | `--bg-4` at 55% | focused or filled: `--bg-4`, grows to its slot's width | 32 tall |
+| **Logo tile** | `--bg-4` + `inset 0 0 0 1px var(--border-3)` (in a sidebar row: no fill, no line) | | | 32, radius 8 |
+| **Row in a grid** | none | `--bg-4`, its description to `--text-2` | | 58 tall, radius 12 |
+
+Focus is a 1px outline in `--text-3` (`--text-2` in a dialog), 2px off the control: quiet, never a thick ring.
+
+### Status
+
+Coloured words, never a bright fill: `--success-fg` #5CC98A, `--warning-fg` #E8B04A, `--danger-fg` #F0716B. A result
+line sits on its wash (`--success-bg` / `--danger-bg`, 14%); a new row flashes `--success-bg` once (2.4s). A status in a
+row is a quiet line of text, not a chip.
+
+### Motion
+
+Scrim fades 150ms; a modal or dialog rises from `scale(.96)` with opacity in 250ms on `--soft`
+(`cubic-bezier(.22, 1, .36, 1)`); a menu in 150ms from its corner; fills, lines and text ease 150ms. On a phone a dialog
+is a sheet from the bottom edge (300ms, radius 18 on top only). Under reduced motion nothing animates.
+
+### Rules it follows
+
+- **Flat, not outlined**: in a dialog, fields, the switcher and buttons are fills with no line; the line appears only on
+  focus. A line round a whole box is an inset shadow, never a border.
+- **Each layer one step from the next**: card `--bg-0` → controls `--bg-1` → picked and buttons `--bg-3`/`--bg-4` → hover
+  one step up again.
+- **One white thing**: only the action button is `--action-bg`. Nothing else is white or near it.
+- **One column, one left edge** in a dialog: label, control and help line all start on it; every control is the same width,
+  height and fill; 8 between a label and its control, 20 between fields, 24 before the footer.
+- **Dividers stop where the content does**: inside a card they split rows, never run into the modal's edge.
+
 ## The OriginKit look
 
 Read this before you build or change any chrome in OriginKit Builder. It's the builder UI prototype's look
